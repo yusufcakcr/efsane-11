@@ -1,26 +1,26 @@
 # EFSANE-11
 
-EFSANE-11, Turk futbolseverlerin kulup tarihindeki efsane oyunculardan kendi ruya 11'lerini kurabildigi, kaptanini secip turnuvaya sokabildigi ve sosyal medya icin kadro gorseli uretebildigi bir Next.js oyunudur.
+EFSANE-11, Türk futbolseverlerin kulüp tarihindeki efsane oyunculardan kendi rüya 11'lerini kurabildiği, kaptanını seçip turnuvaya sokabildiği ve sosyal medya için kadro görseli üretebildiği bir Next.js oyunudur.
 
-## Canli Demo
+## Canlı Demo
 
 [efsane-11.vercel.app](https://efsane-11.vercel.app/)
 
 ## Vizyon
 
-Referans noktamiz, 7o0.com.br'nin hizli ve kullanici dostu kadro kurma deneyimi. Farkimiz ise Turkiye futbol kulturune yaslanan oyunlastirma: Galatasaray, Fenerbahce, Besiktas, Trabzonspor, Milli Takim ve diger yerel hikayeler uzerinden efsane kadrolar kurmak, onlari turnuvada sahaya cikarmak ve paylasilabilir ciktilar uretmek.
+Referans noktamız, 7a0.com.br'nin hızlı ve kullanıcı dostu kadro kurma deneyimi. Farkımız ise Türkiye futbol kültürüne yaslanan oyunlaştırma: Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Milli Takım ve diğer yerel hikâyeler üzerinden efsane kadrolar kurmak, onları turnuvada sahaya çıkarmak ve paylaşılabilir çıktılar üretmek.
 
-## Ozellikler
+## Özellikler
 
-- 7a0.com.br tarzinda hizli kadro kurma akisi.
-- Kadro adi, dizilis, zihniyet ve zorluk secimi.
-- Pozisyon uyumlu tikla-sec/tikla-yerlestir oyuncu draft sistemi.
-- 11/11 tamamlaninca roll akisi kapanir ve buyuk kaptan secimi ekrani acilir.
-- Kaptan secimi zorunludur; kaptan liderlik bonusu verir.
-- Turnuva modu: ceyrek finalden finale kadar canli skor, istatistik ve mac raporu.
-- Normal, Hizli ve Hiper simulasyon hizlari.
-- Paylasim linki, Story PNG ve kare kadro gorseli export'u.
-- Yerel istatistik paneli: en cok secilen efsaneler.
+- 7a0.com.br tarzında hızlı kadro kurma akışı.
+- Kadro adı, diziliş, zihniyet ve zorluk seçimi.
+- Pozisyon uyumlu tıkla-seç/tıkla-yerleştir oyuncu draft sistemi.
+- 11/11 tamamlanınca roll akışı kapanır ve büyük kaptan seçimi ekranı açılır.
+- Kaptan seçimi zorunludur; kaptan liderlik bonusu verir.
+- Turnuva modu: çeyrek finalden finale kadar canlı skor, istatistik ve maç raporu.
+- Normal, Hızlı ve Hiper simülasyon hızları.
+- Paylaşım linki, Story PNG ve kare kadro görseli export'u.
+- Yerel istatistik paneli: en çok seçilen efsaneler.
 
 ## Teknolojiler
 
@@ -31,14 +31,14 @@ Referans noktamiz, 7o0.com.br'nin hizli ve kullanici dostu kadro kurma deneyimi.
 - lucide-react
 - html-to-image
 
-## Gelistirme
+## Geliştirme
 
 ```bash
 npm install
 npm run dev
 ```
 
-Uygulama varsayilan olarak `http://localhost:3000` adresinde calisir.
+Uygulama varsayılan olarak `http://localhost:3000` adresinde çalışır.
 
 ## Kontroller
 
@@ -47,10 +47,10 @@ npm run lint
 npm run build
 ```
 
-## Yol Haritasi
+## Yol Haritası
 
-- Daha genis oyuncu ve sezon havuzu.
-- Takim logolari ve oyuncu gorselleri.
-- Kimya sistemi: ayni takim, ayni donem ve pozisyon uyumu bonuslari.
-- Daha zengin mac olaylari: penalti, kirmizi kart, son dakika golu.
-- Ozel domain ve paylasim sayfasi.
+- Daha geniş oyuncu ve sezon havuzu.
+- Takım logoları ve oyuncu görselleri.
+- Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları.
+- Daha zengin maç olayları: penaltı, kırmızı kart, son dakika golü.
+- Özel domain ve paylaşım sayfası.
