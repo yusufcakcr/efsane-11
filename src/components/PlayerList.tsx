@@ -6,6 +6,8 @@ import { useTeamStore } from '@/store/useTeamStore';
 import { Crown, Dices } from 'lucide-react';
 import { mockSquads } from '@/lib/mockData';
 import { FORMATIONS, PositionConfig } from '@/lib/formations';
+import ShirtBadge, { ClubBand } from './ShirtBadge';
+import { kitForClub, kitForPlayer } from '@/lib/clubColors';
 
 interface PlayerListProps {
   side?: 'left' | 'right';
@@ -96,7 +98,8 @@ export default function PlayerList({ side = 'right' }: PlayerListProps) {
                   aria-pressed={isCaptain}
                 >
                   <span className="flex items-center justify-between gap-4">
-                    <span className="min-w-0">
+                    <ShirtBadge number={player.jersey_number} kit={kitForPlayer(player.id)} size={34} className="shrink-0" />
+                    <span className="min-w-0 flex-1">
                       <span className="block truncate text-lg font-black uppercase">{player.name}</span>
                       <span className="mt-1 block text-[10px] font-black uppercase tracking-[0.18em] opacity-55">
                         #{player.jersey_number} / {player.position}
@@ -204,6 +207,7 @@ export default function PlayerList({ side = 'right' }: PlayerListProps) {
         ) : rolledSquad ? (
           <>
             <div className="mb-3 p-4 border-2 border-black bg-yellow-500 text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+               <ClubBand kit={kitForClub(rolledSquad.teamName)} className="mb-2 h-2 w-20 border border-black" />
                <p className="text-[11px] font-black uppercase tracking-[0.2em] opacity-65">Gelen Kadro</p>
                <h3 className="text-2xl font-black italic leading-none my-1.5 tracking-tighter">{rolledSquad.teamName}</h3>
                <p className="text-sm font-black opacity-80">{rolledSquad.year}</p>

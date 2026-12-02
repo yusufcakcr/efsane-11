@@ -156,7 +156,7 @@ Serideki rakipler sırasıyla: Bursaspor 2010 (R80), Trabzonspor 2011 (R81), Fen
 </details>
 
 > [!NOTE]
-> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor. Oyuncu fotoğrafı ve kulüp logosu henüz yok.
+> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor. Oyuncular gerçek fotoğrafla değil, kulüp renklerinde çizilmiş bir forma rozetiyle görünüyor; kulüpler arma yerine iki renkli bir bantla. Bu bilinçli bir tercih: fotoğraf telifi, arma ve kişilik hakkı risklerinden uzak durmak için.
 
 ## Kurulum
 
@@ -203,7 +203,7 @@ src/
 ## Yol haritası
 
 - [ ] Daha geniş oyuncu ve sezon havuzu
-- [ ] Takım logoları ve oyuncu görselleri
+- [x] Kulüp renklerinde forma rozetleri ve renk bantları (fotoğraf ve arma kullanılmıyor)
 - [ ] Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları
 - [ ] Daha zengin maç olayları: penaltı ve son dakika golü
 - [ ] Özel domain ve paylaşım sayfası

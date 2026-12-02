@@ -6,6 +6,7 @@ import { useTeamStore, MentalityType } from '@/store/useTeamStore';
 import { toPng } from 'html-to-image';
 import Pitch from './Pitch';
 import MatchPitch from './MatchPitch';
+import { ClubBand } from './ShirtBadge';
 import { chancesFromEvents, PitchSim } from '@/lib/match/pitchSim';
 import { getCaptainRole } from '@/lib/captain';
 import { saveTeamSnapshot } from '@/lib/localStats';
@@ -434,9 +435,9 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
         {pitchMatch && (
           <div className="border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between gap-3 bg-black px-3 py-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white">
-              <span className="flex min-w-0 items-center gap-2"><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${pitchUserSide === 0 ? 'bg-[#EF9F27]' : 'bg-[#378ADD]'}`} /><span className="truncate">{pitchMatch.team1.name}</span></span>
+              <span className="flex min-w-0 items-center gap-2"><span className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/40" style={{ background: pitchUserSide === 0 ? '#EF9F27' : pitchMatch.team1.kit?.primary ?? '#378ADD' }} /><span className="truncate">{pitchMatch.team1.name}</span></span>
               <span className="shrink-0 opacity-60">{livePitch ? `${currentMatchMinute ?? 0}'` : simSpeed === 'hyper' && isSimulating ? 'Hiper: saha atlanıyor' : 'Maç öncesi'}</span>
-              <span className="flex min-w-0 items-center justify-end gap-2"><span className="truncate">{pitchMatch.team2.name}</span><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${pitchUserSide === 1 ? 'bg-[#EF9F27]' : 'bg-[#378ADD]'}`} /></span>
+              <span className="flex min-w-0 items-center justify-end gap-2"><span className="truncate">{pitchMatch.team2.name}</span><span className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/40" style={{ background: pitchUserSide === 1 ? '#EF9F27' : pitchMatch.team2.kit?.primary ?? '#378ADD' }} /></span>
             </div>
             <MatchPitch
               sim={livePitch ?? idlePitch}
@@ -444,6 +445,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
               msPerMinute={SIM_SPEED_CONFIG[simSpeed].minuteDelay}
               speed={Math.max(1, PITCH_SPEED[simSpeed])}
               userSide={pitchUserSide}
+              rivalKit={(pitchUserSide === 0 ? pitchMatch.team2 : pitchMatch.team1).kit}
             />
           </div>
         )}
@@ -475,6 +477,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
                 </div>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 lg:gap-7">
                   <div className="min-w-0 text-left">
+                    {match.team1.kit && <ClubBand kit={match.team1.kit} className="mb-2 h-2 w-14 border border-black" />}
                     <span className="block text-lg lg:text-2xl font-black uppercase tracking-tighter italic leading-tight break-words">{match.team1.name}</span>
                     <span className="mt-2 block text-[10px] font-black uppercase tracking-[0.16em] opacity-45">R{match.team1.rating} / {match.team1.mentality}</span>
                   </div>
@@ -486,6 +489,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
                     </span>
                   </div>
                   <div className="min-w-0 text-right">
+                    {match.team2.kit && <ClubBand kit={match.team2.kit} className="mb-2 ml-auto h-2 w-14 border border-black" />}
                     <span className="block text-lg lg:text-2xl font-black uppercase tracking-tighter italic leading-tight break-words">{match.team2.name}</span>
                     <span className="mt-2 block text-[10px] font-black uppercase tracking-[0.16em] opacity-45">R{match.team2.rating} / {match.team2.mentality}</span>
                   </div>

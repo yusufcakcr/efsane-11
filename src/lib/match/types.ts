@@ -1,5 +1,6 @@
 import type { MentalityType } from '@/store/useTeamStore';
 import type { CaptainLine } from '@/lib/captain';
+import type { ClubKit } from '@/lib/clubColors';
 
 /** Random source in [0, 1); injected so tests and seeded modes are reproducible. */
 export type Rng = () => number;
@@ -34,6 +35,8 @@ export interface Team {
   captainLine?: Line | null;
   /** Starting eleven for the pitch view; empty when a team has no known players. */
   lineup: LineupPlayer[];
+  /** Club colours for opponents built from a real squad; the user's mixed eleven has none. */
+  kit?: ClubKit | null;
 }
 
 export interface Match {

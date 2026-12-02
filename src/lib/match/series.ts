@@ -2,6 +2,7 @@ import type { Player, Squad } from '@/types';
 import type { MentalityType } from '@/store/useTeamStore';
 import type { FormationType } from '@/lib/formations';
 import { mockSquads } from '@/lib/mockData';
+import { kitForClub } from '@/lib/clubColors';
 import { FORMATIONS } from '@/lib/formations';
 import { buildTeam, clamp, lineupFrom, squadLineRatings, userLineRatings } from './team';
 import type { LineRatings, Match, Rng, SeriesRecord, Team } from './types';
@@ -60,6 +61,7 @@ export const buildOpponentLadder = (userRating: number, rng: Rng = Math.random, 
       scorers: squadScorers(squad.players),
       lines: shiftLines(squadLineRatings(squad.players, rating), target - rating),
       lineup: lineupFrom(squad.players.map((player) => ({ position: player.position, player }))),
+      kit: kitForClub(squad.teamName),
     });
   });
 };

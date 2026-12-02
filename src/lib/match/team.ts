@@ -2,6 +2,7 @@ import type { Player } from '@/types';
 import type { MentalityType } from '@/store/useTeamStore';
 import { FORMATIONS, FormationType } from '@/lib/formations';
 import { getCaptainRole } from '@/lib/captain';
+import type { ClubKit } from '@/lib/clubColors';
 import type { Line, LineRatings, LineupPlayer, Team } from './types';
 
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -94,6 +95,7 @@ export const buildTeam = (input: {
   lines?: LineRatings;
   captain?: Player | null;
   lineup?: LineupPlayer[];
+  kit?: ClubKit | null;
 }): Team => {
   const boosts = mentalityBoosts(input.mentality);
   const lines: LineRatings = { ...(input.lines ?? { goalkeeper: input.rating, defense: input.rating, control: input.rating, attack: input.rating }) };
@@ -117,5 +119,6 @@ export const buildTeam = (input: {
     discipline: Math.round(clamp(72 + boosts.discipline + disciplineBonus - boosts.risk * 0.25, 38, 96)),
     captainLine: role?.line ?? null,
     lineup: input.lineup ?? [],
+    kit: input.kit ?? null,
   };
 };

@@ -4,6 +4,8 @@ import { Player } from '@/types';
 import { useTeamStore } from '@/store/useTeamStore';
 import { FORMATIONS, PositionConfig } from '@/lib/formations';
 import { Crown } from 'lucide-react';
+import ShirtBadge from './ShirtBadge';
+import { kitForPlayer } from '@/lib/clubColors';
 
 interface DroppableSlotProps {
   index: number;
@@ -82,15 +84,15 @@ export default function DroppableSlot({ index, player, allowedPosition }: Droppa
         `}>
           <div className="card-scan-line" />
           {isCaptain && (
-            <div className="captain-crown-pulse absolute -top-3 -left-3 grid h-6 w-6 place-items-center border border-black bg-yellow-500 text-black shadow-[1px_1px_0px_0px_#000]">
-              <Crown size={13} fill="currentColor" />
+            <div className="captain-crown-pulse absolute top-0.5 left-0.5 grid h-5 w-5 place-items-center border border-black bg-yellow-500 text-black">
+              <Crown size={11} fill="currentColor" />
             </div>
           )}
-          <div className="text-xl font-black text-white">{player.jersey_number}</div>
-          <div className="absolute -bottom-7 bg-black text-[9px] font-black uppercase px-2 py-0.5 border border-zinc-700 whitespace-nowrap text-white">
+          <ShirtBadge number={player.jersey_number} kit={kitForPlayer(player.id)} size={36} className="-mt-3 drop-shadow-[1px_1px_0_#000]" />
+          <div className="absolute inset-x-0 bottom-0 truncate border-t border-black bg-black px-1 py-0.5 text-center text-[8px] font-black uppercase leading-tight text-white">
             {player.name}
           </div>
-          <div className="card-rating-badge absolute -top-3 -right-3 flex h-6 w-6 items-center justify-center border border-black text-[10px] font-black shadow-[1px_1px_0px_0px_#000]">
+          <div className="card-rating-badge absolute top-0.5 right-0.5 flex h-5 w-5 items-center justify-center border border-black text-[10px] font-black">
             {showRating ? player.overall_rating : '?'}
           </div>
         </div>

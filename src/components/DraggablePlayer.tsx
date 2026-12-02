@@ -2,6 +2,8 @@
 
 import { Player } from '@/types';
 import { useTeamStore } from '@/store/useTeamStore';
+import ShirtBadge from './ShirtBadge';
+import { kitForPlayer } from '@/lib/clubColors';
 
 interface DraggablePlayerProps {
   player: Player;
@@ -43,9 +45,7 @@ export default function DraggablePlayer({ player }: DraggablePlayerProps) {
       `}
     >
       <div className="card-scan-line" />
-      <div className="text-sm font-black tabular-nums text-white/65">
-        #{player.jersey_number}
-      </div>
+      <ShirtBadge number={player.jersey_number} kit={kitForPlayer(player.id)} size={30} className="relative" />
       <h3 className="min-w-0 truncate text-sm font-black leading-tight tracking-tight text-white">
         {player.name}
       </h3>

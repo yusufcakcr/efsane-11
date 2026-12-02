@@ -155,9 +155,14 @@ body {
   pointer-events: none;
 }
 
-.player-card > * {
+/* Children that set their own position (badges, labels, the scan line) keep it; everything else stacks above the card's backgrounds. */
+.player-card > :not(.absolute):not(.card-scan-line) {
   position: relative;
   z-index: 1;
+}
+
+.player-card > .absolute {
+  z-index: 4;
 }
 
 .player-card-selected {

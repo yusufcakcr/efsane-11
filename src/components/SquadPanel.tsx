@@ -5,6 +5,8 @@ import { FORMATIONS } from '@/lib/formations';
 import { useTeamStore } from '@/store/useTeamStore';
 import { getCaptainRole } from '@/lib/captain';
 import LeaderboardPanel from './LeaderboardPanel';
+import ShirtBadge from './ShirtBadge';
+import { kitForPlayer } from '@/lib/clubColors';
 
 export default function SquadPanel() {
   const selectedPlayers = useTeamStore((state) => state.selectedPlayers);
@@ -101,9 +103,12 @@ export default function SquadPanel() {
             >
               <span className="text-[10px] font-black uppercase tracking-widest text-yellow-500">{slot.allowedPosition}</span>
               {player ? (
-                <span className="min-w-0">
+                <span className="flex min-w-0 items-center gap-2">
+                  <ShirtBadge number={player.jersey_number} kit={kitForPlayer(player.id)} size={26} className="shrink-0" />
+                  <span className="min-w-0">
                   <span className="block text-sm font-black uppercase truncate">{player.name}</span>
                   <span className="block text-[10px] font-bold opacity-45">#{player.jersey_number} / {player.position}{player.secondary_position ? `-${player.secondary_position}` : ''}</span>
+                  </span>
                 </span>
               ) : (
                 <span className="text-xs font-black uppercase opacity-40">Boş</span>
