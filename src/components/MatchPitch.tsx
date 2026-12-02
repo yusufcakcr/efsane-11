@@ -17,6 +17,8 @@ interface MatchPitchProps {
   userSide: 0 | 1;
   /** Opponent's club colours; falls back to a plain blue kit. */
   rivalKit?: ClubKit | null;
+  /** Gold ring around this user player (the captain during his move) until the given match minute. */
+  highlight?: { name: string; until: number } | null;
 }
 
 const WIDTH = 600;
@@ -79,7 +81,7 @@ const drawPlayer = (c: CanvasRenderingContext2D, player: SimPlayer, palette: Pal
   c.fillText(String(player.number), sx(player.x), sy(player.y) + 0.5);
 };
 
-const drawScene = (c: CanvasRenderingContext2D, sim: PitchSim, userSide: 0 | 1, rival: Palette) => {
+const drawScene = (c: CanvasRenderingContext2D, sim: PitchSim, userSide: 0 | 1, rival: Palette, ring: string | null, now: number) => {
   drawPitch(c);
   const ball = sim.ball;
   ball.trail.forEach((point, i) => {
@@ -89,6 +91,14 @@ const drawScene = (c: CanvasRenderingContext2D, sim: PitchSim, userSide: 0 | 1, 
     c.fill();
   });
   sim.players.forEach((team, side) => team.forEach((player) => drawPlayer(c, player, side === userSide ? USER_PALETTE : rival)));
+  const ringed = ring ? sim.players[userSide].find((player) => player.name === ring) : undefined;
+  if (ringed) {
+    c.beginPath();
+    c.arc(sx(ringed.x), sy(ringed.y), 13 + Math.sin(now / 160) * 2, 0, Math.PI * 2);
+    c.strokeStyle = '#FACC15';
+    c.lineWidth = 2.5;
+    c.stroke();
+  }
 
   const holder = sim.holderPlayer;
   if (holder) {
@@ -112,14 +122,14 @@ const drawScene = (c: CanvasRenderingContext2D, sim: PitchSim, userSide: 0 | 1, 
 };
 
 /** Top-down 2D view of the current match; the PitchSim it draws is created and owned by the tournament screen. */
-export default function MatchPitch({ sim, minute, msPerMinute, speed, userSide, rivalKit }: MatchPitchProps) {
+export default function MatchPitch({ sim, minute, msPerMinute, speed, userSide, rivalKit, highlight }: MatchPitchProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const clock = useRef({ minute: 0, changedAt: 0 });
-  const live = useRef({ minute, msPerMinute, speed, userSide, rival: rivalPalette(rivalKit) });
+  const live = useRef({ minute, msPerMinute, speed, userSide, rival: rivalPalette(rivalKit), highlight });
 
   useEffect(() => {
-    live.current = { minute, msPerMinute, speed, userSide, rival: rivalPalette(rivalKit) };
-  }, [minute, msPerMinute, speed, userSide, rivalKit]);
+    live.current = { minute, msPerMinute, speed, userSide, rival: rivalPalette(rivalKit), highlight };
+  }, [minute, msPerMinute, speed, userSide, rivalKit, highlight]);
 
   useEffect(() => {
     if (minute !== null) clock.current = { minute, changedAt: performance.now() };
@@ -133,7 +143,7 @@ export default function MatchPitch({ sim, minute, msPerMinute, speed, userSide, 
     let frame = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const { minute: liveMinute, msPerMinute: perMinute, speed: playback, userSide: side, rival } = live.current;
+      const { minute: liveMinute, msPerMinute: perMinute, speed: playback, userSide: side, rival, highlight: glow } = live.current;
       const dt = Math.min(0.05, (now - last) / 1000) * playback;
       last = now;
       if (liveMinute === null) sim.idle(dt);
@@ -142,7 +152,8 @@ export default function MatchPitch({ sim, minute, msPerMinute, speed, userSide, 
         const within = Math.min(0.999, (now - clock.current.changedAt) / Math.max(1, perMinute));
         sim.step(dt, clock.current.minute + within);
       }
-      drawScene(context, sim, side, rival);
+      const ring = glow && liveMinute !== null && liveMinute <= glow.until ? glow.name : null;
+      drawScene(context, sim, side, rival, ring, now);
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);

@@ -3,6 +3,7 @@ import { calculateFullMatch } from './engine';
 import { buildOpponentLadder } from './series';
 import { chancesFromEvents, PitchSim } from './pitchSim';
 import { seededRng } from './rng';
+import { LiveMatch } from './live';
 
 /** Plays a whole match on the pitch at the given seconds per match minute, in 1/60 s steps. */
 const playOnPitch = (seed: number, secondsPerMinute = 0.45) => {
@@ -59,5 +60,41 @@ describe('2D saha', () => {
       expect(player.y).toBeGreaterThanOrEqual(1);
       expect(player.y).toBeLessThanOrEqual(63);
     });
+  });
+});
+
+describe('kaptan hamlesinden sonra 2D saha', () => {
+  it('maç ortasında pozisyonlar değişse de sahadaki goller final skoruyla aynı', () => {
+    for (let seed = 50; seed <= 70; seed += 1) {
+      const rng = seededRng(seed);
+      const [home, away] = buildOpponentLadder(86, rng).slice(1, 3);
+      const live = new LiveMatch(home, away, 0, seed * 13);
+      live.advanceTo(5);
+      const sim = new PitchSim([home.lineup, away.lineup], chancesFromEvents(live.events), seededRng(seed + 1));
+      const dt = 1 / 60;
+      let minute = 1;
+      let held = 0;
+      let moved = false;
+      while (minute < 90) {
+        const whole = Math.floor(minute);
+        live.advanceTo(whole + 4);
+        if (!moved && whole >= 40) {
+          moved = true;
+          live.addBoost({ side: 1, line: 'attack', amount: 12, from: whole + 1, to: whole + 15 });
+          live.advanceTo(whole + 4);
+        }
+        sim.updateChances(chancesFromEvents(live.events));
+        sim.step(dt, minute);
+        const next = Math.min(90, minute + dt / 0.45);
+        if (sim.goals[0] + sim.goals[1] < sim.goalsDueBy(Math.floor(next)) && held < 12) held += dt;
+        else {
+          minute = next;
+          held = 0;
+        }
+      }
+      for (let t = 0; t < 6; t += dt) sim.step(dt, 90);
+      const result = live.result();
+      expect(sim.goals, `seed ${seed}`).toEqual([result.s1, result.s2]);
+    }
   });
 });

@@ -12,6 +12,17 @@ export interface CaptainRole {
   /** How much that line rises while the captain is on the pitch. */
   lineBonus: number;
   description: string;
+  /** The one-off move the captain can call during a match. */
+  move: CaptainMove;
+}
+
+/** Captain's move: for a few minutes the captain's line plays above itself. */
+export interface CaptainMove {
+  name: string;
+  amount: number;
+  minutes: number;
+  /** Commentary line; {captain} is replaced with the captain's name. */
+  call: string;
 }
 
 export const getCaptainRole = (player: Player | null | undefined): CaptainRole | null => {
@@ -24,6 +35,7 @@ export const getCaptainRole = (player: Player | null | undefined): CaptainRole |
       line: 'goalkeeper',
       lineBonus: 6,
       description: 'Kaleden gelen liderlik kurtarış gücünü artırır.',
+      move: { name: 'Kaleyi kapat', amount: 15, minutes: 15, call: '{captain} arkadaşlarına bağırdı: bu kaleye top girmeyecek.' },
     };
   }
 
@@ -34,6 +46,7 @@ export const getCaptainRole = (player: Player | null | undefined): CaptainRole |
       line: 'defense',
       lineBonus: 5,
       description: 'Savunma hattı sakin kalır, zor maçlarda kolay dağılmaz.',
+      move: { name: 'Duvar ör', amount: 12, minutes: 15, call: '{captain} savunmayı topladı, hat bir adım öne çıktı.' },
     };
   }
 
@@ -44,6 +57,7 @@ export const getCaptainRole = (player: Player | null | undefined): CaptainRole |
       line: 'control',
       lineBonus: 5,
       description: 'Oyunun ritmini belirler, orta sahada topu takımında tutar.',
+      move: { name: 'Oyunu kontrol et', amount: 12, minutes: 15, call: '{captain} topu ayağına istedi, oyunun ritmini o belirliyor.' },
     };
   }
 
@@ -53,6 +67,7 @@ export const getCaptainRole = (player: Player | null | undefined): CaptainRole |
     line: 'attack',
     lineBonus: 5,
     description: 'Final anlarında gol ihtimalini ve hücum cesaretini artırır.',
+    move: { name: 'Son vuruş', amount: 12, minutes: 15, call: '{captain} hücumu ateşledi, herkes ileri.' },
   };
 };
 

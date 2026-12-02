@@ -115,7 +115,7 @@ export class PitchSim {
   private executed = false;
   private shootOnReceive: SimPlayer | null = null;
 
-  constructor(lineups: [LineupPlayer[], LineupPlayer[]], private readonly chances: ScriptedChance[], private readonly rng: Rng = Math.random) {
+  constructor(lineups: [LineupPlayer[], LineupPlayer[]], private chances: ScriptedChance[], private readonly rng: Rng = Math.random) {
     this.players = [placeLineup(lineups[0], 0), placeLineup(lineups[1], 1)];
     this.holder = this.kickoffTaker(0);
   }
@@ -171,6 +171,23 @@ export class PitchSim {
 
   private keeperIndex(side: Side) {
     return Math.max(0, this.players[side].findIndex((player) => player.line === 'goalkeeper'));
+  }
+
+  /**
+   * Swaps in a new list of upcoming chances (the engine replays minutes after a captain's move). Chances
+   * already played stay; the one being steered towards is dropped if the new list no longer has it.
+   */
+  updateChances(next: ScriptedChance[]) {
+    const key = (chance: ScriptedChance) => `${chance.minute}:${chance.side}:${chance.outcome}:${chance.scorer ?? ''}`;
+    const played = this.chances.slice(0, this.chanceIndex);
+    const playedKeys = new Set(played.map(key));
+    const upcoming = next.filter((chance) => !playedKeys.has(key(chance))).sort((a, b) => a.minute - b.minute);
+    this.chances = [...played, ...upcoming];
+    if (this.active && (!upcoming[0] || key(upcoming[0]) !== key(this.active))) {
+      this.active = null;
+      this.executed = false;
+      this.shootOnReceive = null;
+    }
   }
 
   /** Goals the engine scored up to `minute`; the match clock waits until the pitch has shown them. */

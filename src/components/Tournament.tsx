@@ -12,7 +12,8 @@ import { getCaptainRole } from '@/lib/captain';
 import { saveTeamSnapshot } from '@/lib/localStats';
 import type { CaptainRole } from '@/lib/captain';
 import type { Player } from '@/types';
-import { calculateFullMatch, emptyLiveStats } from '@/lib/match/engine';
+import { emptyLiveStats } from '@/lib/match/engine';
+import { LiveMatch } from '@/lib/match/live';
 import { buildOpponentLadder, buildSeriesMatches, buildUserTeam, getSeriesRecord, seriesFormBonus, SERIES_LENGTH, TROPHY_TARGET_POINTS } from '@/lib/match/series';
 import { clamp, rounded } from '@/lib/match/team';
 import type { FullMatchResult, LiveStats, Match, MatchEvent, Team } from '@/lib/match/types';
@@ -47,6 +48,8 @@ const SIM_SPEED_CONFIG: Record<SimSpeed, { minuteDelay: number; goalPause: numbe
 const PITCH_SPEED: Record<SimSpeed, number> = { normal: 1, fast: 2.4, hyper: 0 };
 /** Longest the clock waits at a goal minute for the pitch to show the goal. */
 const GOAL_SHOW_TIMEOUT_MS = 12000;
+/** How many minutes the engine runs ahead of the screen, so the 2D pitch can build up to each chance. */
+const LOOKAHEAD_MINUTES = 4;
 
 const newPitch = (match: Match, chances: ReturnType<typeof chancesFromEvents> = []) => new PitchSim([match.team1.lineup, match.team2.lineup], chances);
 
@@ -59,6 +62,7 @@ const buildUserMatchReport = ({
   captain,
   captainRole,
   userMentality,
+  moveMinute,
 }: {
   match: Match;
   result: FullMatchResult;
@@ -66,6 +70,7 @@ const buildUserMatchReport = ({
   captain: Player | null;
   captainRole: CaptainRole | null;
   userMentality: MentalityType | null;
+  moveMinute: number | null;
 }): MatchReport => {
   const userSide = match.team1.isUser ? 1 : 2;
   const opponent = match.team1.isUser ? match.team2 : match.team1;
@@ -84,7 +89,7 @@ const buildUserMatchReport = ({
       ? (topRatedPlayer?.name ?? captain?.name ?? 'Direnç')
       : (firstScorer ?? topRatedPlayer?.name ?? captain?.name ?? 'Mücadele');
   const captainImpact = captain && captainRole
-    ? `${captain.name} (${captainRole.title}) ${CAPTAIN_LINE_LABEL[captainRole.line]} hattını +${captainRole.lineBonus} güçlendirdi.`
+    ? `${captain.name} (${captainRole.title}) ${CAPTAIN_LINE_LABEL[captainRole.line]} hattını +${captainRole.lineBonus} güçlendirdi.${moveMinute !== null ? ` Kaptan hamlesi ${moveMinute}. dakikada: ${captainRole.move.name}.` : ''}`
     : 'Kaptan seçilmedi; hiçbir hat liderlik desteği almadı.';
   const userStats = userSide === 1
     ? { shots: result.finalStats.shots1, onTarget: result.finalStats.onTarget1, xg: result.finalStats.xg1, possession: result.finalStats.possession }
@@ -216,6 +221,9 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const [isEliminated, setIsEliminated] = useState(false);
   const [matchReports, setMatchReports] = useState<MatchReport[]>([]);
   const [livePitch, setLivePitch] = useState<PitchSim | null>(null);
+  const [moveUsedAt, setMoveUsedAt] = useState<number | null>(null);
+  const liveRef = useRef<{ live: LiveMatch; pitch: PitchSim | null; userSide: 1 | 2; minute: number } | null>(null);
+  const moveUsedRef = useRef<number | null>(null);
 
   const headlineRef = useRef<HTMLDivElement>(null);
   const pitchRef = useRef<HTMLDivElement>(null);
@@ -281,17 +289,24 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
 
     const recordBefore = getSeriesRecord(matches);
     const userFormBonus = seriesFormBonus(recordBefore);
-    const result = calculateFullMatch(nextMatch.team1, nextMatch.team2, userFormBonus);
+    const live = new LiveMatch(nextMatch.team1, nextMatch.team2, userFormBonus, Math.floor(Math.random() * 1e9));
+    live.advanceTo(1 + LOOKAHEAD_MINUTES);
     const speedConfig = SIM_SPEED_CONFIG[simSpeed];
-    const pitch = PITCH_SPEED[simSpeed] > 0 ? newPitch(nextMatch, chancesFromEvents(result.events)) : null;
+    const pitch = PITCH_SPEED[simSpeed] > 0 ? newPitch(nextMatch, chancesFromEvents(live.events)) : null;
     setLivePitch(pitch);
+    liveRef.current = { live, pitch, userSide: nextMatch.team1.isUser ? 1 : 2, minute: 1 };
+    moveUsedRef.current = null;
+    setMoveUsedAt(null);
 
     for (let minute = 1; minute <= 90; minute += 1) {
+      liveRef.current.minute = minute;
+      live.advanceTo(minute + LOOKAHEAD_MINUTES);
+      pitch?.updateChances(chancesFromEvents(live.events));
       setCurrentMatchMinute(minute);
-      const replay = buildReplaySnapshot(result.events, minute, result.finalStats);
+      const replay = buildReplaySnapshot(live.events, minute, live.stats);
       setLiveScore(replay.score);
       setLiveStats(replay.stats);
-      const currentEvents = result.events.filter((event) => event.minute === minute);
+      const currentEvents = live.events.filter((event) => event.minute === minute);
       if (currentEvents.length > 0) {
         setMatchLog((previous) => [...previous, ...currentEvents].slice(-70));
       }
@@ -308,6 +323,8 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
       await wait(speedConfig.minuteDelay);
     }
 
+    const result = live.result();
+    liveRef.current = null;
     setLiveStats({ ...result.finalStats });
     setLiveScore({ s1: result.s1, s2: result.s2 });
     await wait(speedConfig.postMatchPause);
@@ -328,6 +345,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
       captain,
       captainRole,
       userMentality,
+      moveMinute: moveUsedRef.current,
     });
 
     setMatches(nextMatches);
@@ -335,6 +353,26 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
     setCurrentMatchMinute(null);
     setIsSimulating(false);
     finishSeriesIfNeeded(nextMatches);
+  };
+
+  /** Captain's move: once per match, the captain's line plays above itself for a few minutes from the next minute on. */
+  const callCaptainMove = () => {
+    const context = liveRef.current;
+    if (!context || moveUsedRef.current !== null || !captain || !captainRole) return;
+    const { move } = captainRole;
+    const from = context.minute + 1;
+    const event: MatchEvent = {
+      minute: context.minute,
+      team: context.userSide,
+      type: 'momentum',
+      text: `KAPTAN HAMLESİ: ${move.call.replace('{captain}', captain.name)} ${move.minutes} dakika ${CAPTAIN_LINE_LABEL[captainRole.line]} +${move.amount}.`,
+    };
+    context.live.addBoost({ side: context.userSide, line: captainRole.line, amount: move.amount, from, to: Math.min(90, from + move.minutes - 1) }, event);
+    context.live.advanceTo(context.minute + LOOKAHEAD_MINUTES);
+    context.pitch?.updateChances(chancesFromEvents(context.live.events));
+    moveUsedRef.current = context.minute;
+    setMoveUsedAt(context.minute);
+    setMatchLog((previous) => [...previous, event].slice(-70));
   };
 
   const downloadHeadline = async () => {
@@ -446,7 +484,27 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
               speed={Math.max(1, PITCH_SPEED[simSpeed])}
               userSide={pitchUserSide}
               rivalKit={(pitchUserSide === 0 ? pitchMatch.team2 : pitchMatch.team1).kit}
+              highlight={livePitch && captain && captainRole && moveUsedAt !== null ? { name: captain.name, until: moveUsedAt + captainRole.move.minutes } : null}
             />
+            {captain && captainRole && isSimulating && livePitch && (
+              <div className="flex flex-col gap-3 border-t-2 border-black bg-zinc-900 px-3 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-yellow-500">Kaptan hamlesi · maçta bir kez</p>
+                  <p className="truncate text-sm font-black uppercase">
+                    {captain.name}: {captainRole.move.name}
+                    <span className="ml-2 text-xs opacity-60">{captainRole.move.minutes} dk {CAPTAIN_LINE_LABEL[captainRole.line]} +{captainRole.move.amount}</span>
+                  </p>
+                </div>
+                <button
+                  onClick={callCaptainMove}
+                  disabled={moveUsedAt !== null}
+                  className="game-button shrink-0 border-2 border-black bg-yellow-500 px-5 py-3 text-sm font-black uppercase text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none disabled:bg-zinc-700 disabled:text-white/60 disabled:shadow-none"
+                >
+                  <Crown size={16} className="mr-2 inline" fill="currentColor" />
+                  {moveUsedAt !== null ? `Kullanıldı (${moveUsedAt}')` : 'Hamleyi yap'}
+                </button>
+              </div>
+            )}
           </div>
         )}
 

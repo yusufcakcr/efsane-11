@@ -95,7 +95,8 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
   </tr>
   <tr>
     <td><b>Kaptan</b></td>
-    <td>Kaptanın pozisyonu rolünü belirler: rol, takım reytingine küçük bir bonus ve maçta kendi hattına gerçek bir güç ekler (tablo aşağıda).</td>
+    <td>Kaptanın pozisyonu rolünü belirler: rol, takım reytingine küçük bir bonus ve maçta kendi hattına gerçek bir güç ekler (tablo aşağıda).<br>
+      <b>Kaptan hamlesi:</b> her maçta bir kez, istediğin dakikada. Kaptanın hattı 15 dakika boyunca +12 (kaleci +15) oynar, momentum takımına döner. Motor o dakikadan sonrasını yeniden oynar, 2D sahada kaptanın etrafında altın halka görünür.</td>
   </tr>
   <tr>
     <td><b>Turnuva</b></td>
@@ -136,12 +137,12 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 <summary><b>Kaptan rolleri</b></summary>
 <br>
 
-| Kaptanın pozisyonu | Rol | Reyting bonusu | Maçtaki etkisi |
-| --- | --- | --- | --- |
-| Kaleci (KL) | Son Kale | +1 | Kaleci +6 |
-| Defans (STP, SLB, SĞB) | Duvar Lider | +1 | Savunma +5, daha az kart |
-| Orta saha (MO) | Maestro | +2 | Orta saha +5 |
-| Diğer pozisyonlar (kanat, forvet) | Bitirici Kaptan | +2 | Hücum +5 |
+| Kaptanın pozisyonu | Rol | Reyting bonusu | Maçtaki etkisi | Kaptan hamlesi |
+| --- | --- | --- | --- | --- |
+| Kaleci (KL) | Son Kale | +1 | Kaleci +6 | Kaleyi kapat: 15 dk kaleci +15 |
+| Defans (STP, SLB, SĞB) | Duvar Lider | +1 | Savunma +5, daha az kart | Duvar ör: 15 dk savunma +12 |
+| Orta saha (MO) | Maestro | +2 | Orta saha +5 | Oyunu kontrol et: 15 dk orta saha +12 |
+| Diğer pozisyonlar (kanat, forvet) | Bitirici Kaptan | +2 | Hücum +5 | Son vuruş: 15 dk hücum +12 |
 
 Reyting bonusu ekrandaki takım reytingine eklenir (en çok 99). Maçtaki etki, kaptanın hattını motorda gerçekten güçlendirir.
 
@@ -207,7 +208,7 @@ src/
 ├── app/          # page.tsx (kurulum ve oyun ekranı), layout, global stiller
 ├── components/   # Pitch, PlayerList, SquadPanel, Tournament, MatchPitch, ShirtBadge, ShareExportPanel, LeaderboardPanel
 ├── lib/          # formations, mockData, captain, clubColors, shareCode, localStats
-│   └── match/    # maç motoru (team, engine, series), 2D saha (pitchSim), testler
+│   └── match/    # maç motoru (team, engine, live, series), 2D saha (pitchSim), testler
 ├── store/        # useTeamStore.ts (Zustand)
 └── types/        # ortak tipler
 ```
@@ -217,7 +218,7 @@ src/
 - [ ] Daha geniş oyuncu ve sezon havuzu
 - [x] 2D maç ekranı (prototip: `docs/prototypes/mac-motoru-v3.html`)
 - [x] Kulüp renklerinde forma rozetleri ve renk bantları (fotoğraf ve arma kullanılmıyor)
-- [ ] Kaptan hamlesi: maç içinde bir kez kullanılan karar
+- [x] Kaptan hamlesi: maç içinde bir kez kullanılan karar
 - [ ] Günlük meydan okuma: herkese aynı zarlar
 - [ ] Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları
 - [ ] Daha zengin maç olayları: penaltı ve son dakika golü

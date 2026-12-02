@@ -1,5 +1,5 @@
 import { clamp, rounded } from './team';
-import type { FullMatchResult, LiveStats, MatchEvent, Rng, Team } from './types';
+import type { FullMatchResult, Line, LiveStats, MatchEvent, Rng, Team } from './types';
 
 export const emptyLiveStats = (): LiveStats => ({
   possession: 50,
@@ -34,23 +34,70 @@ const counterBonus = (attacking: Team, defending: Team) =>
 
 const pickScorer = (team: Team, rng: Rng) => team.scorers[Math.floor(rng() * team.scorers.length)] ?? team.name;
 
-export const calculateFullMatch = (team1: Team, team2: Team, userFormBonus: number, rng: Rng = Math.random): FullMatchResult => {
-  const events: MatchEvent[] = [
-    { minute: 1, team: 1, type: 'info', text: 'Başlama vuruşu geldi. İki teknik plan da sahada.' },
-    { minute: 45, team: 1, type: 'info', text: 'Devre arası. Soyunma odasında ayar çekiliyor.' },
-    { minute: 60, team: 1, type: 'momentum', text: 'Tempo yeniden yükseldi, orta saha savaşı sertleşiyor.' },
-    { minute: 75, team: 1, type: 'momentum', text: 'Son bölüm. Risk alan taraf maçı koparabilir.' },
-  ];
-  const stats = emptyLiveStats();
+/** Running state of a match. Copies of it let a live match rewind and replay later minutes differently. */
+export interface MatchState {
+  teams: [Team, Team];
+  form: number;
+  possessionBase: number;
+  momentum: number;
+  score1: number;
+  score2: number;
+  stats: LiveStats;
+  events: MatchEvent[];
+}
+
+/** A temporary lift to one side's line, such as the captain's move; active for minutes from..to inclusive. */
+export interface LineBoost {
+  side: 1 | 2;
+  line: Line;
+  amount: number;
+  from: number;
+  to: number;
+}
+
+export const copyState = (state: MatchState): MatchState => ({ ...state, stats: { ...state.stats }, events: [...state.events] });
+
+export const startMatch = (team1: Team, team2: Team, userFormBonus: number, rng: Rng): MatchState => {
   const form1 = team1.isUser ? userFormBonus : 0;
   const form2 = team2.isUser ? userFormBonus : 0;
-  let momentum = clamp(50 + (team1.control + form1 - team2.control - form2) * 0.6 + (rng() * 12 - 6), 35, 65);
-  let score1 = 0;
-  let score2 = 0;
+  return {
+    teams: [team1, team2],
+    form: userFormBonus,
+    possessionBase: clamp(50 + (team1.control + form1 - team2.control - form2) * 0.5, 30, 70),
+    momentum: clamp(50 + (team1.control + form1 - team2.control - form2) * 0.6 + (rng() * 12 - 6), 35, 65),
+    score1: 0,
+    score2: 0,
+    stats: emptyLiveStats(),
+    events: [
+      { minute: 1, team: 1, type: 'info', text: 'Başlama vuruşu geldi. İki teknik plan da sahada.' },
+      { minute: 45, team: 1, type: 'info', text: 'Devre arası. Soyunma odasında ayar çekiliyor.' },
+      { minute: 60, team: 1, type: 'momentum', text: 'Tempo yeniden yükseldi, orta saha savaşı sertleşiyor.' },
+      { minute: 75, team: 1, type: 'momentum', text: 'Son bölüm. Risk alan taraf maçı koparabilir.' },
+    ],
+  };
+};
 
-  const possessionBase = clamp(50 + (team1.control + form1 - team2.control - form2) * 0.5, 30, 70);
+/** The team as it plays this minute, with any boost that is active now. */
+const boostedTeam = (team: Team, side: 1 | 2, minute: number, boosts: LineBoost[]): Team => {
+  const active = boosts.filter((boost) => boost.side === side && minute >= boost.from && minute <= boost.to);
+  if (active.length === 0) return team;
+  const lifted = { ...team };
+  active.forEach((boost) => {
+    lifted[boost.line] = Math.min(99, lifted[boost.line] + boost.amount);
+  });
+  return lifted;
+};
 
-  const addChance = (minute: number, side: 1 | 2) => {
+/** Plays one minute: chances for both sides, then fouls. Mutates the state. */
+export const playMinute = (state: MatchState, minute: number, rng: Rng, boosts: LineBoost[] = []) => {
+  const team1 = boostedTeam(state.teams[0], 1, minute, boosts);
+  const team2 = boostedTeam(state.teams[1], 2, minute, boosts);
+  const { stats, events } = state;
+  const userFormBonus = state.form;
+  const form1 = team1.isUser ? userFormBonus : 0;
+  const form2 = team2.isUser ? userFormBonus : 0;
+
+  const addChance = (side: 1 | 2) => {
     const attackingTeam = side === 1 ? team1 : team2;
     const defendingTeam = side === 1 ? team2 : team1;
     const attackForm = attackingTeam.isUser ? userFormBonus : 0;
@@ -71,22 +118,22 @@ export const calculateFullMatch = (team1: Team, team2: Team, userFormBonus: numb
       stats.shots1 += 1;
       stats.xg1 = rounded(stats.xg1 + xg);
       if (isOnTarget) stats.onTarget1 += 1;
-      if (isGoal) score1 += 1;
+      if (isGoal) state.score1 += 1;
     } else {
       stats.shots2 += 1;
       stats.xg2 = rounded(stats.xg2 + xg);
       if (isOnTarget) stats.onTarget2 += 1;
-      if (isGoal) score2 += 1;
+      if (isGoal) state.score2 += 1;
     }
 
     if (isGoal) {
-      momentum = clamp(momentum + (side === 1 ? 9 : -9), 8, 92);
-      events.push({ minute, team: side, type: 'goal', scorer, xg, score: `${score1} - ${score2}`, text: `GOL! ${scorer} bitirdi. xG ${xg.toFixed(2)}.` });
+      state.momentum = clamp(state.momentum + (side === 1 ? 9 : -9), 8, 92);
+      events.push({ minute, team: side, type: 'goal', scorer, xg, score: `${state.score1} - ${state.score2}`, text: `GOL! ${scorer} bitirdi. xG ${xg.toFixed(2)}.` });
       return;
     }
 
     if (isOnTarget) {
-      momentum = clamp(momentum + (side === 1 ? 2 : -2), 8, 92);
+      state.momentum = clamp(state.momentum + (side === 1 ? 2 : -2), 8, 92);
       events.push({ minute, team: side, type: 'save', xg, text: `${attackingTeam.name} kaleyi buldu, kaleci çıkardı. xG ${xg.toFixed(2)}.` });
       return;
     }
@@ -101,7 +148,7 @@ export const calculateFullMatch = (team1: Team, team2: Team, userFormBonus: numb
     events.push({ minute, team: side, type: 'shot', xg, text: `${attackingTeam.name} şut denedi, top dışarıda. xG ${xg.toFixed(2)}.` });
   };
 
-  const addCard = (minute: number, side: 1 | 2) => {
+  const addCard = (side: 1 | 2) => {
     const team = side === 1 ? team1 : team2;
     const isRed = rng() < clamp(0.025 + team.risk * 0.0007 - team.discipline * 0.00025, 0.012, 0.09);
 
@@ -114,33 +161,44 @@ export const calculateFullMatch = (team1: Team, team2: Team, userFormBonus: numb
       stats.yellow2 += 1;
     }
 
-    momentum = clamp(momentum + (side === 1 ? -5 : 5) * (isRed ? 2 : 1), 8, 92);
+    state.momentum = clamp(state.momentum + (side === 1 ? -5 : 5) * (isRed ? 2 : 1), 8, 92);
     events.push({ minute, team: side, type: 'card', card: isRed ? 'red' : 'yellow', text: `${team.name} için ${isRed ? 'kırmızı' : 'sarı'} kart. Denge değişti.` });
   };
 
-  for (let minute = 2; minute <= 90; minute += 1) {
-    const tempo = (team1.tempo + team2.tempo) / 190;
-    const possessionLean = (possessionBase - 50) / 100;
-    const chance1 = clamp(0.046 + tempo * 0.046 + (team1.attack + form1 - team2.defense - form2) * 0.0025 + possessionLean * 0.09 + (momentum - 50) * 0.001, 0.02, 0.22);
-    const chance2 = clamp(0.046 + tempo * 0.046 + (team2.attack + form2 - team1.defense - form1) * 0.0025 - possessionLean * 0.09 + (50 - momentum) * 0.001, 0.02, 0.22);
-    const foulChance1 = clamp(0.005 + team1.risk * 0.00018 + team2.tempo * 0.00008 - team1.discipline * 0.00005, 0.004, 0.026);
-    const foulChance2 = clamp(0.005 + team2.risk * 0.00018 + team1.tempo * 0.00008 - team2.discipline * 0.00005, 0.004, 0.026);
+  const tempo = (team1.tempo + team2.tempo) / 190;
+  // Recomputed each minute so a midfield boost (the Maestro's move) tilts the game while it lasts; equals possessionBase otherwise.
+  const possessionLean = (clamp(50 + (team1.control + form1 - team2.control - form2) * 0.5, 30, 70) - 50) / 100;
+  const momentum = state.momentum;
+  const chance1 = clamp(0.046 + tempo * 0.046 + (team1.attack + form1 - team2.defense - form2) * 0.0025 + possessionLean * 0.09 + (momentum - 50) * 0.001, 0.02, 0.22);
+  const chance2 = clamp(0.046 + tempo * 0.046 + (team2.attack + form2 - team1.defense - form1) * 0.0025 - possessionLean * 0.09 + (50 - momentum) * 0.001, 0.02, 0.22);
+  const foulChance1 = clamp(0.005 + team1.risk * 0.00018 + team2.tempo * 0.00008 - team1.discipline * 0.00005, 0.004, 0.026);
+  const foulChance2 = clamp(0.005 + team2.risk * 0.00018 + team1.tempo * 0.00008 - team2.discipline * 0.00005, 0.004, 0.026);
 
-    if (rng() < chance1) addChance(minute, 1);
-    if (rng() < chance2) addChance(minute, 2);
-    if (rng() < foulChance1) addCard(minute, 1);
-    if (rng() < foulChance2) addCard(minute, 2);
-  }
+  if (rng() < chance1) addChance(1);
+  if (rng() < chance2) addChance(2);
+  if (rng() < foulChance1) addCard(1);
+  if (rng() < foulChance2) addCard(2);
+};
 
-  stats.possession = Math.round(clamp(possessionBase + (stats.red2 - stats.red1) * 5 + (rng() * 5 - 2.5), 26, 74));
-  stats.momentum = Math.round(clamp(momentum, 0, 100));
-  events.sort((a, b) => a.minute - b.minute || (a.type === 'goal' ? -1 : 1));
+/** Final whistle: settles possession and momentum and orders the events. */
+export const finishMatch = (state: MatchState, rng: Rng): FullMatchResult => {
+  const stats = { ...state.stats };
+  stats.possession = Math.round(clamp(state.possessionBase + (stats.red2 - stats.red1) * 5 + (rng() * 5 - 2.5), 26, 74));
+  stats.momentum = Math.round(clamp(state.momentum, 0, 100));
+  const events = [...state.events].sort((a, b) => a.minute - b.minute || (a.type === 'goal' ? -1 : 1));
+  const [team1, team2] = state.teams;
 
   return {
-    s1: score1,
-    s2: score2,
-    winnerId: score1 > score2 ? team1.id : score2 > score1 ? team2.id : null,
+    s1: state.score1,
+    s2: state.score2,
+    winnerId: state.score1 > state.score2 ? team1.id : state.score2 > state.score1 ? team2.id : null,
     events,
     finalStats: stats,
   };
+};
+
+export const calculateFullMatch = (team1: Team, team2: Team, userFormBonus: number, rng: Rng = Math.random): FullMatchResult => {
+  const state = startMatch(team1, team2, userFormBonus, rng);
+  for (let minute = 2; minute <= 90; minute += 1) playMinute(state, minute, rng);
+  return finishMatch(state, rng);
 };
