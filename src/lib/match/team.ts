@@ -2,7 +2,7 @@ import type { Player } from '@/types';
 import type { MentalityType } from '@/store/useTeamStore';
 import { FORMATIONS, FormationType } from '@/lib/formations';
 import { getCaptainRole } from '@/lib/captain';
-import type { Line, LineRatings, Team } from './types';
+import type { Line, LineRatings, LineupPlayer, Team } from './types';
 
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 export const rounded = (value: number) => Math.round(value * 100) / 100;
@@ -61,6 +61,17 @@ export const squadLineRatings = (players: Player[], fallback: number): LineRatin
  * Every mentality adds the same +3 to the three outfield lines; they differ in where it goes and in tempo and risk.
  * The engine turns risk into exposure: a pressing side leaves space behind, which a deep block can counter into.
  */
+const laneOfPosition = (position: string) => (position === 'SLB' || position === 'SLK' ? -1 : position === 'SĞB' || position === 'SĞK' ? 1 : 0);
+
+/** Pitch lineup from (position, player) pairs; positions decide line and side. */
+export const lineupFrom = (entries: { position: string; player: Player }[]): LineupPlayer[] =>
+  entries.map(({ position, player }) => ({
+    name: player.name,
+    number: player.jersey_number,
+    line: lineOfPosition(position),
+    lane: laneOfPosition(position),
+  }));
+
 export const mentalityBoosts = (mentality: MentalityType | null | undefined) => {
   if (mentality === 'Gegenpress') {
     return { attack: 4, control: 1, defense: -2, tempo: 12, risk: 12, discipline: -6 };
@@ -82,6 +93,7 @@ export const buildTeam = (input: {
   isUser?: boolean;
   lines?: LineRatings;
   captain?: Player | null;
+  lineup?: LineupPlayer[];
 }): Team => {
   const boosts = mentalityBoosts(input.mentality);
   const lines: LineRatings = { ...(input.lines ?? { goalkeeper: input.rating, defense: input.rating, control: input.rating, attack: input.rating }) };
@@ -104,5 +116,6 @@ export const buildTeam = (input: {
     risk: Math.round(clamp(45 + boosts.risk + (input.rating - 80) * 0.8, 18, 85)),
     discipline: Math.round(clamp(72 + boosts.discipline + disciplineBonus - boosts.risk * 0.25, 38, 96)),
     captainLine: role?.line ?? null,
+    lineup: input.lineup ?? [],
   };
 };

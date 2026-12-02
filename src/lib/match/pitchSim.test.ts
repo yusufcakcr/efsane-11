@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { calculateFullMatch } from './engine';
+import { buildOpponentLadder } from './series';
+import { chancesFromEvents, PitchSim } from './pitchSim';
+import { seededRng } from './rng';
+
+/** Plays a whole match on the pitch at the given seconds per match minute, in 1/60 s steps. */
+const playOnPitch = (seed: number, secondsPerMinute = 0.45) => {
+  const rng = seededRng(seed);
+  const [home, away] = buildOpponentLadder(86, rng).slice(1, 3);
+  const result = calculateFullMatch(home, away, 0, rng);
+  const sim = new PitchSim([home.lineup, away.lineup], chancesFromEvents(result.events), seededRng(seed + 1));
+  const dt = 1 / 60;
+  // Same rule as the match screen: the clock holds at a goal minute until the pitch has shown that goal.
+  let minute = 0;
+  let held = 0;
+  while (minute < 90) {
+    sim.step(dt, minute);
+    const next = Math.min(90, minute + dt / secondsPerMinute);
+    const waiting = sim.goals[0] + sim.goals[1] < sim.goalsDueBy(Math.floor(next));
+    if (waiting && held < 12) held += dt;
+    else {
+      minute = next;
+      held = 0;
+    }
+  }
+  // Let the last chance finish travelling after the final whistle.
+  for (let t = 0; t < 6; t += dt) sim.step(dt, 90);
+  return { result, sim };
+};
+
+describe('2D saha', () => {
+  it('her iki kadroyu 11 kişi dizer', () => {
+    const { sim } = playOnPitch(1);
+    expect(sim.players[0]).toHaveLength(11);
+    expect(sim.players[1]).toHaveLength(11);
+  });
+
+  it('sahadaki goller motorun skoruyla aynı ve tüm pozisyonlar oynanır', () => {
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const { result, sim } = playOnPitch(seed);
+      expect(sim.goals, `seed ${seed}`).toEqual([result.s1, result.s2]);
+      expect(sim.chancesPlayed, `seed ${seed}`).toBe(chancesFromEvents(result.events).length);
+    }
+  });
+
+  it('hızlı modda da skor tutar', () => {
+    for (let seed = 30; seed <= 40; seed += 1) {
+      const { result, sim } = playOnPitch(seed, 0.15);
+      expect(sim.goals, `seed ${seed}`).toEqual([result.s1, result.s2]);
+    }
+  });
+
+  it('oyuncular saha dışına çıkmaz', () => {
+    const { sim } = playOnPitch(5);
+    sim.players.flat().forEach((player) => {
+      expect(player.x).toBeGreaterThanOrEqual(1);
+      expect(player.x).toBeLessThanOrEqual(99);
+      expect(player.y).toBeGreaterThanOrEqual(1);
+      expect(player.y).toBeLessThanOrEqual(63);
+    });
+  });
+});

@@ -8,6 +8,14 @@ export type Line = CaptainLine;
 
 export type LineRatings = Record<Line, number>;
 
+/** A player as the 2D pitch draws them: shirt number, line and side of the pitch (-1 left, 0 centre, 1 right). */
+export interface LineupPlayer {
+  name: string;
+  number: number;
+  line: Line;
+  lane: number;
+}
+
 export interface Team {
   id: string;
   name: string;
@@ -24,6 +32,8 @@ export interface Team {
   discipline: number;
   /** Line the captain lifted, kept for the match report. */
   captainLine?: Line | null;
+  /** Starting eleven for the pitch view; empty when a team has no known players. */
+  lineup: LineupPlayer[];
 }
 
 export interface Match {

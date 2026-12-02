@@ -2,7 +2,8 @@ import type { Player, Squad } from '@/types';
 import type { MentalityType } from '@/store/useTeamStore';
 import type { FormationType } from '@/lib/formations';
 import { mockSquads } from '@/lib/mockData';
-import { buildTeam, clamp, squadLineRatings, userLineRatings } from './team';
+import { FORMATIONS } from '@/lib/formations';
+import { buildTeam, clamp, lineupFrom, squadLineRatings, userLineRatings } from './team';
 import type { LineRatings, Match, Rng, SeriesRecord, Team } from './types';
 
 export const SERIES_LENGTH = 5;
@@ -58,6 +59,7 @@ export const buildOpponentLadder = (userRating: number, rng: Rng = Math.random, 
       mentality: OPPONENT_MENTALITIES[Math.floor(rng() * OPPONENT_MENTALITIES.length)],
       scorers: squadScorers(squad.players),
       lines: shiftLines(squadLineRatings(squad.players, rating), target - rating),
+      lineup: lineupFrom(squad.players.map((player) => ({ position: player.position, player }))),
     });
   });
 };
@@ -87,6 +89,12 @@ export const buildUserTeam = (input: {
     // The team rating already includes the captain's display bonus; lines use raw ratings and the captain's line bonus instead.
     lines: userLineRatings(input.players, input.formationId, input.rating),
     captain,
+    lineup: lineupFrom(
+      (FORMATIONS.find((entry) => entry.id === input.formationId) ?? FORMATIONS[1]).positions.flatMap((slot) => {
+        const player = input.players[slot.index];
+        return player ? [{ position: slot.allowedPosition, player }] : [];
+      }),
+    ),
   });
 };
 

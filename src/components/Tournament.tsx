@@ -1,10 +1,12 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Trophy, BellRing, Share2, Activity, X, Crown, FileText, Play } from 'lucide-react';
 import { useTeamStore, MentalityType } from '@/store/useTeamStore';
 import { toPng } from 'html-to-image';
 import Pitch from './Pitch';
+import MatchPitch from './MatchPitch';
+import { chancesFromEvents, PitchSim } from '@/lib/match/pitchSim';
 import { getCaptainRole } from '@/lib/captain';
 import { saveTeamSnapshot } from '@/lib/localStats';
 import type { CaptainRole } from '@/lib/captain';
@@ -35,10 +37,17 @@ const CAPTAIN_LINE_LABEL: Record<CaptainRole['line'], string> = {
 };
 
 const SIM_SPEED_CONFIG: Record<SimSpeed, { minuteDelay: number; goalPause: number; postMatchPause: number }> = {
-  normal: { minuteDelay: 95, goalPause: 620, postMatchPause: 520 },
-  fast: { minuteDelay: 24, goalPause: 180, postMatchPause: 220 },
+  normal: { minuteDelay: 450, goalPause: 900, postMatchPause: 900 },
+  fast: { minuteDelay: 150, goalPause: 400, postMatchPause: 400 },
   hyper: { minuteDelay: 2, goalPause: 24, postMatchPause: 80 },
 };
+
+/** Player run speed on the 2D pitch per playback speed; hyper skips the pitch and only shows the result. */
+const PITCH_SPEED: Record<SimSpeed, number> = { normal: 1, fast: 2.4, hyper: 0 };
+/** Longest the clock waits at a goal minute for the pitch to show the goal. */
+const GOAL_SHOW_TIMEOUT_MS = 12000;
+
+const newPitch = (match: Match, chances: ReturnType<typeof chancesFromEvents> = []) => new PitchSim([match.team1.lineup, match.team2.lineup], chances);
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -205,6 +214,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const [showPitchPreview, setShowPitchPreview] = useState(false);
   const [isEliminated, setIsEliminated] = useState(false);
   const [matchReports, setMatchReports] = useState<MatchReport[]>([]);
+  const [livePitch, setLivePitch] = useState<PitchSim | null>(null);
 
   const headlineRef = useRef<HTMLDivElement>(null);
   const pitchRef = useRef<HTMLDivElement>(null);
@@ -215,6 +225,10 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const latestPlayedMatch = completedMatches[completedMatches.length - 1] ?? null;
   const focusedMatch = matches.find((match) => match.id === activeMatchId) ?? latestPlayedMatch ?? nextMatch;
   const seriesFinished = seriesRecord.played === SERIES_LENGTH;
+  const pitchMatch = (isSimulating ? matches.find((match) => match.id === activeMatchId) : null) ?? nextMatch ?? latestPlayedMatch;
+  // Between matches the pitch shows the next lineups walking into shape.
+  const idlePitch = useMemo(() => (pitchMatch ? newPitch(pitchMatch) : null), [pitchMatch?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pitchUserSide: 0 | 1 = pitchMatch?.team2.isUser ? 1 : 0;
 
   const saveTournamentOutcome = (outcome: 'champion' | 'eliminated', headlineText: string) => {
     if (!formationId) return;
@@ -268,6 +282,8 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
     const userFormBonus = seriesFormBonus(recordBefore);
     const result = calculateFullMatch(nextMatch.team1, nextMatch.team2, userFormBonus);
     const speedConfig = SIM_SPEED_CONFIG[simSpeed];
+    const pitch = PITCH_SPEED[simSpeed] > 0 ? newPitch(nextMatch, chancesFromEvents(result.events)) : null;
+    setLivePitch(pitch);
 
     for (let minute = 1; minute <= 90; minute += 1) {
       setCurrentMatchMinute(minute);
@@ -280,6 +296,11 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
       }
 
       if (currentEvents.some((event) => event.type === 'goal')) {
+        // Hold the clock until the pitch has played the goal out, so the scoreboard and the pitch agree.
+        const heldSince = Date.now();
+        while (pitch && pitch.goals[0] + pitch.goals[1] < pitch.goalsDueBy(minute) && Date.now() - heldSince < GOAL_SHOW_TIMEOUT_MS) {
+          await wait(100);
+        }
         await wait(speedConfig.goalPause);
       }
 
@@ -289,6 +310,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
     setLiveStats({ ...result.finalStats });
     setLiveScore({ s1: result.s1, s2: result.s2 });
     await wait(speedConfig.postMatchPause);
+    setLivePitch(null);
 
     const playedMatch: Match = {
       ...nextMatch,
@@ -408,6 +430,23 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
 
           {currentMatchMinute && <div className="bg-red-600 px-8 py-3 border-2 border-black shadow-[5px_5px_0px_0px_#000] font-mono font-black text-3xl">{currentMatchMinute}&apos;</div>}
         </div>
+
+        {pitchMatch && (
+          <div className="border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex items-center justify-between gap-3 bg-black px-3 py-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white">
+              <span className="flex min-w-0 items-center gap-2"><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${pitchUserSide === 0 ? 'bg-[#EF9F27]' : 'bg-[#378ADD]'}`} /><span className="truncate">{pitchMatch.team1.name}</span></span>
+              <span className="shrink-0 opacity-60">{livePitch ? `${currentMatchMinute ?? 0}'` : simSpeed === 'hyper' && isSimulating ? 'Hiper: saha atlanıyor' : 'Maç öncesi'}</span>
+              <span className="flex min-w-0 items-center justify-end gap-2"><span className="truncate">{pitchMatch.team2.name}</span><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${pitchUserSide === 1 ? 'bg-[#EF9F27]' : 'bg-[#378ADD]'}`} /></span>
+            </div>
+            <MatchPitch
+              sim={livePitch ?? idlePitch}
+              minute={livePitch ? currentMatchMinute : null}
+              msPerMinute={SIM_SPEED_CONFIG[simSpeed].minuteDelay}
+              speed={Math.max(1, PITCH_SPEED[simSpeed])}
+              userSide={pitchUserSide}
+            />
+          </div>
+        )}
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
