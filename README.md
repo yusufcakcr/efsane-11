@@ -7,7 +7,7 @@
 
 <h3>Efsane kadrolardan kendi 11'ini kur, kaptanını seç, 5 maçlık seride kupayı kovala.</h3>
 
-<a href="https://efsane-11.vercel.app"><img alt="Canlı demo" src="https://img.shields.io/badge/canl%C4%B1%20demo-efsane--11.vercel.app-1f5134?style=flat-square&logo=vercel&logoColor=white"></a> <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16.2-000000?style=flat-square&logo=nextdotjs&logoColor=white"> <img alt="React 19" src="https://img.shields.io/badge/React-19.2-149eca?style=flat-square&logo=react&logoColor=white"> <img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white"> <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind%20CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white"> <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-c9961b?style=flat-square"></a>
+<a href="https://efsane-11.vercel.app"><img alt="Canlı demo" src="https://img.shields.io/badge/canl%C4%B1%20demo-efsane--11.vercel.app-1f5134?style=flat-square&logo=vercel&logoColor=white"></a> <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16.4-000000?style=flat-square&logo=nextdotjs&logoColor=white"> <img alt="React 19" src="https://img.shields.io/badge/React-19.2-149eca?style=flat-square&logo=react&logoColor=white"> <img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white"> <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind%20CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white"> <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-c9961b?style=flat-square"></a>
 
 <a href="https://efsane-11.vercel.app"><b>Hemen oyna</b></a> · <a href="#nasıl-oynanır">Nasıl oynanır</a> · <a href="#özellikler">Özellikler</a> · <a href="#kurulum">Kurulum</a> · <a href="#yol-haritası">Yol haritası</a>
 
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://efsane-11.vercel.app">
-    <img src=".github/assets/03-captain.png" width="100%" alt="Kaptan seçim ekranı: 4-3-3 dizilişinde 11 oyuncu sahada, takım reytingi 92, kaptan olarak Hagi seçili">
+    <img src=".github/assets/03-captain.png" width="100%" alt="Kaptan seçim ekranı: 4-3-3 dizilişinde farklı kulüplerden 11 oyuncu, kulüp renklerinde forma rozetleriyle; takım reytingi 92, kaptan Hagi">
   </a>
 </p>
 
@@ -35,19 +35,19 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 1. **Kurulum.** Kadro adını yaz, dizilişi ve zihniyeti seç, Klasik ya da Gizlilik modunu belirle.
 2. **Draft.** Rastgele bir efsane kadro gelir. Oyuncuya tıkla, pozisyonuna uyan slota yerleştir. Gelen kadroyu beğenmezsen takımı ya da sezonu değiştirebilirsin.
 3. **Kaptan.** 11/11 dolunca zar akışı kapanır ve kaptan seçim ekranı açılır. Kaptan seçmeden turnuvaya geçemezsin.
-4. **5 maçlık seri.** Beş rakibe karşı dakika dakika oynanan maçlar. Kupa için 15 puanın en az 10'unu toplaman gerekiyor.
+4. **5 maçlık seri.** Gerçek kadrolardan gelen, zayıftan güçlüye beş rakip. Maçlar yukarıdan bakışlı 2D sahada canlı oynanıyor. Kupa için 15 puanın en az 10'unu toplaman gerekiyor.
 5. **Paylaş.** Seri manşetini, kadro görselini ya da paylaşım linkini al.
 
 ## Ekran görüntüleri
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/02-draft.png" alt="Draft paneli: gelen kadro Fenerbahçe 2013-2014, oyuncu listesi ve boş 4-3-3 sahası"></td>
-    <td width="50%"><img src=".github/assets/04-tournament-live.png" alt="Turnuva canlı maç ekranı: 38. dakika, 3-0, topa sahip olma, şut, xG ve momentum istatistikleri"></td>
+    <td width="50%"><img src=".github/assets/02-draft.png" alt="Draft paneli: gelen kadro Fenerbahçe 2007-2008, forma rozetli oyuncu listesi, sahada 3/11 oyuncu"></td>
+    <td width="50%"><img src=".github/assets/04-tournament-live.png" alt="Canlı maç: 2D sahada iki takım, rakip Beşiktaş 2015-2016 kendi renklerinde; yanda skor, xG ve momentum"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Draft.</b> Gelen kadrodan oyuncu seç, pozisyonuna uyan slota yerleştir.</sub></td>
-    <td align="center"><sub><b>Canlı maç.</b> Skor, xG, topa sahip olma ve momentum dakika dakika güncellenir.</sub></td>
+    <td align="center"><sub><b>Canlı maç.</b> Motorun ürettiği pozisyonlar 2D sahada oynanır; skor ve istatistikler dakika dakika güncellenir.</sub></td>
   </tr>
 </table>
 
@@ -57,8 +57,8 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/01-home.png" alt="Kurulum ekranı: kadro adı, 10 diziliş, üç zihniyet seçeneği ve mod düğmesi"></td>
-    <td width="50%"><img src=".github/assets/05-tournament-result.png" alt="Seri sonu gazete manşeti: TARIH YAZILDI, 15/15 puan, Manşeti indir düğmesi"></td>
+    <td width="50%"><img src=".github/assets/01-home.png" alt="Kurulum ekranı: kadro adı, 10 diziliş, üç zihniyet seçeneği ve mod düğmesi; 4-3-3 ve Dengeli seçili"></td>
+    <td width="50%"><img src=".github/assets/05-tournament-result.png" alt="Seri sonu gazete manşeti: TARİH YAZILDI, 11/15 puan, Manşeti indir düğmesi"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Kurulum.</b> Diziliş, zihniyet ve mod seçimi.</sub></td>
@@ -95,15 +95,24 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
   </tr>
   <tr>
     <td><b>Kaptan</b></td>
-    <td>Kaptanın pozisyonu rolünü ve takım reytingine eklenen bonusu belirler (tablo aşağıda).</td>
+    <td>Kaptanın pozisyonu rolünü belirler: rol, takım reytingine küçük bir bonus ve maçta kendi hattına gerçek bir güç ekler (tablo aşağıda).</td>
   </tr>
   <tr>
     <td><b>Turnuva</b></td>
     <td>
-      5 rakip, iç saha ve deplasman sırayla değişir. Dakika dakika canlı anlatım.<br>
-      Maç istatistikleri: xG, şut, isabetli şut, topa sahip olma, korner, kart, momentum.<br>
+      Gerçek kadrolardan, her oyunda farklı 5 rakip; zayıftan güçlüye dizilir, iç saha ve deplasman sırayla değişir.<br>
+      2D maç ekranı: oyuncular dizilişe göre hareket eder, pres yapar, boşluğa koşar. Sonucu maç motoru belirler, goller hep sahada gösterilir.<br>
+      Maç istatistikleri: xG, şut, isabetli şut, topa sahip olma, korner, kart, momentum. Dakika dakika canlı anlatım.<br>
       Her maçtan sonra maç raporu ve maçın adamı. Seri sonunda indirilebilir gazete manşeti.<br>
-      Simülasyon hızı: Normal, Hızlı, Hiper.
+      Hız: Normal ve Hızlı modda maç sahada oynanır, Hiper modda saha atlanır ve sonuç hemen gelir.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Maç motoru</b></td>
+    <td>
+      Her hat (kaleci, savunma, orta saha, hücum) dizilişteki slotlardan hesaplanır; bir hatta fazla oyuncu o hattı güçlendirir, eksik oyuncu zayıflatır.<br>
+      Kaleci şutların gole dönme olasılığını değiştirir. Zihniyetlerin bedeli var: Gegenpress arkada boşluk bırakır, Otobüsü Çek risk alan rakibe kontra atar.<br>
+      Denge Vitest ile ölçülür: kaptan, kaleci, diziliş ve zihniyetin kupa oranına etkisi testlerde.
     </td>
   </tr>
   <tr>
@@ -127,14 +136,14 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 <summary><b>Kaptan rolleri</b></summary>
 <br>
 
-| Kaptanın pozisyonu | Rol | Bonus |
-| --- | --- | --- |
-| Kaleci (KL) | Son Kale | +1 |
-| Defans (STP, SLB, SĞB) | Duvar Lider | +1 |
-| Orta saha (MO) | Maestro | +2 |
-| Diğer pozisyonlar (kanat, forvet) | Bitirici Kaptan | +2 |
+| Kaptanın pozisyonu | Rol | Reyting bonusu | Maçtaki etkisi |
+| --- | --- | --- | --- |
+| Kaleci (KL) | Son Kale | +1 | Kaleci +6 |
+| Defans (STP, SLB, SĞB) | Duvar Lider | +1 | Savunma +5, daha az kart |
+| Orta saha (MO) | Maestro | +2 | Orta saha +5 |
+| Diğer pozisyonlar (kanat, forvet) | Bitirici Kaptan | +2 | Hücum +5 |
 
-Bonus takım reytingine eklenir, reyting 99'u geçmez.
+Reyting bonusu ekrandaki takım reytingine eklenir (en çok 99). Maçtaki etki, kaptanın hattını motorda gerçekten güçlendirir.
 
 </details>
 
@@ -151,7 +160,7 @@ Bonus takım reytingine eklenir, reyting 99'u geçmez.
 | Bursaspor | 2009-2010, 2014-2015 |
 | Başakşehir | 2019-2020 |
 
-Serideki rakipler sırasıyla: Bursaspor 2010 (R80), Trabzonspor 2011 (R81), Fenerbahçe 2008 (R82), Beşiktaş 2017 (R83), Galatasaray 2000 (R84).
+Serideki 5 rakip her oyunda bu kadrolardan seçilir: ilk maç senden zayıf, final senden güçlü. Rakip gücü kadronun gücünü yarı oranda izler, yani iyi draft hâlâ işe yarar. Rakipler sahaya kendi kadrolarıyla ve kulüp renkleriyle çıkar.
 
 </details>
 
@@ -177,6 +186,7 @@ Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 | `npm run build` | Üretim derlemesi alır |
 | `npm run start` | Derlenmiş uygulamayı çalıştırır |
 | `npm run lint` | ESLint kontrolünü çalıştırır |
+| `npm test` | Maç motoru, denge ve 2D saha testlerini (Vitest) çalıştırır |
 
 ## Teknolojiler
 
@@ -188,14 +198,16 @@ Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 | Görsel çıktı | html-to-image |
 | İkonlar | lucide-react |
 | Kod kontrolü | ESLint 9, eslint-config-next |
+| Test | Vitest |
 
 ## Proje yapısı
 
 ```text
 src/
 ├── app/          # page.tsx (kurulum ve oyun ekranı), layout, global stiller
-├── components/   # Pitch, PlayerList, SquadPanel, Tournament, ShareExportPanel, LeaderboardPanel
-├── lib/          # formations, mockData, captain, shareCode, localStats
+├── components/   # Pitch, PlayerList, SquadPanel, Tournament, MatchPitch, ShirtBadge, ShareExportPanel, LeaderboardPanel
+├── lib/          # formations, mockData, captain, clubColors, shareCode, localStats
+│   └── match/    # maç motoru (team, engine, series), 2D saha (pitchSim), testler
 ├── store/        # useTeamStore.ts (Zustand)
 └── types/        # ortak tipler
 ```
@@ -203,7 +215,10 @@ src/
 ## Yol haritası
 
 - [ ] Daha geniş oyuncu ve sezon havuzu
+- [x] 2D maç ekranı (prototip: `docs/prototypes/mac-motoru-v3.html`)
 - [x] Kulüp renklerinde forma rozetleri ve renk bantları (fotoğraf ve arma kullanılmıyor)
+- [ ] Kaptan hamlesi: maç içinde bir kez kullanılan karar
+- [ ] Günlük meydan okuma: herkese aynı zarlar
 - [ ] Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları
 - [ ] Daha zengin maç olayları: penaltı ve son dakika golü
 - [ ] Özel domain ve paylaşım sayfası
