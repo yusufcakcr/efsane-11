@@ -25,7 +25,7 @@ EFSANE-11 tarayıcıda oynanan bir kadro kurma oyunu. Galatasaray, Fenerbahçe, 
 
 Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıcıda üretiliyor.
 
-## ⚽ Nasıl oynanır
+## Nasıl oynanır
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/flow-dark.svg">
@@ -131,7 +131,7 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 | --- | --- | --- |
 | Kaleci (KL) | Son Kale | +1 |
 | Defans (STP, SLB, SĞB) | Duvar Lider | +1 |
-| Orta saha (MO, OOS) | Maestro | +2 |
+| Orta saha (MO) | Maestro | +2 |
 | Diğer pozisyonlar (kanat, forvet) | Bitirici Kaptan | +2 |
 
 Bonus takım reytingine eklenir, reyting 99'u geçmez.
@@ -205,7 +205,7 @@ src/
 - [ ] Daha geniş oyuncu ve sezon havuzu
 - [ ] Takım logoları ve oyuncu görselleri
 - [ ] Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları
-- [ ] Daha zengin maç olayları: penaltı, kırmızı kart, son dakika golü
+- [ ] Daha zengin maç olayları: penaltı ve son dakika golü
 - [ ] Özel domain ve paylaşım sayfası
 
 ## Lisans
