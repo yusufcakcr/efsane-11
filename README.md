@@ -54,3 +54,7 @@ npm run build
 - Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları.
 - Daha zengin maç olayları: penaltı, kırmızı kart, son dakika golü.
 - Özel domain ve paylaşım sayfası.
+
+## Lisans
+
+[MIT](LICENSE)
