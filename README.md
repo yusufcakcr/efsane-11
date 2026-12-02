@@ -1,59 +1,212 @@
-# EFSANE-11
+<div align="center">
 
-EFSANE-11, Türk futbolseverlerin kulüp tarihindeki efsane oyunculardan kendi rüya 11'lerini kurabildiği, kaptanını seçip turnuvaya sokabildiği ve sosyal medya için kadro görseli üretebildiği bir Next.js oyunudur.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img alt="EFSANE-11: Türk futbolunun efsane kadrolarından rüya 11'ini kur" src=".github/assets/banner-light.svg" width="100%">
+</picture>
 
-## Canlı Demo
+<h3>Efsane kadrolardan kendi 11'ini kur, kaptanını seç, 5 maçlık seride kupayı kovala.</h3>
 
-[efsane-11.vercel.app](https://efsane-11.vercel.app/)
+<a href="https://efsane-11.vercel.app"><img alt="Canlı demo" src="https://img.shields.io/badge/canl%C4%B1%20demo-efsane--11.vercel.app-1f5134?style=flat-square&logo=vercel&logoColor=white"></a> <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16.2-000000?style=flat-square&logo=nextdotjs&logoColor=white"> <img alt="React 19" src="https://img.shields.io/badge/React-19.2-149eca?style=flat-square&logo=react&logoColor=white"> <img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white"> <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind%20CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white"> <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-c9961b?style=flat-square"></a>
 
-## Vizyon
+<a href="https://efsane-11.vercel.app"><b>Hemen oyna</b></a> · <a href="#nasıl-oynanır">Nasıl oynanır</a> · <a href="#özellikler">Özellikler</a> · <a href="#kurulum">Kurulum</a> · <a href="#yol-haritası">Yol haritası</a>
 
-Referans noktamız, 7a0.com.br'nin hızlı ve kullanıcı dostu kadro kurma deneyimi. Farkımız ise Türkiye futbol kültürüne yaslanan oyunlaştırma: Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Milli Takım ve diğer yerel hikâyeler üzerinden efsane kadrolar kurmak, onları turnuvada sahaya çıkarmak ve paylaşılabilir çıktılar üretmek.
+</div>
+
+<br>
+
+<p align="center">
+  <a href="https://efsane-11.vercel.app">
+    <img src=".github/assets/03-captain.png" width="100%" alt="Kaptan seçim ekranı: 4-3-3 dizilişinde 11 oyuncu sahada, takım reytingi 92, kaptan olarak Hagi seçili">
+  </a>
+</p>
+
+EFSANE-11 tarayıcıda oynanan bir kadro kurma oyunu. Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Bursaspor ve Başakşehir'in 14 unutulmaz sezonundan oyuncu çekiyorsun, en iyi 11'ini sahaya diziyorsun, sonra bu kadro 5 maçlık bir seride sahaya çıkıyor. Seri bitince elinde bir gazete manşeti ve paylaşmaya hazır bir kadro görseli oluyor.
+
+Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıcıda üretiliyor.
+
+## ⚽ Nasıl oynanır
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/flow-dark.svg">
+  <img alt="Oyun akışı: 1 Kurulum, 2 Draft, 3 Kaptan, 4 Beş maçlık seri, 5 Paylaş" src=".github/assets/flow-light.svg" width="100%">
+</picture>
+
+1. **Kurulum.** Kadro adını yaz, dizilişi ve zihniyeti seç, Klasik ya da Gizlilik modunu belirle.
+2. **Draft.** Rastgele bir efsane kadro gelir. Oyuncuya tıkla, pozisyonuna uyan slota yerleştir. Gelen kadroyu beğenmezsen takımı ya da sezonu değiştirebilirsin.
+3. **Kaptan.** 11/11 dolunca zar akışı kapanır ve kaptan seçim ekranı açılır. Kaptan seçmeden turnuvaya geçemezsin.
+4. **5 maçlık seri.** Beş rakibe karşı dakika dakika oynanan maçlar. Kupa için 15 puanın en az 10'unu toplaman gerekiyor.
+5. **Paylaş.** Seri manşetini, kadro görselini ya da paylaşım linkini al.
+
+## Ekran görüntüleri
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/02-draft.png" alt="Draft paneli: gelen kadro Fenerbahçe 2013-2014, oyuncu listesi ve boş 4-3-3 sahası"></td>
+    <td width="50%"><img src=".github/assets/04-tournament-live.png" alt="Turnuva canlı maç ekranı: 38. dakika, 3-0, topa sahip olma, şut, xG ve momentum istatistikleri"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Draft.</b> Gelen kadrodan oyuncu seç, pozisyonuna uyan slota yerleştir.</sub></td>
+    <td align="center"><sub><b>Canlı maç.</b> Skor, xG, topa sahip olma ve momentum dakika dakika güncellenir.</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Daha fazla ekran görüntüsü</b></summary>
+<br>
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/01-home.png" alt="Kurulum ekranı: kadro adı, 10 diziliş, üç zihniyet seçeneği ve mod düğmesi"></td>
+    <td width="50%"><img src=".github/assets/05-tournament-result.png" alt="Seri sonu gazete manşeti: TARIH YAZILDI, 15/15 puan, Manşeti indir düğmesi"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Kurulum.</b> Diziliş, zihniyet ve mod seçimi.</sub></td>
+    <td align="center"><sub><b>Seri sonu.</b> Gazete manşeti PNG olarak indirilebilir.</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src=".github/assets/06-mobile.png" width="280" alt="Mobilde kaptan seçim ekranı">
+  <br>
+  <sub><b>Mobil.</b> Aynı akış telefonda tek sütunda çalışır.</sub>
+</p>
+
+</details>
 
 ## Özellikler
 
-- 7a0.com.br tarzında hızlı kadro kurma akışı.
-- Kadro adı, diziliş, zihniyet ve zorluk seçimi.
-- Pozisyon uyumlu tıkla-seç/tıkla-yerleştir oyuncu draft sistemi.
-- 11/11 tamamlanınca roll akışı kapanır ve büyük kaptan seçimi ekranı açılır.
-- Kaptan seçimi zorunludur; kaptan liderlik bonusu verir.
-- Turnuva modu: çeyrek finalden finale kadar canlı skor, istatistik ve maç raporu.
-- Normal, Hızlı ve Hiper simülasyon hızları.
-- Paylaşım linki, Story PNG ve kare kadro görseli export'u.
-- Yerel istatistik paneli: en çok seçilen efsaneler.
+<table>
+  <tr>
+    <td width="22%"><b>Kurulum</b></td>
+    <td>
+      Kadro adı (en çok 32 karakter) ve 10 diziliş: 4-4-2, 4-3-3, 4-2-3-1, 3-5-2, 3-4-3, 4-1-4-1, 5-3-2, 4-2-4, 4-3-2-1, 4-1-2-1-2.<br>
+      Üç zihniyet: Hücum (Gegenpress), Dengeli, Savunma (Otobüsü Çek).<br>
+      <b>Klasik mod</b> reytingleri baştan gösterir. <b>Gizlilik modunda</b> reytingler kadro tamamlanana kadar <code>??</code> olarak kalır.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Draft</b></td>
+    <td>
+      14 efsane kadro, 154 oyuncu. Gelen kadro rastgele seçilir.<br>
+      3 yeniden çekme hakkı: takımı ya da sezonu değiştir. Zar akışı Manuel ya da Oto.<br>
+      Tıkla seç, tıkla yerleştir. İkincil pozisyonu olan oyuncu iki farklı slota da oturabilir.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Kaptan</b></td>
+    <td>Kaptanın pozisyonu rolünü ve takım reytingine eklenen bonusu belirler (tablo aşağıda).</td>
+  </tr>
+  <tr>
+    <td><b>Turnuva</b></td>
+    <td>
+      5 rakip, iç saha ve deplasman sırayla değişir. Dakika dakika canlı anlatım.<br>
+      Maç istatistikleri: xG, şut, isabetli şut, topa sahip olma, korner, kart, momentum.<br>
+      Her maçtan sonra maç raporu ve maçın adamı. Seri sonunda indirilebilir gazete manşeti.<br>
+      Simülasyon hızı: Normal, Hızlı, Hiper.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Paylaşım</b></td>
+    <td>
+      Kadro <code>?team=</code> parametresine base64url olarak kodlanır, link açıldığında aynı kadro yüklenir. Sunucu tarafında kayıt yok.<br>
+      Story (9:16) ve kare (1:1) PNG kadro görseli.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Yerel istatistik</b></td>
+    <td>Son 40 kadro tarayıcının <code>localStorage</code> alanında tutulur. "En çok seçilen efsaneler" paneli bu kayıtlardan hesaplanır.</td>
+  </tr>
+  <tr>
+    <td><b>Tema</b></td>
+    <td>Açık ve koyu tema arasında tek tıkla geçiş.</td>
+  </tr>
+</table>
 
-## Teknolojiler
+<details>
+<summary><b>Kaptan rolleri</b></summary>
+<br>
 
-- Next.js 16
-- React 19
-- Tailwind CSS 4
-- Zustand
-- lucide-react
-- html-to-image
+| Kaptanın pozisyonu | Rol | Bonus |
+| --- | --- | --- |
+| Kaleci (KL) | Son Kale | +1 |
+| Defans (STP, SLB, SĞB) | Duvar Lider | +1 |
+| Orta saha (MO, OOS) | Maestro | +2 |
+| Diğer pozisyonlar (kanat, forvet) | Bitirici Kaptan | +2 |
 
-## Geliştirme
+Bonus takım reytingine eklenir, reyting 99'u geçmez.
+
+</details>
+
+<details>
+<summary><b>Kadro havuzu ve rakipler</b></summary>
+<br>
+
+| Kulüp | Sezonlar |
+| --- | --- |
+| Galatasaray | 1999-2000, 2012-2013, 2023-2024 |
+| Fenerbahçe | 2000-2001, 2007-2008, 2013-2014 |
+| Beşiktaş | 2002-2003, 2015-2016, 2020-2021 |
+| Trabzonspor | 2010-2011, 2021-2022 |
+| Bursaspor | 2009-2010, 2014-2015 |
+| Başakşehir | 2019-2020 |
+
+Serideki rakipler sırasıyla: Bursaspor 2010 (R80), Trabzonspor 2011 (R81), Fenerbahçe 2008 (R82), Beşiktaş 2017 (R83), Galatasaray 2000 (R84).
+
+</details>
+
+> [!NOTE]
+> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor. Oyuncu fotoğrafı ve kulüp logosu henüz yok.
+
+## Kurulum
+
+Next.js 16 için Node.js 20.9 veya üstü gerekir.
 
 ```bash
+git clone https://github.com/yusufcakcr/efsane-11.git
+cd efsane-11
 npm install
 npm run dev
 ```
 
-Uygulama varsayılan olarak `http://localhost:3000` adresinde çalışır.
+Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 
-## Kontroller
+| Komut | Ne yapar |
+| --- | --- |
+| `npm run dev` | Geliştirme sunucusunu başlatır |
+| `npm run build` | Üretim derlemesi alır |
+| `npm run start` | Derlenmiş uygulamayı çalıştırır |
+| `npm run lint` | ESLint kontrolünü çalıştırır |
 
-```bash
-npm run lint
-npm run build
+## Teknolojiler
+
+| Katman | Kullanılan |
+| --- | --- |
+| Çatı | Next.js 16 (App Router), React 19, TypeScript 5 |
+| Stil | Tailwind CSS 4 |
+| Durum yönetimi | Zustand 5 |
+| Görsel çıktı | html-to-image |
+| İkonlar | lucide-react |
+| Kod kontrolü | ESLint 9, eslint-config-next |
+
+## Proje yapısı
+
+```text
+src/
+├── app/          # page.tsx (kurulum ve oyun ekranı), layout, global stiller
+├── components/   # Pitch, PlayerList, SquadPanel, Tournament, ShareExportPanel, LeaderboardPanel
+├── lib/          # formations, mockData, captain, shareCode, localStats
+├── store/        # useTeamStore.ts (Zustand)
+└── types/        # ortak tipler
 ```
 
-## Yol Haritası
+## Yol haritası
 
-- Daha geniş oyuncu ve sezon havuzu.
-- Takım logoları ve oyuncu görselleri.
-- Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları.
-- Daha zengin maç olayları: penaltı, kırmızı kart, son dakika golü.
-- Özel domain ve paylaşım sayfası.
+- [ ] Daha geniş oyuncu ve sezon havuzu
+- [ ] Takım logoları ve oyuncu görselleri
+- [ ] Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları
+- [ ] Daha zengin maç olayları: penaltı, kırmızı kart, son dakika golü
+- [ ] Özel domain ve paylaşım sayfası
 
 ## Lisans
 

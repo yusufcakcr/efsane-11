@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">EFSANE-11</title>
+  <desc id="desc">Türk futbolunun efsane kadrolarından rüya 11'ini kur. Sağda 4-3-3 dizilişinde bir saha, kaptan altın renkte.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2215"/>
+      <stop offset="1" stop-color="#14402a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect x="0" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="64" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="128" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="192" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="256" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="320" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="384" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="448" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="512" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="576" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="640" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="704" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="768" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="832" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="896" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="960" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="1024" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="1088" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="1152" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/><rect x="1216" y="0" width="32" height="320" fill="#ffffff" fill-opacity="0.035"/>
+  <g font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+    <text x="72" y="104" font-size="16" font-weight="700" letter-spacing="4" fill="#e2b33c">KADRO KUR · SİMÜLE ET · KAZAN</text>
+    <text x="68" y="196" font-size="92" font-weight="800" font-style="italic" letter-spacing="-2" fill="#ffffff">EFSANE-11</text>
+    <rect x="72" y="214" width="96" height="6" rx="3" fill="#e2b33c"/>
+    <text x="72" y="258" font-size="23" font-weight="500" fill="#c9dccf">Türk futbolunun efsane kadrolarından rüya 11'ini kur.</text>
+  </g>
+  
+  <clipPath id="pitchClip"><rect x="760" y="40" width="460" height="240" rx="6"/></clipPath>
+  <g clip-path="url(#pitchClip)"><rect x="760.0" y="40" width="46.0" height="240" fill="#1c5236"/><rect x="806.0" y="40" width="46.0" height="240" fill="#1f5a3b"/><rect x="852.0" y="40" width="46.0" height="240" fill="#1c5236"/><rect x="898.0" y="40" width="46.0" height="240" fill="#1f5a3b"/><rect x="944.0" y="40" width="46.0" height="240" fill="#1c5236"/><rect x="990.0" y="40" width="46.0" height="240" fill="#1f5a3b"/><rect x="1036.0" y="40" width="46.0" height="240" fill="#1c5236"/><rect x="1082.0" y="40" width="46.0" height="240" fill="#1f5a3b"/><rect x="1128.0" y="40" width="46.0" height="240" fill="#1c5236"/><rect x="1174.0" y="40" width="46.0" height="240" fill="#1f5a3b"/>
+    <g fill="none" stroke="#d9efe0" stroke-opacity="0.55" stroke-width="2">
+      <rect x="768" y="48" width="444" height="224"/>
+      <line x1="990.0" y1="48" x2="990.0" y2="272"/>
+      <circle cx="990.0" cy="160.0" r="34"/>
+      <rect x="768" y="94.0" width="70" height="132"/>
+      <rect x="768" y="128.0" width="26" height="64"/>
+      <rect x="1142" y="94.0" width="70" height="132"/>
+      <rect x="1186" y="128.0" width="26" height="64"/>
+      <path d="M 838 138.0 A 26 26 0 0 1 838 182.0"/>
+      <path d="M 1142 138.0 A 26 26 0 0 0 1142 182.0"/>
+    </g>
+    <circle cx="990.0" cy="160.0" r="3" fill="#d9efe0" fill-opacity="0.55"/>
+  </g>
+  <rect x="754" y="34" width="472" height="252" rx="10" fill="none" stroke="#e2b33c" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="792" cy="160" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="862" cy="72" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="852" cy="130" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="852" cy="190" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="862" cy="248" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="948" cy="98" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="948" cy="222" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="1078" cy="86" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="1100" cy="160" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="1078" cy="234" r="11" fill="#f4f7f5" stroke="#0b2215" stroke-width="3"/>
+  <circle cx="936" cy="160" r="20" fill="#e2b33c" fill-opacity="0.25"/>
+  <circle cx="936" cy="160" r="13" fill="#e2b33c" stroke="#0b2215" stroke-width="3"/>
+  <path d="M 927 141 L 927 131 L 932 136 L 936 128 L 940 136 L 945 131 L 945 141 Z" fill="#e2b33c" stroke="#0b2215" stroke-width="2" stroke-linejoin="round"/>
+</svg>
