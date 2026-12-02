@@ -64,15 +64,15 @@ export default function PlayerList({ side = 'right' }: PlayerListProps) {
         <div className="border-b-2 border-black bg-yellow-500 p-6 text-black">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.25em] opacity-65">Son Adim</p>
-              <h2 className="mt-1 text-3xl font-black italic uppercase tracking-tighter">Kaptan Sec</h2>
+              <p className="text-[10px] font-black uppercase tracking-[0.25em] opacity-65">Son Adım</p>
+              <h2 className="mt-1 text-3xl font-black italic uppercase tracking-tighter">Kaptan Seç</h2>
             </div>
             <div className="grid h-14 w-14 place-items-center border-2 border-black bg-black text-yellow-500 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <Crown size={30} fill="currentColor" />
             </div>
           </div>
           <p className="mt-4 text-xs font-black uppercase leading-relaxed opacity-75">
-            Turnuva baslamadan once takim liderini sec.
+            Turnuva baslamadan once takim liderini seç.
           </p>
         </div>
 

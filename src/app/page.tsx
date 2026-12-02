@@ -148,7 +148,7 @@ export default function Home() {
         </header>
         {contactCopied && (
           <div className="fixed right-5 top-24 z-[100] border-2 border-black bg-yellow-500 px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]">
-            Mail kopyalandi
+            Mail kopyalandı
           </div>
         )}
         <div className="flex-1 p-4 lg:p-10 overflow-y-auto">
@@ -190,7 +190,7 @@ export default function Home() {
 
         {contactCopied && (
           <div className="fixed right-5 top-24 z-[100] border-2 border-black bg-yellow-500 px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]">
-            Mail kopyalandi
+            Mail kopyalandı
           </div>
         )}
       </header>
@@ -291,7 +291,7 @@ export default function Home() {
                     : 'bg-green-600 text-white shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-0 active:translate-y-0'}
                 `}
               >
-                {!isTeamFull ? `KADROYU TAMAMLA (${selectedPlayers.filter(p => p !== null).length}/11)` : !hasCaptain ? 'KAPTAN SEC' : 'TURNUVAYI BAŞLAT ⚔️'}
+                {!isTeamFull ? `KADROYU TAMAMLA (${selectedPlayers.filter(p => p !== null).length}/11)` : !hasCaptain ? 'KAPTAN SEÇ' : 'TURNUVAYI BAŞLAT ⚔️'}
               </button>
               {setupComplete && <ShareExportPanel isTeamFull={isTeamFull} hasCaptain={hasCaptain} />}
               <section className={`mt-6 border-2 border-black p-4 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] ${isDark ? 'bg-zinc-900 text-white' : 'bg-white text-black'}`}>
@@ -300,7 +300,7 @@ export default function Home() {
                     <Mail size={20} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-50">Iletisim</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-50">İletişim</p>
                     <a
                       href={CONTACT_MAILTO}
                       className="mt-1 block break-all text-sm font-black text-yellow-500 underline-offset-4 hover:underline"
@@ -308,7 +308,7 @@ export default function Home() {
                       {CONTACT_EMAIL}
                     </a>
                     <p className="mt-2 text-[10px] font-black uppercase tracking-[0.16em] opacity-45 leading-relaxed">
-                      Reklam ve is birligi talepleri icin buradan ulasabilirsiniz.
+                      Reklam ve iş birliği talepleri için buradan ulaşabilirsiniz.
                     </p>
                   </div>
                 </div>

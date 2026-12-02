@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'vitest';
+import type { Player, Position } from '@/types';
+import type { MentalityType } from '@/store/useTeamStore';
+import { FORMATIONS, FormationType } from '@/lib/formations';
+import { buildOpponentLadder, buildUserTeam, ladderTargets } from './series';
+import { cupRate } from './simulate';
+import { seededRng } from './rng';
+
+const RUNS = 3000;
+
+/** Synthetic squad for a formation: every slot gets a player of that slot's position and the rating `rate` picks. */
+const squad = (formationId: FormationType, rate: (position: string, index: number) => number): Player[] => {
+  const formation = FORMATIONS.find((entry) => entry.id === formationId)!;
+  return formation.positions.map((slot) => ({
+    id: `p${slot.index}`,
+    name: `Oyuncu ${slot.index}`,
+    era: '00-01',
+    position: slot.allowedPosition as Position,
+    overall_rating: rate(slot.allowedPosition, slot.index),
+    image_url: '',
+    jersey_number: slot.index + 1,
+  }));
+};
+
+const team = (opts: { formation?: FormationType; rate?: (position: string, index: number) => number; captainIndex?: number | null; mentality?: MentalityType; rating?: number }) => {
+  const formationId = opts.formation ?? '4-3-3';
+  const players = squad(formationId, opts.rate ?? (() => 86));
+  const rating = opts.rating ?? Math.round(players.reduce((total, player) => total + player.overall_rating, 0) / players.length);
+  const captain = opts.captainIndex == null ? null : players[opts.captainIndex];
+  return () => buildUserTeam({ rating, mentality: opts.mentality ?? 'Balanced', players, formationId, captainId: captain?.id ?? null, name: 'Test' });
+};
+
+const rate = (make: () => ReturnType<ReturnType<typeof team>>, seed: number) => cupRate(make, RUNS, seededRng(seed));
+const pct = (value: number) => `${Math.round(value * 1000) / 10}%`;
+const firstSlot = (formation: FormationType, position: string) => FORMATIONS.find((entry) => entry.id === formation)!.positions.find((slot) => slot.allowedPosition === position)!.index;
+
+describe('maç dengesi', () => {
+  it('kaptan seçmek kupa şansını artırır', () => {
+    const none = rate(team({ captainIndex: null }), 1);
+    const maestro = rate(team({ captainIndex: firstSlot('4-3-3', 'MO') }), 1);
+    const keeper = rate(team({ captainIndex: 0 }), 1);
+    console.log(`kaptan yok ${pct(none)} · Maestro ${pct(maestro)} · Son Kale ${pct(keeper)}`);
+    expect(maestro - none).toBeGreaterThan(0.03);
+    expect(keeper - none).toBeGreaterThan(0.02);
+  });
+
+  it('iyi kaleci gol yemeyi azaltır', () => {
+    const weak = rate(team({ rate: (position) => (position === 'KL' ? 78 : 86), rating: 86 }), 2);
+    const strong = rate(team({ rate: (position) => (position === 'KL' ? 93 : 86), rating: 86 }), 2);
+    console.log(`kaleci 78 ${pct(weak)} · kaleci 93 ${pct(strong)}`);
+    expect(strong - weak).toBeGreaterThan(0.08);
+  });
+
+  it('diziliş kadronun güçlü hattına uyunca fark yaratır', () => {
+    const attackHeavy = (position: string) => (['SF', 'SLK', 'SĞK'].includes(position) ? 93 : 82);
+    const fourTwoFour = rate(team({ formation: '4-2-4', rate: attackHeavy, rating: 86 }), 3);
+    const fiveThreeTwo = rate(team({ formation: '5-3-2', rate: attackHeavy, rating: 86 }), 3);
+    console.log(`hücumcu kadro: 4-2-4 ${pct(fourTwoFour)} · 5-3-2 ${pct(fiveThreeTwo)}`);
+    expect(fourTwoFour - fiveThreeTwo).toBeGreaterThan(0.04);
+  });
+
+  it('hiçbir zihniyet her durumda ezici değil', () => {
+    const rates = (['Gegenpress', 'Balanced', 'ParkTheBus'] as MentalityType[]).map((mentality) => rate(team({ mentality }), 4));
+    console.log(`Gegenpress ${pct(rates[0])} · Balanced ${pct(rates[1])} · ParkTheBus ${pct(rates[2])}`);
+    expect(Math.max(...rates) - Math.min(...rates)).toBeLessThan(0.12);
+  });
+
+  it('daha iyi draft daha çok kupa getirir ama zirve garanti değil', () => {
+    const weak = rate(team({ rate: () => 82 }), 5);
+    const average = rate(team({ rate: () => 86 }), 5);
+    const strong = rate(team({ rate: () => 90 }), 5);
+    console.log(`82 ${pct(weak)} · 86 ${pct(average)} · 90 ${pct(strong)}`);
+    expect(strong - weak).toBeGreaterThan(0.15);
+    expect(average).toBeGreaterThan(0.3);
+    expect(average).toBeLessThan(0.65);
+    expect(strong).toBeLessThan(0.9);
+  });
+});
+
+describe('rakip merdiveni', () => {
+  it('beş farklı gerçek kadro, zayıftan güçlüye', () => {
+    const ladder = buildOpponentLadder(86, seededRng(6));
+    expect(new Set(ladder.map((opponent) => opponent.name)).size).toBe(5);
+    expect(ladder.map((opponent) => opponent.rating)).toEqual(ladderTargets(86));
+    expect(ladderTargets(86)).toEqual([...ladderTargets(86)].sort((a, b) => a - b));
+  });
+
+  it('farklı oyunlarda farklı rakipler gelir', () => {
+    const rng = seededRng(7);
+    const runs = Array.from({ length: 20 }, () => buildOpponentLadder(86, rng).map((opponent) => opponent.name).join('|'));
+    expect(new Set(runs).size).toBeGreaterThan(5);
+  });
+});

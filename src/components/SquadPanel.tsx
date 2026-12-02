@@ -106,7 +106,7 @@ export default function SquadPanel() {
                   <span className="block text-[10px] font-bold opacity-45">#{player.jersey_number} / {player.position}{player.secondary_position ? `-${player.secondary_position}` : ''}</span>
                 </span>
               ) : (
-                <span className="text-xs font-black uppercase opacity-40">Bos</span>
+                <span className="text-xs font-black uppercase opacity-40">Boş</span>
               )}
 
               {player ? (
@@ -121,7 +121,7 @@ export default function SquadPanel() {
                     className={`grid h-6 w-6 place-items-center border border-black transition-colors ${
                       captainId === player.id ? 'captain-crown-pulse bg-yellow-500 text-black' : 'bg-black text-yellow-500 opacity-0 group-hover:opacity-100'
                     }`}
-                    aria-label={captainId === player.id ? `${player.name} kaptan secildi` : `${player.name} kaptan yap`}
+                    aria-label={captainId === player.id ? `${player.name} kaptan seçildi` : `${player.name} kaptan yap`}
                     title={captainId === player.id ? 'Kaptan secildi' : 'Kaptan yap'}
                   >
                     <Crown size={13} fill={captainId === player.id ? 'currentColor' : 'none'} />

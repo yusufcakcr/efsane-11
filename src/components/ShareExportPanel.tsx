@@ -48,7 +48,7 @@ export default function ShareExportPanel({ isTeamFull, hasCaptain }: ShareExport
   const squadName = useTeamStore((state) => state.squadName);
 
   const exportRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState('Paylasima hazir');
+  const [status, setStatus] = useState('Paylaşıma hazır');
   const [variant, setVariant] = useState<ExportVariant>('story');
   const [isExporting, setIsExporting] = useState(false);
 
@@ -229,7 +229,7 @@ export default function ShareExportPanel({ isTeamFull, hasCaptain }: ShareExport
                 <LinkIcon size={18} className="text-yellow-500" />
                 efsane-11
               </div>
-              <div className="mt-1 text-xs font-black text-zinc-500">Kadro kur / simule et</div>
+              <div className="mt-1 text-xs font-black text-zinc-500">Kadro kur / simüle et</div>
             </div>
           </div>
         </div>

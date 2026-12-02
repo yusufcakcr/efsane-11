@@ -29,7 +29,7 @@ export default function LeaderboardPanel() {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <BarChart3 size={16} className="text-yellow-500" />
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-55">Yerel Istatistik</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-55">Yerel İstatistik</p>
         </div>
         <span className="text-[10px] font-black uppercase opacity-40">{runCount} kayıt</span>
       </div>

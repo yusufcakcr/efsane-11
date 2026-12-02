@@ -1,8 +1,16 @@
 import { Player } from '@/types';
 
+/** Team line a captain lifts during a match; matches the line keys the match engine uses. */
+export type CaptainLine = 'goalkeeper' | 'defense' | 'control' | 'attack';
+
 export interface CaptainRole {
   title: string;
+  /** Leadership bonus shown on the team rating. */
   bonus: number;
+  /** Line the captain strengthens in the match engine. */
+  line: CaptainLine;
+  /** How much that line rises while the captain is on the pitch. */
+  lineBonus: number;
   description: string;
 }
 
@@ -13,7 +21,9 @@ export const getCaptainRole = (player: Player | null | undefined): CaptainRole |
     return {
       title: 'Son Kale',
       bonus: 1,
-      description: 'Kaleden gelen liderlik savunma direncini yukari ceker.',
+      line: 'goalkeeper',
+      lineBonus: 6,
+      description: 'Kaleden gelen liderlik kurtarış gücünü artırır.',
     };
   }
 
@@ -21,22 +31,28 @@ export const getCaptainRole = (player: Player | null | undefined): CaptainRole |
     return {
       title: 'Duvar Lider',
       bonus: 1,
-      description: 'Takim geride daha sakin kalir, zor maclarda kolay dagilmaz.',
+      line: 'defense',
+      lineBonus: 5,
+      description: 'Savunma hattı sakin kalır, zor maçlarda kolay dağılmaz.',
     };
   }
 
-  if (['MO', 'OOS'].includes(player.position)) {
+  if (player.position === 'MO') {
     return {
       title: 'Maestro',
       bonus: 2,
-      description: 'Oyunun ritmini belirler, kilit pas ve duran top etkisi verir.',
+      line: 'control',
+      lineBonus: 5,
+      description: 'Oyunun ritmini belirler, orta sahada topu takımında tutar.',
     };
   }
 
   return {
     title: 'Bitirici Kaptan',
     bonus: 2,
-    description: 'Final anlarinda gol ihtimalini ve hucum cesaretini artirir.',
+    line: 'attack',
+    lineBonus: 5,
+    description: 'Final anlarında gol ihtimalini ve hücum cesaretini artırır.',
   };
 };
 
