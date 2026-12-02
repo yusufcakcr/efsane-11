@@ -33,6 +33,7 @@ export default function Home() {
   const setupComplete = formationId !== null && mentality !== null;
 
   const [appPhase, setAppPhase] = useState<'draft' | 'tournament'>('draft');
+  const [tournamentRun, setTournamentRun] = useState(0);
   const [pendingFormation, setPendingFormation] = useState<FormationType | null>(formationId);
   const [pendingMentality, setPendingMentality] = useState<MentalityType | null>(mentality);
   const [pendingBlindMode, setPendingBlindMode] = useState(blindMode);
@@ -114,6 +115,14 @@ export default function Home() {
     });
   }, [captainId, formationId, hasCaptain, isTeamFull, selectedPlayers, teamRating]);
 
+  const startNewDraft = () => {
+    if (formationId && mentality) setSetup(formationId, mentality, blindMode);
+    // Drop a shared ?team= code so the next draft is the player's own.
+    window.history.replaceState(null, '', window.location.pathname);
+    setAppPhase('draft');
+    window.scrollTo({ top: 0 });
+  };
+
   if (appPhase === 'tournament') {
     return (
       <main className={`min-h-screen flex flex-col transition-colors duration-300 font-mono ${isDark ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-black'}`}>
@@ -143,7 +152,12 @@ export default function Home() {
           </div>
         )}
         <div className="flex-1 p-4 lg:p-10 overflow-y-auto">
-          <Tournament userRating={teamRating} />
+          <Tournament
+            key={tournamentRun}
+            userRating={teamRating}
+            onPlayAgain={() => setTournamentRun((run) => run + 1)}
+            onNewDraft={startNewDraft}
+          />
         </div>
       </main>
     );

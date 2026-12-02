@@ -35,12 +35,28 @@ const hash = (value: string) => {
   return Math.abs(result).toString(36);
 };
 
+/** Stored data can be hand-edited or left over from an older version; keep only entries the readers below can use. */
+const isSavedRun = (value: unknown): value is SavedRun => {
+  if (typeof value !== 'object' || value === null) return false;
+  const run = value as Record<string, unknown>;
+  return (
+    typeof run.id === 'string' &&
+    typeof run.createdAt === 'string' &&
+    typeof run.formation === 'string' &&
+    typeof run.rating === 'number' &&
+    typeof run.outcome === 'string' &&
+    Array.isArray(run.playerIds) &&
+    run.playerIds.every((id) => id === null || typeof id === 'string')
+  );
+};
+
 const readRawRuns = (): SavedRun[] => {
   if (typeof window === 'undefined') return [];
 
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as SavedRun[]) : [];
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter(isSavedRun) : [];
   } catch {
     return [];
   }
@@ -48,7 +64,12 @@ const readRawRuns = (): SavedRun[] => {
 
 const writeRawRuns = (runs: SavedRun[]) => {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(runs.slice(0, 40)));
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(runs.slice(0, 40)));
+  } catch {
+    // Storage can be full or blocked (private mode); stats are optional, the game goes on.
+    return;
+  }
   window.dispatchEvent(new Event(STATS_UPDATED_EVENT));
 };
 

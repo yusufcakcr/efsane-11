@@ -271,3 +271,7 @@ export const mockSquads: Squad[] = [
     ]
   }
 ];
+
+/** Display name for a player id. Hand-written text elsewhere (opponent scorers) reads names from here so masking stays in one place. */
+export const playerNameById = (id: string): string =>
+  mockSquads.flatMap((squad) => squad.players).find((player) => player.id === id)?.name ?? '';

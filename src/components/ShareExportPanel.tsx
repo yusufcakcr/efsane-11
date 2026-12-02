@@ -97,9 +97,13 @@ export default function ShareExportPanel({ isTeamFull, hasCaptain }: ShareExport
     url.search = new URLSearchParams({ team: encodeShareCode(snapshot) }).toString();
     url.hash = '';
 
-    await copyText(url.toString());
-    recordSharedTeam('Paylaşım linki kopyalandı');
-    setStatus('Link kopyalandı');
+    try {
+      await copyText(url.toString());
+      recordSharedTeam('Paylaşım linki kopyalandı');
+      setStatus('Link kopyalandı');
+    } catch {
+      setStatus('Link kopyalanamadı, tekrar dene');
+    }
   };
 
   const handleDownload = async (nextVariant: ExportVariant) => {
@@ -108,22 +112,30 @@ export default function ShareExportPanel({ isTeamFull, hasCaptain }: ShareExport
 
     setVariant(nextVariant);
     setIsExporting(true);
+    setStatus('Görsel hazırlanıyor...');
     await new Promise((resolve) => requestAnimationFrame(resolve));
 
-    const dataUrl = await toPng(exportRef.current, {
-      cacheBust: true,
-      pixelRatio: 2,
-      backgroundColor: '#09090b',
-    });
+    try {
+      const dataUrl = await toPng(exportRef.current, {
+        cacheBust: true,
+        pixelRatio: 2,
+        backgroundColor: '#09090b',
+        // The source card sits off-screen; without this the clone keeps that offset and the PNG comes out empty.
+        style: { position: 'static', left: '0', top: '0' },
+      });
 
-    const link = document.createElement('a');
-    link.download = `efsane-11-${nextVariant}.png`;
-    link.href = dataUrl;
-    link.click();
+      const link = document.createElement('a');
+      link.download = `efsane-11-${nextVariant}.png`;
+      link.href = dataUrl;
+      link.click();
 
-    recordSharedTeam(nextVariant === 'story' ? 'Story görseli indirildi' : 'Kare görsel indirildi');
-    setStatus(nextVariant === 'story' ? 'Story PNG indirildi' : 'Kare PNG indirildi');
-    setIsExporting(false);
+      recordSharedTeam(nextVariant === 'story' ? 'Story görseli indirildi' : 'Kare görsel indirildi');
+      setStatus(nextVariant === 'story' ? 'Story PNG indirildi' : 'Kare PNG indirildi');
+    } catch {
+      setStatus('Görsel oluşturulamadı, tekrar dene');
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const disabledClass = !shareReady ? 'opacity-45 pointer-events-none grayscale' : '';

@@ -9,6 +9,7 @@ import { getCaptainRole } from '@/lib/captain';
 import { saveTeamSnapshot } from '@/lib/localStats';
 import type { CaptainRole } from '@/lib/captain';
 import type { Player } from '@/types';
+import { playerNameById } from '@/lib/mockData';
 
 interface Team {
   id: string;
@@ -230,10 +231,10 @@ const buildSeriesMatches = (
 
   const opponents = [
     buildTeam({ id: 'bot1', name: 'Bursaspor 2010', rating: 80, mentality: 'ParkTheBus', scorers: ['Sercan', 'Batalla', 'Ozan'] }),
-    buildTeam({ id: 'bot2', name: 'Trabzonspor 2011', rating: 81, mentality: 'ParkTheBus', scorers: ['Burak', 'Selcuk', 'Colman'] }),
-    buildTeam({ id: 'bot3', name: 'Fenerbahce 2008', rating: 82, mentality: 'Gegenpress', scorers: ['Alex', 'Semih', 'Deivid'] }),
-    buildTeam({ id: 'bot4', name: 'Besiktas 2017', rating: 83, mentality: 'Balanced', scorers: ['Talisca', 'Cenk', 'Quaresma'] }),
-    buildTeam({ id: 'bot5', name: 'Galatasaray 2000', rating: 84, mentality: 'Balanced', scorers: ['Hagi', 'Jardel', 'Hakan Sukur'] }),
+    buildTeam({ id: 'bot2', name: 'Trabzonspor 2011', rating: 81, mentality: 'ParkTheBus', scorers: ['Burak', 'Selçuk', 'Colman'] }),
+    buildTeam({ id: 'bot3', name: 'Fenerbahçe 2008', rating: 82, mentality: 'Gegenpress', scorers: ['Alex', 'Semih', 'Deivid'] }),
+    buildTeam({ id: 'bot4', name: 'Beşiktaş 2017', rating: 83, mentality: 'Balanced', scorers: ['Talisca', 'Cenk', 'Quaresma'] }),
+    buildTeam({ id: 'bot5', name: 'Galatasaray 2000', rating: 84, mentality: 'Balanced', scorers: ['Hagi', 'Jardel', playerNameById('gs10_00')] }),
   ];
 
   return opponents.map((opponent, index) => {
@@ -560,7 +561,15 @@ const buildReplaySnapshot = (events: MatchEvent[], minute: number, finalStats: L
   };
 };
 
-export default function Tournament({ userRating }: { userRating: number }) {
+interface TournamentProps {
+  userRating: number;
+  /** Replays the 5-match series with the same squad. */
+  onPlayAgain: () => void;
+  /** Leaves the tournament for a fresh draft with the same setup. */
+  onNewDraft: () => void;
+}
+
+export default function Tournament({ userRating, onPlayAgain, onNewDraft }: TournamentProps) {
   const theme = useTeamStore((state) => state.theme);
   const userMentality = useTeamStore((state) => state.mentality);
   const userPlayers = useTeamStore((state) => state.selectedPlayers);
@@ -734,10 +743,11 @@ export default function Tournament({ userRating }: { userRating: number }) {
   return (
     <div className={`w-full max-w-7xl mx-auto rounded-none p-4 sm:p-10 transition-colors duration-300 ${isDark ? 'bg-zinc-950 text-white' : 'bg-white text-black'} border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden flex flex-col xl:flex-row gap-8`}>
       {showHeadlineOverlay && headline && (
-        <div className="absolute inset-0 bg-black/90 z-[60] flex flex-col items-center justify-center p-6 text-center overflow-y-auto">
-          <button onClick={() => setShowHeadlineOverlay(false)} className="game-button absolute top-8 right-8 p-4 bg-red-600 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-white hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
-            <X size={40} />
+        <div role="dialog" aria-modal="true" aria-label="Seri sonucu" className="fixed inset-0 bg-black/90 z-[60] overflow-y-auto">
+          <button onClick={() => setShowHeadlineOverlay(false)} aria-label="Kapat" className="game-button fixed top-4 right-4 sm:top-8 sm:right-8 z-10 p-3 sm:p-4 bg-red-600 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-white hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
+            <X size={32} />
           </button>
+          <div className="flex min-h-full flex-col items-center justify-center p-6 pt-20 text-center">
           <div ref={headlineRef} className="bg-white text-black p-10 border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] max-w-3xl mb-10 font-serif">
             <p className="text-right text-xs font-black border-b-2 border-black pb-2 mb-6 uppercase tracking-widest">EFSANE 11 GAZETESI - 5 MAC OZEL</p>
             <h1 className="text-5xl sm:text-6xl font-black mb-6 leading-none tracking-tighter uppercase italic">{headline.title}</h1>
@@ -750,22 +760,22 @@ export default function Tournament({ userRating }: { userRating: number }) {
             </button>
             <button onClick={() => setShowHeadlineOverlay(false)} className="game-button px-8 sm:px-10 py-4 bg-zinc-700 text-white font-black text-lg sm:text-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all">INCELE</button>
           </div>
+          </div>
         </div>
       )}
 
       {showPitchPreview && (
-        <div className="fixed inset-0 bg-black/95 z-[70] flex flex-col items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/95 z-[70] flex flex-col items-center justify-center p-4 pt-20 sm:pt-4">
           <button onClick={() => setShowPitchPreview(false)} className="game-button absolute top-6 right-6 p-3 bg-red-600 border-2 border-black text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <X size={32} />
           </button>
-          <div className="w-full max-w-5xl h-[85vh] flex items-center justify-center">
-            <div className="scale-[0.4] sm:scale-[0.6] md:scale-[0.75] lg:scale-[0.85] xl:scale-95 transition-transform duration-500 overflow-visible">
-              <div ref={pitchRef} className="p-10 bg-[#2d4d3a] border-4 border-black shadow-[20px_20px_0px_0px_rgba(0,0,0,1)]">
-                <Pitch />
-              </div>
+          {/* Width is capped by both viewport sides so the pitch keeps its aspect ratio on phones and short screens. */}
+          <div className="w-full" style={{ maxWidth: 'min(92vw, 62vh)' }}>
+            <div ref={pitchRef} className="p-4 sm:p-8 bg-[#2d4d3a] border-4 border-black shadow-[10px_10px_0px_0px_rgba(0,0,0,1)]">
+              <Pitch />
             </div>
           </div>
-          <button onClick={downloadTeamPitch} className="game-button game-button-major mt-8 px-14 py-5 bg-green-600 text-white font-black text-3xl border-4 border-black shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">RESMI INDIR</button>
+          <button onClick={downloadTeamPitch} className="game-button game-button-major mt-6 px-10 sm:px-14 py-4 sm:py-5 bg-green-600 text-white font-black text-xl sm:text-3xl border-4 border-black shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">RESMİ İNDİR</button>
         </div>
       )}
 
@@ -854,7 +864,9 @@ export default function Tournament({ userRating }: { userRating: number }) {
         {(champion || isEliminated || seriesFinished) && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-2">
             <button onClick={() => setShowHeadlineOverlay(true)} className="game-button game-button-major py-6 bg-red-600 text-white font-black text-2xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">MANSETLERI AC</button>
-            <button onClick={() => setShowPitchPreview(true)} className="game-button game-button-major py-6 bg-blue-600 text-white font-black text-2xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">Kadroyu Gor</button>
+            <button onClick={() => setShowPitchPreview(true)} className="game-button game-button-major py-6 bg-blue-600 text-white font-black text-2xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">Kadroyu Gör</button>
+            <button onClick={onPlayAgain} className="game-button py-4 bg-yellow-500 text-black font-black text-lg border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">Aynı kadroyla tekrar</button>
+            <button onClick={onNewDraft} className="game-button py-4 bg-zinc-700 text-white font-black text-lg border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">Yeni kadro kur</button>
           </div>
         )}
       </div>
