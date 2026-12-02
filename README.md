@@ -32,7 +32,7 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
   <img alt="Oyun akışı: 1 Kurulum, 2 Draft, 3 Kaptan, 4 Beş maçlık seri, 5 Paylaş" src=".github/assets/flow-light.svg" width="100%">
 </picture>
 
-1. **Kurulum.** Kadro adını yaz, dizilişi ve zihniyeti seç, Klasik ya da Gizlilik modunu belirle.
+1. **Kurulum.** Modu seç (Klasik ya da Günün Draft'ı), kadro adını yaz, dizilişi ve zihniyeti seç, Klasik ya da Gizlilik reyting modunu belirle.
 2. **Draft.** Rastgele bir efsane kadro gelir. Oyuncuya tıkla, pozisyonuna uyan slota yerleştir. Gelen kadroyu beğenmezsen takımı ya da sezonu değiştirebilirsin.
 3. **Kaptan.** 11/11 dolunca zar akışı kapanır ve kaptan seçim ekranı açılır. Kaptan seçmeden turnuvaya geçemezsin.
 4. **5 maçlık seri.** Gerçek kadrolardan gelen, zayıftan güçlüye beş rakip. Maçlar yukarıdan bakışlı 2D sahada canlı oynanıyor. Kupa için 15 puanın en az 10'unu toplaman gerekiyor.
@@ -83,6 +83,14 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
       Kadro adı (en çok 32 karakter) ve 10 diziliş: 4-4-2, 4-3-3, 4-2-3-1, 3-5-2, 3-4-3, 4-1-4-1, 5-3-2, 4-2-4, 4-3-2-1, 4-1-2-1-2.<br>
       Üç zihniyet: Hücum (Gegenpress), Dengeli, Savunma (Otobüsü Çek).<br>
       <b>Klasik mod</b> reytingleri baştan gösterir. <b>Gizlilik modunda</b> reytingler kadro tamamlanana kadar <code>??</code> olarak kalır.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Günün Draft'ı</b></td>
+    <td>
+      O gün herkese aynı zarlar, aynı rakipler ve aynı maç rastgeleliği (gün İstanbul saatiyle döner). Diziliş, zihniyet ve draft kararları senin.<br>
+      Günün ilk bitirdiğin serisi resmi sonuçtur ve tarayıcıda saklanır; aynı gün tekrar oynarsan antrenman sayılır.<br>
+      Seri sonunda Wordle tarzı paylaşım metni: Günün Draft'ı numarası, puan, maç maç 🟩🟨🟥 ve kaptan.
     </td>
   </tr>
   <tr>
@@ -207,7 +215,7 @@ Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 src/
 ├── app/          # page.tsx (kurulum ve oyun ekranı), layout, global stiller
 ├── components/   # Pitch, PlayerList, SquadPanel, Tournament, MatchPitch, ShirtBadge, ShareExportPanel, LeaderboardPanel
-├── lib/          # formations, mockData, captain, clubColors, shareCode, localStats
+├── lib/          # formations, mockData, captain, clubColors, daily, shareCode, localStats
 │   └── match/    # maç motoru (team, engine, live, series), 2D saha (pitchSim), testler
 ├── store/        # useTeamStore.ts (Zustand)
 └── types/        # ortak tipler
@@ -219,7 +227,7 @@ src/
 - [x] 2D maç ekranı (prototip: `docs/prototypes/mac-motoru-v3.html`)
 - [x] Kulüp renklerinde forma rozetleri ve renk bantları (fotoğraf ve arma kullanılmıyor)
 - [x] Kaptan hamlesi: maç içinde bir kez kullanılan karar
-- [ ] Günlük meydan okuma: herkese aynı zarlar
+- [x] Günün Draft'ı: herkese aynı zarlar, paylaşılabilir sonuç
 - [ ] Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları
 - [ ] Daha zengin maç olayları: penaltı ve son dakika golü
 - [ ] Özel domain ve paylaşım sayfası

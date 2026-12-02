@@ -11,6 +11,7 @@ import { Sun, Moon, Shield, Flame, Activity, Settings2, Trophy, PencilLine, Mail
 import { FORMATIONS, FormationType } from '@/lib/formations';
 import { decodeShareCode } from '@/lib/shareCode';
 import { saveTeamSnapshot } from '@/lib/localStats';
+import DailyModePicker from '@/components/DailyModePicker';
 
 const CONTACT_EMAIL = 'efsane11site@proton.me';
 const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=EFSANE-11%20Iletisim`;
@@ -212,6 +213,8 @@ export default function Home() {
                    placeholder="Efsane 11"
                  />
               </div>
+
+              <DailyModePicker />
 
               <div>
                  <div className="flex items-center gap-2 mb-5 opacity-60">

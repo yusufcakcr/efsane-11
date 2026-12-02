@@ -3,9 +3,13 @@ import { Player, Squad } from '../types';
 import { mockSquads } from '../lib/mockData';
 import { FormationType } from '../lib/formations';
 import { getCaptainBonus } from '../lib/captain';
+import { dailyDraftRng, dailyKey } from '../lib/daily';
+import type { Rng } from '../lib/match/types';
 
 export type ThemeType = 'dark' | 'light';
 export type MentalityType = 'Gegenpress' | 'ParkTheBus' | 'Balanced';
+/** Classic draws fresh dice every run; daily gives everyone the same dice for the day. */
+export type GameMode = 'classic' | 'daily';
 
 interface TeamState {
   theme: ThemeType;
@@ -15,6 +19,12 @@ interface TeamState {
   mentality: MentalityType | null;
   blindMode: boolean;
   setSetup: (f: FormationType, m: MentalityType, b: boolean) => void;
+  mode: GameMode;
+  /** Day the daily run belongs to (YYYY-MM-DD, Istanbul); fixed when the setup starts so midnight cannot switch dice mid-run. */
+  dailyKey: string | null;
+  setMode: (mode: GameMode) => void;
+  /** Dice for rolling squads: seeded by the day in daily mode. */
+  draftRng: Rng;
   squadName: string;
   setSquadName: (name: string) => void;
 
@@ -27,7 +37,7 @@ interface TeamState {
   setActivePlayerToPlace: (player: Player | null, sourceIndex?: number | null) => void;
   placePlayer: (player: Player, targetIndex: number) => void;
   removePlayer: (slotIndex: number) => void;
-  
+
   rolledSquad: Squad | null;
   lastRolledSquadId: string | null;
   rollSquad: () => void;
@@ -56,7 +66,7 @@ const allPlayers = mockSquads.flatMap((squad) => squad.players);
 const calculateTeamRating = (players: (Player | null)[], captainId: string | null = null): number => {
   const validPlayers = players.filter((p): p is Player => p !== null);
   if (validPlayers.length === 0) return 0;
-  
+
   const totalRating = validPlayers.reduce((acc, player) => acc + player.overall_rating, 0);
   const baseRating = Math.round(totalRating / validPlayers.length);
   const captain = validPlayers.find((player) => player.id === captainId);
@@ -80,18 +90,27 @@ export const useTeamStore = create<TeamState>((set) => ({
   blindMode: false,
   squadName: 'Efsane 11',
   setSquadName: (name) => set({ squadName: name.slice(0, 32) }),
-  setSetup: (f, m, b) => set({ 
-    formation: f, 
+  mode: 'classic',
+  dailyKey: null,
+  draftRng: Math.random,
+  setMode: (mode) => set({ mode }),
+  setSetup: (f, m, b) => set((state) => {
+    const key = state.mode === 'daily' ? dailyKey() : null;
+    return {
+    dailyKey: key,
+    draftRng: key ? dailyDraftRng(key) : Math.random,
+    formation: f,
     mentality: m,
     blindMode: b,
-    selectedPlayers: Array(11).fill(null), 
-    rolledSquad: null, 
+    selectedPlayers: Array(11).fill(null),
+    rolledSquad: null,
     lastRolledSquadId: null,
     activePlayerToPlace: null,
     sourceSlotIndex: null,
     captainId: null,
     teamRating: 0,
     rerollsLeft: 3
+    };
   }),
 
   selectedPlayers: Array(11).fill(null),
@@ -109,20 +128,22 @@ export const useTeamStore = create<TeamState>((set) => ({
   sourceSlotIndex: null,
   rolledSquad: null,
   lastRolledSquadId: null,
-  
+
   needsNextRoll: false,
   setNeedsNextRoll: (val) => set({ needsNextRoll: val }),
   autoRoll: false,
   toggleAutoRoll: () => set((state) => ({ autoRoll: !state.autoRoll })),
-  
+
   rerollsLeft: 3,
 
   loadSharedTeam: (payload) => set(() => {
+    const classic = { mode: 'classic' as GameMode, dailyKey: null, draftRng: Math.random };
     const selectedPlayers = resolvePlayerIds(payload.playerIds);
     const validCaptain = payload.captainId && selectedPlayers.some((player) => player?.id === payload.captainId);
     const captainId = validCaptain ? payload.captainId : null;
 
     return {
+      ...classic,
       formation: payload.formation,
       mentality: payload.mentality,
       blindMode: payload.blindMode,
@@ -144,7 +165,7 @@ export const useTeamStore = create<TeamState>((set) => ({
 
     let availableSquads = mockSquads.filter(s => s.id !== state.rolledSquad?.id && s.id !== state.lastRolledSquadId);
     if (availableSquads.length === 0) availableSquads = mockSquads;
-    const randomSquad = availableSquads[Math.floor(Math.random() * availableSquads.length)];
+    const randomSquad = availableSquads[Math.floor(state.draftRng() * availableSquads.length)];
     return { rolledSquad: randomSquad, lastRolledSquadId: randomSquad.id, activePlayerToPlace: null, sourceSlotIndex: null };
   }),
 
@@ -153,7 +174,7 @@ export const useTeamStore = create<TeamState>((set) => ({
     if (state.rerollsLeft <= 0) return {};
 
     const otherTeams = mockSquads.filter(s => s.teamName !== state.rolledSquad?.teamName);
-    const randomSquad = otherTeams[Math.floor(Math.random() * otherTeams.length)];
+    const randomSquad = otherTeams[Math.floor(state.draftRng() * otherTeams.length)];
     return { rolledSquad: randomSquad, lastRolledSquadId: randomSquad.id, activePlayerToPlace: null, sourceSlotIndex: null, rerollsLeft: state.rerollsLeft - 1 };
   }),
 
@@ -163,16 +184,16 @@ export const useTeamStore = create<TeamState>((set) => ({
 
     const otherYears = mockSquads.filter(s => s.teamName === state.rolledSquad!.teamName && s.id !== state.rolledSquad!.id);
     if (otherYears.length > 0) {
-      const randomSquad = otherYears[Math.floor(Math.random() * otherYears.length)];
+      const randomSquad = otherYears[Math.floor(state.draftRng() * otherYears.length)];
       return { rolledSquad: randomSquad, lastRolledSquadId: randomSquad.id, activePlayerToPlace: null, sourceSlotIndex: null, rerollsLeft: state.rerollsLeft - 1 };
     }
     return {};
   }),
 
   clearRolledSquad: () => set({ rolledSquad: null, activePlayerToPlace: null, sourceSlotIndex: null }),
-  
+
   setActivePlayerToPlace: (player, sourceIndex = null) => set({ activePlayerToPlace: player, sourceSlotIndex: sourceIndex }),
-  
+
   placePlayer: (player, targetIndex) => set((state) => {
     const newPlayers = [...state.selectedPlayers];
     const sourceIdx = state.sourceSlotIndex;
@@ -182,8 +203,8 @@ export const useTeamStore = create<TeamState>((set) => ({
       if (newPlayers[targetIndex] !== null) return state;
       newPlayers[targetIndex] = player;
       const isTeamFull = newPlayers.filter(p => p !== null).length === 11;
-      return { 
-        selectedPlayers: newPlayers, 
+      return {
+        selectedPlayers: newPlayers,
         teamRating: calculateTeamRating(newPlayers, state.captainId),
         activePlayerToPlace: null,
         sourceSlotIndex: null,

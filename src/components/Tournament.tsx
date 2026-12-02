@@ -14,6 +14,8 @@ import type { CaptainRole } from '@/lib/captain';
 import type { Player } from '@/types';
 import { emptyLiveStats } from '@/lib/match/engine';
 import { LiveMatch } from '@/lib/match/live';
+import { dailyLadderRng, dailyMatchSeed, saveDailyResult } from '@/lib/daily';
+import DailyShare from './DailyShare';
 import { buildOpponentLadder, buildSeriesMatches, buildUserTeam, getSeriesRecord, seriesFormBonus, SERIES_LENGTH, TROPHY_TARGET_POINTS } from '@/lib/match/series';
 import { clamp, rounded } from '@/lib/match/team';
 import type { FullMatchResult, LiveStats, Match, MatchEvent, Team } from '@/lib/match/types';
@@ -197,6 +199,8 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const formationId = useTeamStore((state) => state.formation);
   const captainId = useTeamStore((state) => state.captainId);
   const squadName = useTeamStore((state) => state.squadName);
+  const dailyKey = useTeamStore((state) => (state.mode === 'daily' ? state.dailyKey : null));
+  const [dailySaved, setDailySaved] = useState<boolean | null>(null);
   const isDark = theme === 'dark';
   const captain = userPlayers.find((player) => player?.id === captainId) ?? null;
   const captainRole = getCaptainRole(captain);
@@ -204,7 +208,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const [matches, setMatches] = useState<Match[]>(() =>
     buildSeriesMatches(
       buildUserTeam({ rating: userRating, mentality: userMentality, players: userPlayers, formationId, captainId, name: squadName || 'Efsane 11' }),
-      buildOpponentLadder(userRating),
+      buildOpponentLadder(userRating, dailyKey ? dailyLadderRng(dailyKey) : Math.random),
     ),
   );
   const [isSimulating, setIsSimulating] = useState(false);
@@ -261,6 +265,19 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
       : nextMatches[nextMatches.length - 1]?.team1.name;
     const pointLine = `${finalRecord.points}/15 puan, ${finalRecord.goalsFor}-${finalRecord.goalsAgainst} skor, ${finalRecord.goalDifference >= 0 ? '+' : ''}${finalRecord.goalDifference} averaj`;
     const userTeam = nextMatches.find((match) => match.team1.isUser)?.team1 ?? nextMatches.find((match) => match.team2.isUser)?.team2 ?? null;
+    if (dailyKey && formationId) {
+      // Only the first finished run of the day counts; replays are practice.
+      setDailySaved(saveDailyResult({
+        key: dailyKey,
+        points: finalRecord.points,
+        form: finalRecord.form,
+        champion: finalRecord.points >= TROPHY_TARGET_POINTS,
+        formation: formationId,
+        captain: captain?.name ?? null,
+        captainRole: captainRole?.title ?? null,
+        rating: userRating,
+      }));
+    }
 
     if (finalRecord.points >= TROPHY_TARGET_POINTS) {
       const headlineText = `${squadName || 'Efsane 11'}, 5 maçlık seriyi ${pointLine} ile tamamladı ve kupaya uzandı. Son rakip: ${finalOpponent}.`;
@@ -289,7 +306,8 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
 
     const recordBefore = getSeriesRecord(matches);
     const userFormBonus = seriesFormBonus(recordBefore);
-    const live = new LiveMatch(nextMatch.team1, nextMatch.team2, userFormBonus, Math.floor(Math.random() * 1e9));
+    const matchSeed = dailyKey ? dailyMatchSeed(dailyKey, nextMatch.matchday) : Math.floor(Math.random() * 1e9);
+    const live = new LiveMatch(nextMatch.team1, nextMatch.team2, userFormBonus, matchSeed);
     live.advanceTo(1 + LOOKAHEAD_MINUTES);
     const speedConfig = SIM_SPEED_CONFIG[simSpeed];
     const pitch = PITCH_SPEED[simSpeed] > 0 ? newPitch(nextMatch, chancesFromEvents(live.events)) : null;
@@ -426,6 +444,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
             <div className="h-1.5 bg-black w-full mb-6" />
             <p className="text-xl sm:text-2xl font-bold leading-tight">{headline.sub}</p>
           </div>
+          {dailyKey && <DailyShare dayKey={dailyKey} counted={dailySaved} />}
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
             <button onClick={downloadHeadline} className="game-button px-8 sm:px-10 py-4 bg-red-600 text-white font-black text-lg sm:text-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all">
               <Share2 size={24} className="inline mr-2" /> MANŞETİ İNDİR
