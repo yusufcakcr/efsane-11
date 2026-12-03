@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://efsane-11.vercel.app">
-    <img src=".github/assets/03-captain.png" width="100%" alt="Kaptan seçim ekranı: 4-3-3 dizilişinde farklı kulüplerden 11 oyuncu, kulüp renklerinde forma rozetleriyle; takım reytingi 92, kaptan Hagi">
+    <img src=".github/assets/03-captain.png" width="100%" alt="Kaptan seçim ekranı: 4-3-3 dizilişinde farklı kulüplerden 11 oyuncu, kulüp renklerinde forma rozetleriyle; takım reytingi 90, kaptan Hagi">
   </a>
 </p>
 
@@ -42,8 +42,8 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/02-draft.png" alt="Draft paneli: gelen kadro Fenerbahçe 2007-2008, forma rozetli oyuncu listesi, sahada 3/11 oyuncu"></td>
-    <td width="50%"><img src=".github/assets/04-tournament-live.png" alt="Canlı maç: 2D sahada iki takım, rakip Beşiktaş 2015-2016 kendi renklerinde; yanda skor, xG ve momentum"></td>
+    <td width="50%"><img src=".github/assets/02-draft.png" alt="Draft paneli: gelen kadro Fenerbahçe 2013-2014, forma rozetli oyuncu listesi, sahada 3/11 oyuncu"></td>
+    <td width="50%"><img src=".github/assets/04-tournament-live.png" alt="Canlı maç: 2D sahada iki takım, rakip Beşiktaş 2002-2003 kendi renklerinde; yanda skor, xG ve momentum"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Draft.</b> Gelen kadrodan oyuncu seç, pozisyonuna uyan slota yerleştir.</sub></td>
@@ -58,7 +58,7 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 <table>
   <tr>
     <td width="50%"><img src=".github/assets/01-home.png" alt="Kurulum ekranı: kadro adı, 10 diziliş, üç zihniyet seçeneği ve mod düğmesi; 4-3-3 ve Dengeli seçili"></td>
-    <td width="50%"><img src=".github/assets/05-tournament-result.png" alt="Seri sonu gazete manşeti: TARİH YAZILDI, 11/15 puan, Manşeti indir düğmesi"></td>
+    <td width="50%"><img src=".github/assets/05-tournament-result.png" alt="Seri sonu gazete manşeti: TARİH YAZILDI, 12/15 puan, Manşeti indir düğmesi"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Kurulum.</b> Diziliş, zihniyet ve mod seçimi.</sub></td>
@@ -173,8 +173,21 @@ Serideki 5 rakip her oyunda bu kadrolardan seçilir: ilk maç senden zayıf, fin
 
 </details>
 
+<details>
+<summary><b>Reytingler nasıl hesaplanıyor</b></summary>
+<br>
+
+Reytingler elle verilmiyor. Her kart iki parçadan oluşuyor; bütün sayılar Transfermarkt'tan geliyor:
+
+- **Kariyer sınıfı (4-20 puan):** Dünya Kupası, Şampiyonlar Ligi ya da Ballon d'Or ilk 10 en üst sınıf. Ardından Süper Lig şampiyonlukları ve gol krallıkları, büyük beş ligdeki maçlar, milli maçlar ve Şampiyonlar Ligi maçları geliyor.
+- **Sezon puanı (0-10):** o sezonki forma payı, mevkiye göre 90 dakikada gol + asist ve oynadığı maçlarda takımın puan ortalaması.
+
+`reyting = 64 + sınıf + sezon`, 70-95 arasında. Bütün kurallar ve her oyuncunun dökümü: [`docs/reytingler.md`](docs/reytingler.md).
+
+</details>
+
 > [!NOTE]
-> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor. Forma numaraları o sezonun kadrosundan (Transfermarkt ve Wikipedia sezon sayfaları) alındı; birden fazla kadroda yer alan oyuncular ortak bir `personId` taşır, böylece aynı kişi sahaya iki kez konamaz. Veri testleri kadro içinde numara tekrarını ve geçersiz mevkiyi yakalar. Oyuncular gerçek fotoğrafla değil, kulüp renklerinde çizilmiş bir forma rozetiyle görünüyor; kulüpler arma yerine iki renkli bir bantla. Bu bilinçli bir tercih: fotoğraf telifi, arma ve kişilik hakkı risklerinden uzak durmak için.
+> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor; reytingleri `src/lib/rating.ts` hesaplıyor. Forma numaraları o sezonun kadrosundan (Transfermarkt ve Wikipedia sezon sayfaları) alındı; birden fazla kadroda yer alan oyuncular ortak bir `personId` taşır, böylece aynı kişi sahaya iki kez konamaz. Veri testleri kadro içinde numara tekrarını ve geçersiz mevkiyi yakalar. Oyuncular gerçek fotoğrafla değil, kulüp renklerinde çizilmiş bir forma rozetiyle görünüyor; kulüpler arma yerine iki renkli bir bantla. Bu bilinçli bir tercih: fotoğraf telifi, arma ve kişilik hakkı risklerinden uzak durmak için.
 
 ## Kurulum
 

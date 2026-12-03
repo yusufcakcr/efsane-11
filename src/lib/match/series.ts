@@ -10,11 +10,12 @@ import type { LineRatings, Match, Rng, SeriesRecord, Team } from './types';
 export const SERIES_LENGTH = 5;
 export const TROPHY_TARGET_POINTS = 10;
 
-/** Ladder strengths for a reference 86-rated squad, weakest first; the final opponent is above the user. */
-const LADDER_BASE = [80, 82, 84, 85, 87];
-/** Share of the user's distance from 86 the ladder follows, so a better draft still pays off. */
+/** A solid draft: picking the best fitting player from each roll averages about 86, random picks about 82 (2026-12 ratings). */
+export const LADDER_REFERENCE = 85;
+/** Opponent strengths around the reference, weakest first; the final opponent is above the user. */
+const LADDER_OFFSETS = [-6, -4, -2, -1, 1];
+/** Share of the user's distance from the reference the ladder follows, so a better draft still pays off. */
 const LADDER_FOLLOW = 0.5;
-const LADDER_REFERENCE = 86;
 const OPPONENT_MENTALITIES: MentalityType[] = ['Balanced', 'Balanced', 'Gegenpress', 'ParkTheBus'];
 
 const squadRating = (squad: Squad) => squad.players.reduce((total, player) => total + player.overall_rating, 0) / squad.players.length;
@@ -35,7 +36,7 @@ const squadScorers = (players: Player[]) =>
     .map((player) => player.name);
 
 export const ladderTargets = (userRating: number) =>
-  LADDER_BASE.map((base) => Math.round(base + (userRating - LADDER_REFERENCE) * LADDER_FOLLOW));
+  LADDER_OFFSETS.map((offset) => Math.round(LADDER_REFERENCE + offset + (userRating - LADDER_REFERENCE) * LADDER_FOLLOW));
 
 /**
  * Five different real squads, weakest to strongest. Each squad keeps its own line profile and is
