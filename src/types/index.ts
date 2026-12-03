@@ -2,6 +2,8 @@ export type Position = 'KL' | 'STP' | 'SLB' | 'SĞB' | 'MO' | 'SLK' | 'SĞK' | '
 
 export interface Player {
   id: string;
+  /** Same value on every record of one real person across squads; absent when the person appears once. */
+  personId?: string;
   name: string;
   era: string;
   position: Position;

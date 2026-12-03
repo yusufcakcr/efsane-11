@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import DraggablePlayer from './DraggablePlayer';
 import { useTeamStore } from '@/store/useTeamStore';
 import { Crown, Dices } from 'lucide-react';
-import { mockSquads } from '@/lib/mockData';
+import { isPersonOnPitch, mockSquads } from '@/lib/mockData';
 import { FORMATIONS, PositionConfig } from '@/lib/formations';
 import ShirtBadge, { ClubBand } from './ShirtBadge';
 import { kitForClub, kitForPlayer } from '@/lib/clubColors';
@@ -135,13 +135,15 @@ export default function PlayerList({ side = 'right' }: PlayerListProps) {
     .map((p: PositionConfig) => p.allowedPosition) || [];
 
   const draftList = rolledSquad?.players.map(player => {
-    const isAlreadyOnPitch = selectedPlayers.some(sp => sp?.id === player.id);
+    const isAlreadyOnPitch = isPersonOnPitch(selectedPlayers, player);
     const canBePlaced = emptySlotPositions.includes(player.position) || 
                        (player.secondary_position && emptySlotPositions.includes(player.secondary_position));
     return { ...player, isAlreadyOnPitch, isLocked: !canBePlaced && !isAlreadyOnPitch };
   }) || [];
 
   const availablePlayers = draftList.filter(p => !p.isAlreadyOnPitch);
+  // A roll can leave nothing to place (open slots fit no one, or the fitting players are already on the pitch); a free roll avoids a dead end with no re-rolls left.
+  const isDeadRoll = Boolean(rolledSquad) && availablePlayers.every(p => p.isLocked);
 
   return (
     <div className={`w-full lg:w-80 xl:w-96 flex flex-col h-full ${borderClass} border-black transition-colors duration-300 ${isDark ? 'bg-zinc-900/50' : 'bg-white'}`}>
@@ -212,6 +214,17 @@ export default function PlayerList({ side = 'right' }: PlayerListProps) {
                <h3 className="text-2xl font-black italic leading-none my-1.5 tracking-tighter">{rolledSquad.teamName}</h3>
                <p className="text-sm font-black opacity-80">{rolledSquad.year}</p>
             </div>
+            {isDeadRoll && (
+              <div className="mb-3 border-2 border-black bg-black/20 p-3 text-center">
+                <p className="text-xs font-bold opacity-75">Bu kadrodan boş mevkilere uyan oyuncu yok.</p>
+                <button
+                  onClick={() => executeRollAnimation(rollSquad)}
+                  className="game-button mt-2 w-full py-2 bg-yellow-500 text-black font-black italic tracking-tight border-2 border-black"
+                >
+                  Ücretsiz yeni kadro çek
+                </button>
+              </div>
+            )}
             <div className="overflow-hidden border-2 border-black bg-black/20 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
               {availablePlayers.map((player) => (
                 <div key={player.id} className={player.isLocked ? 'opacity-35 grayscale pointer-events-none' : ''}>

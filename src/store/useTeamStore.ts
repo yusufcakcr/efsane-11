@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { Player, Squad } from '../types';
-import { mockSquads } from '../lib/mockData';
+import { isPersonOnPitch, mockSquads } from '../lib/mockData';
 import { FormationType } from '../lib/formations';
 import { getCaptainBonus } from '../lib/captain';
 import { dailyDraftRng, dailyKey } from '../lib/daily';
@@ -200,7 +200,7 @@ export const useTeamStore = create<TeamState>((set) => ({
 
     // 1. DURUM: Draft Listesinden geliyor
     if (sourceIdx === null) {
-      if (newPlayers[targetIndex] !== null) return state;
+      if (newPlayers[targetIndex] !== null || isPersonOnPitch(newPlayers, player)) return state;
       newPlayers[targetIndex] = player;
       const isTeamFull = newPlayers.filter(p => p !== null).length === 11;
       return {

@@ -1,4 +1,4 @@
-import { Squad } from '../types';
+import { Player, Squad } from '../types';
 
 export const mockSquads: Squad[] = [
   // GALATASARAY
@@ -11,10 +11,10 @@ export const mockSquads: Squad[] = [
       { id: 'gs2_00', name: 'Capone', era: '99-02', position: 'SĞB', overall_rating: 77, image_url: '', jersey_number: 35, secondary_position: 'STP' },
       { id: 'gs3_00', name: 'Popescu', era: '97-01', position: 'STP', overall_rating: 88, image_url: '', jersey_number: 4 },
       { id: 'gs4_00', name: 'B. Korkmaz', era: '87-05', position: 'STP', overall_rating: 85, image_url: '', jersey_number: 3 },
-      { id: 'gs5_00', name: 'H. Ünsal', era: '94-05', position: 'SLB', overall_rating: 80, image_url: '', jersey_number: 57 },
+      { id: 'gs5_00', name: 'H. Ünsal', era: '94-05', position: 'SLB', overall_rating: 80, image_url: '', jersey_number: 33 },
       { id: 'gs6_00', name: 'Suat Kaya', era: '92-03', position: 'MO', overall_rating: 79, image_url: '', jersey_number: 8 },
       { id: 'gs7_00', name: 'Hagi', era: '96-01', position: 'MO', overall_rating: 94, image_url: '', jersey_number: 10 },
-      { id: 'gs8_00', name: 'Hasan Şaş', era: '98-09', position: 'SLK', overall_rating: 85, image_url: '', jersey_number: 11, secondary_position: 'MO' },
+      { id: 'gs8_00', name: 'Hasan Şaş', era: '98-09', position: 'SLK', overall_rating: 85, image_url: '', jersey_number: 23, secondary_position: 'MO' },
       { id: 'gs9_00', name: 'Okan Buruk', era: '91-01', position: 'SĞK', overall_rating: 82, image_url: '', jersey_number: 7, secondary_position: 'MO' },
       { id: 'gs10_00', name: 'H**** Ş****', era: '92-00', position: 'SF', overall_rating: 88, image_url: '', jersey_number: 9 },
       { id: 'gs11_00', name: 'Arif Erdem', era: '91-00', position: 'SF', overall_rating: 81, image_url: '', jersey_number: 6, secondary_position: 'SĞK' },
@@ -25,17 +25,17 @@ export const mockSquads: Squad[] = [
     teamName: 'Galatasaray',
     year: '2012-2013',
     players: [
-      { id: 'gs1_13', name: 'Muslera', era: '11-Günümüz', position: 'KL', overall_rating: 89, image_url: '', jersey_number: 25 },
-      { id: 'gs2_13', name: 'Eboue', era: '11-15', position: 'SĞB', overall_rating: 83, image_url: '', jersey_number: 27 },
-      { id: 'gs3_13', name: 'Chedjou', era: '13-17', position: 'STP', overall_rating: 81, image_url: '', jersey_number: 21 },
+      { id: 'gs1_13', personId: 'muslera', name: 'Muslera', era: '11-25', position: 'KL', overall_rating: 89, image_url: '', jersey_number: 25 },
+      { id: 'gs2_13', name: 'Eboué', era: '11-15', position: 'SĞB', overall_rating: 83, image_url: '', jersey_number: 27 },
+      { id: 'gs3_13', name: 'Nounkeu', era: '11-14', position: 'STP', overall_rating: 77, image_url: '', jersey_number: 13 },
       { id: 'gs4_13', name: 'Semih Kaya', era: '11-19', position: 'STP', overall_rating: 78, image_url: '', jersey_number: 26 },
-      { id: 'gs5_13', name: 'Riera', era: '11-14', position: 'SLB', overall_rating: 79, image_url: '', jersey_number: 77, secondary_position: 'SLK' },
-      { id: 'gs6_13', name: 'Felipe Melo', era: '11-15', position: 'MO', overall_rating: 88, image_url: '', jersey_number: 3 },
-      { id: 'gs7_13', name: 'Selçuk İnan', era: '11-20', position: 'MO', overall_rating: 86, image_url: '', jersey_number: 8 },
+      { id: 'gs5_13', name: 'Riera', era: '11-14', position: 'SLB', overall_rating: 79, image_url: '', jersey_number: 11, secondary_position: 'SLK' },
+      { id: 'gs6_13', name: 'Felipe Melo', era: '11-15', position: 'MO', overall_rating: 88, image_url: '', jersey_number: 10 },
+      { id: 'gs7_13', personId: 'selcuk-inan', name: 'Selçuk İnan', era: '11-20', position: 'MO', overall_rating: 86, image_url: '', jersey_number: 8 },
       { id: 'gs8_13', name: 'Sneijder', era: '13-17', position: 'MO', overall_rating: 93, image_url: '', jersey_number: 14, secondary_position: 'SLK' },
       { id: 'gs9_13', name: 'Amrabat', era: '12-14', position: 'SLK', overall_rating: 79, image_url: '', jersey_number: 53, secondary_position: 'SĞK' },
       { id: 'gs10_13', name: 'Drogba', era: '13-14', position: 'SF', overall_rating: 93, image_url: '', jersey_number: 12 },
-      { id: 'gs11_13', name: 'Burak Yılmaz', era: '12-16', position: 'SF', overall_rating: 86, image_url: '', jersey_number: 17 },
+      { id: 'gs11_13', personId: 'burak-yilmaz', name: 'Burak Yılmaz', era: '12-16', position: 'SF', overall_rating: 86, image_url: '', jersey_number: 17 },
     ]
   },
 
@@ -45,16 +45,16 @@ export const mockSquads: Squad[] = [
     teamName: 'Fenerbahçe',
     year: '2007-2008',
     players: [
-      { id: 'fb1_08', name: 'Volkan D.', era: '02-19', position: 'KL', overall_rating: 85, image_url: '', jersey_number: 1 },
-      { id: 'fb2_08', name: 'Gökhan G.', era: '07-16', position: 'SĞB', overall_rating: 84, image_url: '', jersey_number: 77 },
+      { id: 'fb1_08', personId: 'volkan-demirel', name: 'Volkan D.', era: '02-19', position: 'KL', overall_rating: 85, image_url: '', jersey_number: 1 },
+      { id: 'fb2_08', personId: 'gokhan-gonul', name: 'Gökhan G.', era: '07-16', position: 'SĞB', overall_rating: 84, image_url: '', jersey_number: 77 },
       { id: 'fb3_08', name: 'Lugano', era: '06-11', position: 'STP', overall_rating: 86, image_url: '', jersey_number: 2 },
-      { id: 'fb4_08', name: 'Edu Dracena', era: '06-09', position: 'STP', overall_rating: 80, image_url: '', jersey_number: 4 },
+      { id: 'fb4_08', name: 'Edu Dracena', era: '06-09', position: 'STP', overall_rating: 80, image_url: '', jersey_number: 36 },
       { id: 'fb5_08', name: 'R. Carlos', era: '07-10', position: 'SLB', overall_rating: 94, image_url: '', jersey_number: 3, secondary_position: 'SLK' },
       { id: 'fb6_08', name: 'Aurelio', era: '03-08', position: 'MO', overall_rating: 84, image_url: '', jersey_number: 15 },
       { id: 'fb7_08', name: 'Alex', era: '04-12', position: 'MO', overall_rating: 94, image_url: '', jersey_number: 20, secondary_position: 'SF' },
       { id: 'fb8_08', name: 'Uğur Boral', era: '06-12', position: 'SLK', overall_rating: 79, image_url: '', jersey_number: 25, secondary_position: 'SLB' },
       { id: 'fb9_08', name: 'Deivid', era: '06-10', position: 'SĞK', overall_rating: 85, image_url: '', jersey_number: 99, secondary_position: 'SF' },
-      { id: 'fb10_08', name: 'Kezman', era: '06-08', position: 'SF', overall_rating: 85, image_url: '', jersey_number: 9 },
+      { id: 'fb10_08', name: 'Kežman', era: '06-08', position: 'SF', overall_rating: 85, image_url: '', jersey_number: 9 },
       { id: 'fb11_08', name: 'Semih Ş.', era: '99-14', position: 'SF', overall_rating: 82, image_url: '', jersey_number: 23 },
     ]
   },
@@ -63,10 +63,10 @@ export const mockSquads: Squad[] = [
     teamName: 'Fenerbahçe',
     year: '2013-2014',
     players: [
-      { id: 'fb1_14', name: 'Volkan D.', era: '02-19', position: 'KL', overall_rating: 84, image_url: '', jersey_number: 1 },
-      { id: 'fb2_14', name: 'Gökhan G.', era: '07-16', position: 'SĞB', overall_rating: 83, image_url: '', jersey_number: 77 },
+      { id: 'fb1_14', personId: 'volkan-demirel', name: 'Volkan D.', era: '02-19', position: 'KL', overall_rating: 84, image_url: '', jersey_number: 1 },
+      { id: 'fb2_14', personId: 'gokhan-gonul', name: 'Gökhan G.', era: '07-16', position: 'SĞB', overall_rating: 83, image_url: '', jersey_number: 77 },
       { id: 'fb3_14', name: 'Bruno Alves', era: '13-16', position: 'STP', overall_rating: 85, image_url: '', jersey_number: 22 },
-      { id: 'fb4_14', name: 'Egemen K.', era: '12-15', position: 'STP', overall_rating: 80, image_url: '', jersey_number: 2 },
+      { id: 'fb4_14', personId: 'egemen-korkmaz', name: 'Egemen K.', era: '12-15', position: 'STP', overall_rating: 80, image_url: '', jersey_number: 2 },
       { id: 'fb5_14', name: 'Caner Erkin', era: '10-16', position: 'SLB', overall_rating: 85, image_url: '', jersey_number: 88, secondary_position: 'SLK' },
       { id: 'fb6_14', name: 'Mehmet Topal', era: '12-20', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 5 },
       { id: 'fb7_14', name: 'Meireles', era: '12-16', position: 'MO', overall_rating: 85, image_url: '', jersey_number: 14 },
@@ -86,12 +86,12 @@ export const mockSquads: Squad[] = [
       { id: 'bjk1_03', name: 'Cordoba', era: '02-06', position: 'KL', overall_rating: 87, image_url: '', jersey_number: 1 },
       { id: 'bjk2_03', name: 'Tayfur H.', era: '97-06', position: 'MO', overall_rating: 80, image_url: '', jersey_number: 3, secondary_position: 'SĞB' },
       { id: 'bjk3_03', name: 'Zago', era: '02-04', position: 'STP', overall_rating: 86, image_url: '', jersey_number: 30 },
-      { id: 'bjk4_03', name: 'Ronaldo', era: '01-05', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 5 },
+      { id: 'bjk4_03', name: 'R. Guiaro', era: '01-05', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 5 },
       { id: 'bjk5_03', name: 'İbrahim Ü.', era: '00-11', position: 'SLB', overall_rating: 80, image_url: '', jersey_number: 19 },
-      { id: 'bjk6_03', name: 'Giunti', era: '03-04', position: 'MO', overall_rating: 80, image_url: '', jersey_number: 11 },
+      { id: 'bjk6_03', name: 'Giunti', era: '03-04', position: 'MO', overall_rating: 80, image_url: '', jersey_number: 20 },
       { id: 'bjk7_03', name: 'Sergen Y.', era: '02-06', position: 'MO', overall_rating: 91, image_url: '', jersey_number: 10 },
-      { id: 'bjk8_03', name: 'Tümer M.', era: '01-06', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 11, secondary_position: 'SLK' },
-      { id: 'bjk9_03', name: 'Kaan Dobra', era: '02-05', position: 'SĞK', overall_rating: 78, image_url: '', jersey_number: 7, secondary_position: 'SĞB' },
+      { id: 'bjk8_03', name: 'Tümer M.', era: '01-06', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 67, secondary_position: 'SLK' },
+      { id: 'bjk9_03', name: 'Kaan Dobra', era: '02-05', position: 'SĞK', overall_rating: 78, image_url: '', jersey_number: 17, secondary_position: 'SF' },
       { id: 'bjk10_03', name: 'İlhan Mansız', era: '01-04', position: 'SF', overall_rating: 87, image_url: '', jersey_number: 26 },
       { id: 'bjk11_03', name: 'Pascal Nouma', era: '00-03', position: 'SF', overall_rating: 86, image_url: '', jersey_number: 21 },
     ]
@@ -106,10 +106,10 @@ export const mockSquads: Squad[] = [
       { id: 'bjk3_16', name: 'Marcelo', era: '16-17', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 30 },
       { id: 'bjk4_16', name: 'Rhodolfo', era: '15-17', position: 'STP', overall_rating: 80, image_url: '', jersey_number: 44 },
       { id: 'bjk5_16', name: 'İsmail K.', era: '09-16', position: 'SLB', overall_rating: 77, image_url: '', jersey_number: 3 },
-      { id: 'bjk6_16', name: 'Atiba H.', era: '13-23', position: 'MO', overall_rating: 85, image_url: '', jersey_number: 13 },
+      { id: 'bjk6_16', personId: 'atiba-hutchinson', name: 'Atiba H.', era: '13-23', position: 'MO', overall_rating: 85, image_url: '', jersey_number: 13 },
       { id: 'bjk7_16', name: 'Oğuzhan Ö.', era: '12-22', position: 'MO', overall_rating: 84, image_url: '', jersey_number: 15 },
       { id: 'bjk8_16', name: 'Sosa', era: '14-16', position: 'MO', overall_rating: 88, image_url: '', jersey_number: 5 },
-      { id: 'bjk9_16', name: 'Quaresma', era: '15-19', position: 'SĞK', overall_rating: 91, image_url: '', jersey_number: 7, secondary_position: 'SLK' },
+      { id: 'bjk9_16', name: 'Quaresma', era: '15-19', position: 'SĞK', overall_rating: 91, image_url: '', jersey_number: 17, secondary_position: 'SLK' },
       { id: 'bjk10_16', name: 'Mario Gomez', era: '15-16', position: 'SF', overall_rating: 91, image_url: '', jersey_number: 33 },
       { id: 'bjk11_16', name: 'Cenk Tosun', era: '14-18', position: 'SF', overall_rating: 82, image_url: '', jersey_number: 23 },
     ]
@@ -121,16 +121,16 @@ export const mockSquads: Squad[] = [
     teamName: 'Trabzonspor',
     year: '2010-2011',
     players: [
-      { id: 'ts1_11', name: 'Onur K.', era: '08-19', position: 'KL', overall_rating: 84, image_url: '', jersey_number: 1 },
+      { id: 'ts1_11', name: 'Onur K.', era: '08-19', position: 'KL', overall_rating: 84, image_url: '', jersey_number: 35 },
       { id: 'ts2_11', name: 'Serkan B.', era: '07-13', position: 'SĞB', overall_rating: 78, image_url: '', jersey_number: 30, secondary_position: 'MO' },
-      { id: 'ts3_11', name: 'Egemen K.', era: '08-11', position: 'STP', overall_rating: 81, image_url: '', jersey_number: 16 },
+      { id: 'ts3_11', personId: 'egemen-korkmaz', name: 'Egemen K.', era: '08-11', position: 'STP', overall_rating: 81, image_url: '', jersey_number: 16 },
       { id: 'ts4_11', name: 'Giray Kaçar', era: '08-14', position: 'STP', overall_rating: 78, image_url: '', jersey_number: 23 },
-      { id: 'ts5_11', name: 'Hrvoje Cale', era: '08-11', position: 'SLB', overall_rating: 76, image_url: '', jersey_number: 3 },
-      { id: 'ts6_11', name: 'Selçuk İnan', era: '08-11', position: 'MO', overall_rating: 84, image_url: '', jersey_number: 8 },
+      { id: 'ts5_11', name: 'Hrvoje Čale', era: '08-11', position: 'SLB', overall_rating: 76, image_url: '', jersey_number: 3 },
+      { id: 'ts6_11', personId: 'selcuk-inan', name: 'Selçuk İnan', era: '08-11', position: 'MO', overall_rating: 84, image_url: '', jersey_number: 8 },
       { id: 'ts7_11', name: 'Colman', era: '08-14', position: 'MO', overall_rating: 81, image_url: '', jersey_number: 20 },
       { id: 'ts8_11', name: 'Jaja', era: '10-11', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 50, secondary_position: 'SF' },
       { id: 'ts9_11', name: 'Yattara', era: '03-11', position: 'SĞK', overall_rating: 85, image_url: '', jersey_number: 61, secondary_position: 'SLK' },
-      { id: 'ts10_11', name: 'Burak Yılmaz', era: '10-12', position: 'SF', overall_rating: 84, image_url: '', jersey_number: 17, secondary_position: 'SĞK' },
+      { id: 'ts10_11', personId: 'burak-yilmaz', name: 'Burak Yılmaz', era: '10-12', position: 'SF', overall_rating: 84, image_url: '', jersey_number: 17, secondary_position: 'SĞK' },
       { id: 'ts11_11', name: 'Umut Bulut', era: '06-11', position: 'SF', overall_rating: 79, image_url: '', jersey_number: 10 },
     ]
   },
@@ -139,15 +139,15 @@ export const mockSquads: Squad[] = [
     teamName: 'Trabzonspor',
     year: '2021-2022',
     players: [
-      { id: 'ts1_22', name: 'Uğurcan Ç.', era: '14-Günümüz', position: 'KL', overall_rating: 85, image_url: '', jersey_number: 1 },
+      { id: 'ts1_22', name: 'Uğurcan Ç.', era: '14-25', position: 'KL', overall_rating: 85, image_url: '', jersey_number: 1 },
       { id: 'ts2_22', name: 'Bruno Peres', era: '21-23', position: 'SĞB', overall_rating: 80, image_url: '', jersey_number: 33 },
       { id: 'ts3_22', name: 'Edgar Ié', era: '20-22', position: 'STP', overall_rating: 80, image_url: '', jersey_number: 32 },
       { id: 'ts4_22', name: 'Vitor Hugo', era: '20-23', position: 'STP', overall_rating: 80, image_url: '', jersey_number: 13 },
-      { id: 'ts5_22', name: 'Puchacz', era: '22-22', position: 'SLB', overall_rating: 77, image_url: '', jersey_number: 15 },
-      { id: 'ts6_22', name: 'Hamsik', era: '21-23', position: 'MO', overall_rating: 90, image_url: '', jersey_number: 17 },
+      { id: 'ts5_22', name: 'Puchacz', era: '22-22', position: 'SLB', overall_rating: 77, image_url: '', jersey_number: 72 },
+      { id: 'ts6_22', name: 'Hamšík', era: '21-23', position: 'MO', overall_rating: 90, image_url: '', jersey_number: 17 },
       { id: 'ts7_22', name: 'Bakasetas', era: '21-24', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 11 },
       { id: 'ts8_22', name: 'Nwakaeme', era: '18-22', position: 'SLK', overall_rating: 86, image_url: '', jersey_number: 9, secondary_position: 'SF' },
-      { id: 'ts9_22', name: 'Edin Visca', era: '22-Günümüz', position: 'SĞK', overall_rating: 83, image_url: '', jersey_number: 18 },
+      { id: 'ts9_22', personId: 'edin-visca', name: 'Edin Višća', era: '22-Günümüz', position: 'SĞK', overall_rating: 83, image_url: '', jersey_number: 18 },
       { id: 'ts10_22', name: 'Cornelius', era: '21-22', position: 'SF', overall_rating: 84, image_url: '', jersey_number: 14 },
       { id: 'ts11_22', name: 'Djaniny', era: '20-23', position: 'SF', overall_rating: 78, image_url: '', jersey_number: 21, secondary_position: 'SĞK' },
     ]
@@ -162,12 +162,12 @@ export const mockSquads: Squad[] = [
       { id: 'bs1_10', name: 'Ivankov', era: '08-11', position: 'KL', overall_rating: 84, image_url: '', jersey_number: 27 },
       { id: 'bs2_10', name: 'Ali Tandoğan', era: '09-11', position: 'SĞB', overall_rating: 81, image_url: '', jersey_number: 21, secondary_position: 'SĞK' },
       { id: 'bs3_10', name: 'Ömer Erdoğan', era: '06-13', position: 'STP', overall_rating: 84, image_url: '', jersey_number: 4 },
-      { id: 'bs4_10', name: 'İbrahim Ö.', era: '08-13', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 16 },
-      { id: 'bs5_10', name: 'Mustafa Keçeli', era: '08-11', position: 'SLB', overall_rating: 80, image_url: '', jersey_number: 17 },
-      { id: 'bs6_10', name: 'Ivan Ergiç', era: '09-11', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 13 },
-      { id: 'bs7_10', name: 'Batalla', era: '09-18', position: 'MO', overall_rating: 89, image_url: '', jersey_number: 10 },
-      { id: 'bs8_10', name: 'Ozan İpek', era: '09-15', position: 'SLK', overall_rating: 83, image_url: '', jersey_number: 20 },
-      { id: 'bs9_10', name: 'Volkan Şen', era: '07-11', position: 'SĞK', overall_rating: 84, image_url: '', jersey_number: 11, secondary_position: 'SLK' },
+      { id: 'bs4_10', name: 'İbrahim Ö.', era: '08-13', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 38 },
+      { id: 'bs5_10', name: 'Mustafa Keçeli', era: '08-11', position: 'SLB', overall_rating: 80, image_url: '', jersey_number: 23 },
+      { id: 'bs6_10', name: 'Ivan Ergić', era: '09-11', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 25 },
+      { id: 'bs7_10', name: 'Batalla', era: '09-18', position: 'MO', overall_rating: 89, image_url: '', jersey_number: 17 },
+      { id: 'bs8_10', name: 'Ozan İpek', era: '09-15', position: 'SLK', overall_rating: 83, image_url: '', jersey_number: 33 },
+      { id: 'bs9_10', personId: 'volkan-sen', name: 'Volkan Şen', era: '07-11', position: 'SĞK', overall_rating: 84, image_url: '', jersey_number: 10, secondary_position: 'SLK' },
       { id: 'bs10_10', name: 'Sercan Y.', era: '06-11', position: 'SF', overall_rating: 82, image_url: '', jersey_number: 9, secondary_position: 'SĞK' },
       { id: 'bs11_10', name: 'Turgay B.', era: '09-13', position: 'SF', overall_rating: 81, image_url: '', jersey_number: 22 },
     ]
@@ -177,17 +177,17 @@ export const mockSquads: Squad[] = [
     teamName: 'Bursaspor',
     year: '2014-2015',
     players: [
-      { id: 'bs1_15', name: 'Harun Tekin', era: '10-18', position: 'KL', overall_rating: 82, image_url: '', jersey_number: 1 },
+      { id: 'bs1_15', name: 'Harun Tekin', era: '10-18', position: 'KL', overall_rating: 82, image_url: '', jersey_number: 12 },
       { id: 'bs2_15', name: 'Şener Ö.', era: '13-15', position: 'SĞB', overall_rating: 82, image_url: '', jersey_number: 22 },
       { id: 'bs3_15', name: 'Serdar Aziz', era: '08-16', position: 'STP', overall_rating: 84, image_url: '', jersey_number: 4 },
-      { id: 'bs4_15', name: 'Civelli', era: '13-15', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 3 },
+      { id: 'bs4_15', name: 'Civelli', era: '13-15', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 2 },
       { id: 'bs5_15', name: 'Aziz Behich', era: '13-18', position: 'SLB', overall_rating: 81, image_url: '', jersey_number: 23 },
-      { id: 'bs6_15', name: 'Ozan Tufan', era: '12-15', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 16, secondary_position: 'SĞB' },
+      { id: 'bs6_15', name: 'Ozan Tufan', era: '12-15', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 7, secondary_position: 'SĞB' },
       { id: 'bs7_15', name: 'Belluschi', era: '12-15', position: 'MO', overall_rating: 86, image_url: '', jersey_number: 5 },
-      { id: 'bs8_15', name: 'Josue', era: '14-16', position: 'MO', overall_rating: 84, image_url: '', jersey_number: 10 },
-      { id: 'bs9_15', name: 'Volkan Şen', era: '13-15', position: 'SĞK', overall_rating: 85, image_url: '', jersey_number: 11, secondary_position: 'SLK' },
+      { id: 'bs8_15', name: 'Josué', era: '14-16', position: 'MO', overall_rating: 84, image_url: '', jersey_number: 30 },
+      { id: 'bs9_15', personId: 'volkan-sen', name: 'Volkan Şen', era: '14-15', position: 'SĞK', overall_rating: 85, image_url: '', jersey_number: 16, secondary_position: 'SLK' },
       { id: 'bs10_15', name: 'Bakambu', era: '14-15', position: 'SF', overall_rating: 90, image_url: '', jersey_number: 94, secondary_position: 'SLK' },
-      { id: 'bs11_15', name: 'Fernandao', era: '14-15', position: 'SF', overall_rating: 87, image_url: '', jersey_number: 9 },
+      { id: 'bs11_15', name: 'Fernandão', era: '14-15', position: 'SF', overall_rating: 87, image_url: '', jersey_number: 9 },
     ]
   },
 
@@ -199,15 +199,15 @@ export const mockSquads: Squad[] = [
     players: [
       { id: 'ibfk1_20', name: 'Mert Günok', era: '17-21', position: 'KL', overall_rating: 84, image_url: '', jersey_number: 34 },
       { id: 'ibfk2_20', name: 'Caiçara', era: '17-22', position: 'SĞB', overall_rating: 82, image_url: '', jersey_number: 80 },
-      { id: 'ibfk3_20', name: 'Skrtel', era: '19-21', position: 'STP', overall_rating: 86, image_url: '', jersey_number: 37 },
+      { id: 'ibfk3_20', name: 'Škrtel', era: '19-21', position: 'STP', overall_rating: 86, image_url: '', jersey_number: 37 },
       { id: 'ibfk4_20', name: 'Epureanu', era: '14-23', position: 'STP', overall_rating: 83, image_url: '', jersey_number: 6 },
       { id: 'ibfk5_20', name: 'Clichy', era: '17-20', position: 'SLB', overall_rating: 87, image_url: '', jersey_number: 3 },
       { id: 'ibfk6_20', name: 'Mahmut T.', era: '06-24', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 21 },
       { id: 'ibfk7_20', name: 'İrfan Can', era: '17-21', position: 'MO', overall_rating: 86, image_url: '', jersey_number: 17 },
-      { id: 'ibfk8_20', name: 'Aleksić', era: '19-24', position: 'MO', overall_rating: 82, image_url: '', jersey_number: 8 },
+      { id: 'ibfk8_20', name: 'Aleksić', era: '19-24', position: 'MO', overall_rating: 82, image_url: '', jersey_number: 91 },
       { id: 'ibfk9_20', name: 'Elia', era: '17-20', position: 'SLK', overall_rating: 82, image_url: '', jersey_number: 11 },
       { id: 'ibfk10_20', name: 'Demba Ba', era: '19-21', position: 'SF', overall_rating: 88, image_url: '', jersey_number: 19 },
-      { id: 'ibfk11_20', name: 'Edin Visca', era: '11-22', position: 'SĞK', overall_rating: 89, image_url: '', jersey_number: 7 },
+      { id: 'ibfk11_20', personId: 'edin-visca', name: 'Edin Višća', era: '11-22', position: 'SĞK', overall_rating: 89, image_url: '', jersey_number: 7 },
     ]
   },
 
@@ -217,15 +217,15 @@ export const mockSquads: Squad[] = [
     teamName: 'Galatasaray',
     year: '2023-2024',
     players: [
-      { id: 'gs1_24', name: 'Muslera', era: '11-Günümüz', position: 'KL', overall_rating: 83, image_url: '', jersey_number: 1 },
+      { id: 'gs1_24', personId: 'muslera', name: 'Muslera', era: '11-25', position: 'KL', overall_rating: 83, image_url: '', jersey_number: 1 },
       { id: 'gs2_24', name: 'Sacha Boey', era: '21-24', position: 'SĞB', overall_rating: 84, image_url: '', jersey_number: 93 },
-      { id: 'gs3_24', name: 'D. Sanchez', era: '23-Günümüz', position: 'STP', overall_rating: 84, image_url: '', jersey_number: 6 },
-      { id: 'gs4_24', name: 'Abdülkerim', era: '22-Günümüz', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 25 },
-      { id: 'gs5_24', name: 'Köhn', era: '24-Günümüz', position: 'SLB', overall_rating: 78, image_url: '', jersey_number: 17 },
+      { id: 'gs3_24', name: 'D. Sánchez', era: '23-Günümüz', position: 'STP', overall_rating: 84, image_url: '', jersey_number: 6 },
+      { id: 'gs4_24', name: 'Abdülkerim', era: '22-Günümüz', position: 'STP', overall_rating: 82, image_url: '', jersey_number: 42 },
+      { id: 'gs5_24', name: 'Köhn', era: '22-24', position: 'SLB', overall_rating: 78, image_url: '', jersey_number: 17 },
       { id: 'gs6_24', name: 'Torreira', era: '22-Günümüz', position: 'MO', overall_rating: 85, image_url: '', jersey_number: 34 },
       { id: 'gs7_24', name: 'K. Demirbay', era: '23-Günümüz', position: 'MO', overall_rating: 81, image_url: '', jersey_number: 8 },
-      { id: 'gs8_24', name: 'Mertens', era: '22-Günümüz', position: 'MO', overall_rating: 90, image_url: '', jersey_number: 10, secondary_position: 'SF' },
-      { id: 'gs9_24', name: 'K. Aktürkoğlu', era: '20-Günümüz', position: 'SLK', overall_rating: 82, image_url: '', jersey_number: 7, secondary_position: 'SĞK' },
+      { id: 'gs8_24', name: 'Mertens', era: '22-25', position: 'MO', overall_rating: 90, image_url: '', jersey_number: 10, secondary_position: 'SF' },
+      { id: 'gs9_24', name: 'K. Aktürkoğlu', era: '20-24', position: 'SLK', overall_rating: 82, image_url: '', jersey_number: 7, secondary_position: 'SĞK' },
       { id: 'gs10_24', name: 'Icardi', era: '22-Günümüz', position: 'SF', overall_rating: 91, image_url: '', jersey_number: 9 },
       { id: 'gs11_24', name: 'Barış Alper', era: '21-Günümüz', position: 'SĞK', overall_rating: 83, image_url: '', jersey_number: 53, secondary_position: 'SLK' },
     ]
@@ -238,16 +238,16 @@ export const mockSquads: Squad[] = [
     year: '2000-2001',
     players: [
       { id: 'fb1_01', name: 'Rüştü Reçber', era: '94-03', position: 'KL', overall_rating: 86, image_url: '', jersey_number: 1 },
-      { id: 'fb2_01', name: 'Mustafa D.', era: '96-03', position: 'SĞB', overall_rating: 78, image_url: '', jersey_number: 2 },
-      { id: 'fb3_01', name: 'Uche', era: '93-02', position: 'STP', overall_rating: 85, image_url: '', jersey_number: 4 },
-      { id: 'fb4_01', name: 'Mirkovic', era: '00-03', position: 'STP', overall_rating: 81, image_url: '', jersey_number: 3 },
-      { id: 'fb5_01', name: 'Abdullah E.', era: '99-03', position: 'SLB', overall_rating: 79, image_url: '', jersey_number: 22 },
-      { id: 'fb6_01', name: 'Ogün T.', era: '99-03', position: 'MO', overall_rating: 81, image_url: '', jersey_number: 5 },
-      { id: 'fb7_01', name: 'Yusuf Şimşek', era: '00-04', position: 'MO', overall_rating: 80, image_url: '', jersey_number: 10 },
-      { id: 'fb8_01', name: 'Revivo', era: '00-03', position: 'MO', overall_rating: 88, image_url: '', jersey_number: 10, secondary_position: 'SF' },
-      { id: 'fb9_01', name: 'Rapaić', era: '00-02', position: 'SLK', overall_rating: 85, image_url: '', jersey_number: 11, secondary_position: 'MO' },
+      { id: 'fb2_01', name: 'Mustafa D.', era: '96-03', position: 'STP', overall_rating: 78, image_url: '', jersey_number: 4 },
+      { id: 'fb3_01', name: 'Uche', era: '93-02', position: 'STP', overall_rating: 85, image_url: '', jersey_number: 5 },
+      { id: 'fb4_01', name: 'Mirković', era: '00-03', position: 'SĞB', overall_rating: 81, image_url: '', jersey_number: 6, secondary_position: 'STP' },
+      { id: 'fb5_01', name: 'Abdullah E.', era: '99-03', position: 'SLB', overall_rating: 79, image_url: '', jersey_number: 18 },
+      { id: 'fb6_01', name: 'Ogün T.', era: '99-03', position: 'MO', overall_rating: 81, image_url: '', jersey_number: 3 },
+      { id: 'fb7_01', name: 'Yusuf Şimşek', era: '00-04', position: 'MO', overall_rating: 80, image_url: '', jersey_number: 20 },
+      { id: 'fb8_01', name: 'Revivo', era: '00-02', position: 'MO', overall_rating: 88, image_url: '', jersey_number: 10, secondary_position: 'SF' },
+      { id: 'fb9_01', name: 'Rapaić', era: '00-02', position: 'SLK', overall_rating: 85, image_url: '', jersey_number: 8, secondary_position: 'MO' },
       { id: 'fb10_01', name: 'K. Andersson', era: '00-02', position: 'SF', overall_rating: 86, image_url: '', jersey_number: 19 },
-      { id: 'fb11_01', name: 'Baljić', era: '98-01', position: 'SĞK', overall_rating: 84, image_url: '', jersey_number: 21, secondary_position: 'SLK' },
+      { id: 'fb11_01', name: 'Baljić', era: '98-01', position: 'SĞK', overall_rating: 84, image_url: '', jersey_number: 11, secondary_position: 'SLK' },
     ]
   },
 
@@ -261,16 +261,25 @@ export const mockSquads: Squad[] = [
       { id: 'bjk2_21', name: 'Rosier', era: '20-24', position: 'SĞB', overall_rating: 82, image_url: '', jersey_number: 2 },
       { id: 'bjk3_21', name: 'Vida', era: '18-22', position: 'STP', overall_rating: 81, image_url: '', jersey_number: 24 },
       { id: 'bjk4_21', name: 'Welinton', era: '20-23', position: 'STP', overall_rating: 78, image_url: '', jersey_number: 23 },
-      { id: 'bjk5_21', name: 'Rıdvan Y.', era: '19-22', position: 'SLB', overall_rating: 77, image_url: '', jersey_number: 3 },
+      { id: 'bjk5_21', name: 'Rıdvan Y.', era: '19-22', position: 'SLB', overall_rating: 77, image_url: '', jersey_number: 33 },
       { id: 'bjk6_21', name: 'Josef', era: '20-23', position: 'MO', overall_rating: 83, image_url: '', jersey_number: 5 },
-      { id: 'bjk7_21', name: 'Atiba H.', era: '13-23', position: 'MO', overall_rating: 82, image_url: '', jersey_number: 13 },
-      { id: 'bjk8_21', name: 'Mensah', era: '20-21', position: 'MO', overall_rating: 79, image_url: '', jersey_number: 14 },
+      { id: 'bjk7_21', personId: 'atiba-hutchinson', name: 'Atiba H.', era: '13-23', position: 'MO', overall_rating: 82, image_url: '', jersey_number: 13 },
+      { id: 'bjk8_21', name: 'Mensah', era: '20-21', position: 'MO', overall_rating: 79, image_url: '', jersey_number: 43 },
       { id: 'bjk9_21', name: 'Larin', era: '18-22', position: 'SLK', overall_rating: 82, image_url: '', jersey_number: 17, secondary_position: 'SF' },
-      { id: 'bjk10_21', name: 'Aboubakar', era: '20-21', position: 'SF', overall_rating: 87, image_url: '', jersey_number: 10 },
+      { id: 'bjk10_21', name: 'Aboubakar', era: '20-21', position: 'SF', overall_rating: 87, image_url: '', jersey_number: 14 },
       { id: 'bjk11_21', name: 'Ghezzal', era: '20-24', position: 'SĞK', overall_rating: 88, image_url: '', jersey_number: 18, secondary_position: 'MO' },
     ]
   }
 ];
+
+/** One real person can appear in several squads (Muslera in 2012-13 and 2023-24); records share a personId then. */
+export const personKeyOf = (player: Pick<Player, 'id' | 'personId'>): string => player.personId ?? player.id;
+
+/** True when the same person already stands on the pitch, so one legend cannot fill two slots via two seasons. */
+export const isPersonOnPitch = (selected: readonly (Player | null)[], player: Player): boolean => {
+  const key = personKeyOf(player);
+  return selected.some((other) => other !== null && personKeyOf(other) === key);
+};
 
 /** Display name for a player id. Hand-written text elsewhere (opponent scorers) reads names from here so masking stays in one place. */
 export const playerNameById = (id: string): string =>

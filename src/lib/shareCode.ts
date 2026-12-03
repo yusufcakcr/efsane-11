@@ -1,5 +1,5 @@
 import { FORMATIONS, FormationType } from './formations';
-import { mockSquads } from './mockData';
+import { mockSquads, personKeyOf } from './mockData';
 import type { MentalityType } from '@/store/useTeamStore';
 
 export interface SharedTeamSnapshot {
@@ -18,7 +18,7 @@ const MAX_CODE_LENGTH = 2048;
 const DEFAULT_SQUAD_NAME = 'Efsane 11';
 const MENTALITIES: readonly MentalityType[] = ['Gegenpress', 'ParkTheBus', 'Balanced'];
 const FORMATION_IDS = new Set<string>(FORMATIONS.map((formation) => formation.id));
-const PLAYER_IDS = new Set(mockSquads.flatMap((squad) => squad.players.map((player) => player.id)));
+const PLAYERS_BY_ID = new Map(mockSquads.flatMap((squad) => squad.players.map((player) => [player.id, player] as const)));
 
 const toBase64Url = (bytes: Uint8Array) => {
   let binary = '';
@@ -34,7 +34,7 @@ const fromBase64Url = (value: string) => {
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 };
 
-/** Unknown ids and repeats of the same player become empty slots, so a crafted link cannot field one legend eleven times. */
+/** Unknown ids and repeats of the same person become empty slots, so a crafted link cannot field one legend eleven times. */
 const sanitizePlayerIds = (value: unknown[]): (string | null)[] => {
   const seen = new Set<string>();
   return value
@@ -42,9 +42,10 @@ const sanitizePlayerIds = (value: unknown[]): (string | null)[] => {
     .concat(Array(SQUAD_SIZE).fill(null))
     .slice(0, SQUAD_SIZE)
     .map((id) => {
-      if (typeof id !== 'string' || !PLAYER_IDS.has(id) || seen.has(id)) return null;
-      seen.add(id);
-      return id;
+      const player = typeof id === 'string' ? PLAYERS_BY_ID.get(id) : undefined;
+      if (!player || seen.has(personKeyOf(player))) return null;
+      seen.add(personKeyOf(player));
+      return player.id;
     });
 };
 

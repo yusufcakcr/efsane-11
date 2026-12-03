@@ -174,7 +174,7 @@ Serideki 5 rakip her oyunda bu kadrolardan seçilir: ilk maç senden zayıf, fin
 </details>
 
 > [!NOTE]
-> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor. Oyuncular gerçek fotoğrafla değil, kulüp renklerinde çizilmiş bir forma rozetiyle görünüyor; kulüpler arma yerine iki renkli bir bantla. Bu bilinçli bir tercih: fotoğraf telifi, arma ve kişilik hakkı risklerinden uzak durmak için.
+> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor. Forma numaraları o sezonun kadrosundan (Transfermarkt ve Wikipedia sezon sayfaları) alındı; birden fazla kadroda yer alan oyuncular ortak bir `personId` taşır, böylece aynı kişi sahaya iki kez konamaz. Veri testleri kadro içinde numara tekrarını ve geçersiz mevkiyi yakalar. Oyuncular gerçek fotoğrafla değil, kulüp renklerinde çizilmiş bir forma rozetiyle görünüyor; kulüpler arma yerine iki renkli bir bantla. Bu bilinçli bir tercih: fotoğraf telifi, arma ve kişilik hakkı risklerinden uzak durmak için.
 
 ## Kurulum
 
@@ -195,7 +195,7 @@ Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 | `npm run build` | Üretim derlemesi alır |
 | `npm run start` | Derlenmiş uygulamayı çalıştırır |
 | `npm run lint` | ESLint kontrolünü çalıştırır |
-| `npm test` | Maç motoru, denge ve 2D saha testlerini (Vitest) çalıştırır |
+| `npm test` | Maç motoru, denge, 2D saha ve oyuncu verisi testlerini (Vitest) çalıştırır |
 
 ## Teknolojiler
 

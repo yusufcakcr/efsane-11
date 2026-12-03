@@ -1,6 +1,6 @@
 import { Player } from '@/types';
 import { FormationType } from './formations';
-import { mockSquads } from './mockData';
+import { mockSquads, personKeyOf } from './mockData';
 
 export type SavedRunOutcome = 'draft' | 'shared' | 'champion' | 'eliminated';
 
@@ -93,22 +93,25 @@ export const saveTeamSnapshot = (input: Omit<SavedRun, 'id' | 'createdAt'>) => {
 
 export const readSavedRuns = () => readRawRuns();
 
+/** Counts by person, so Muslera 2012-13 and 2023-24 share one row; the row shows that person's highest rated season. */
 export const readMostSelectedPlayers = (limit = 5): LeaderboardEntry[] => {
-  const counts = new Map<string, number>();
+  const byPerson = new Map<string, LeaderboardEntry>();
 
   readRawRuns().forEach((run) => {
     run.playerIds.forEach((id) => {
-      if (!id) return;
-      counts.set(id, (counts.get(id) ?? 0) + 1);
+      const player = id ? getPlayerById(id) : undefined;
+      if (!player) return;
+      const entry = byPerson.get(personKeyOf(player));
+      if (!entry) {
+        byPerson.set(personKeyOf(player), { player, count: 1 });
+        return;
+      }
+      entry.count += 1;
+      if (player.overall_rating > entry.player.overall_rating) entry.player = player;
     });
   });
 
-  return Array.from(counts.entries())
-    .map(([id, count]) => {
-      const player = getPlayerById(id);
-      return player ? { player, count } : null;
-    })
-    .filter((entry): entry is LeaderboardEntry => entry !== null)
+  return Array.from(byPerson.values())
     .sort((a, b) => b.count - a.count || b.player.overall_rating - a.player.overall_rating)
     .slice(0, limit);
 };
