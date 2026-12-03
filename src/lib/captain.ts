@@ -25,6 +25,14 @@ export interface CaptainMove {
   call: string;
 }
 
+/** Line names as the commentary says them. */
+export const CAPTAIN_LINE_LABEL: Record<CaptainLine, string> = {
+  goalkeeper: 'kaleci',
+  defense: 'savunma',
+  control: 'orta saha',
+  attack: 'hücum',
+};
+
 export const getCaptainRole = (player: Player | null | undefined): CaptainRole | null => {
   if (!player) return null;
 
@@ -73,4 +81,13 @@ export const getCaptainRole = (player: Player | null | undefined): CaptainRole |
 
 export const getCaptainBonus = (player: Player | null | undefined): number => {
   return getCaptainRole(player)?.bonus ?? 0;
+};
+
+/** Team rating shown in the game: rounded average of the placed players plus the captain's bonus. */
+export const teamRatingWithCaptain = (players: (Player | null)[], captainId: string | null = null): number => {
+  const placed = players.filter((player): player is Player => player !== null);
+  if (placed.length === 0) return 0;
+  const average = Math.round(placed.reduce((total, player) => total + player.overall_rating, 0) / placed.length);
+  const captain = placed.find((player) => player.id === captainId);
+  return Math.min(99, average + getCaptainBonus(captain));
 };

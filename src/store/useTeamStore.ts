@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 import { Player, Squad } from '../types';
-import { isPersonOnPitch, mockSquads } from '../lib/mockData';
+import { mockSquads } from '../lib/mockData';
 import { FormationType } from '../lib/formations';
-import { getCaptainBonus } from '../lib/captain';
+import { teamRatingWithCaptain } from '../lib/captain';
 import { dailyDraftRng, dailyKey } from '../lib/daily';
+import { applyDraftStep, emptyDraft, moveStep, pickStep, removeStep, REROLLS_PER_DRAFT, type DraftState, type DraftStep } from '../lib/draft';
 import type { Rng } from '../lib/match/types';
 
 export type ThemeType = 'dark' | 'light';
@@ -25,6 +26,8 @@ interface TeamState {
   setMode: (mode: GameMode) => void;
   /** Dice for rolling squads: seeded by the day in daily mode. */
   draftRng: Rng;
+  /** Every draft step since the setup, so the server can replay a daily draft with the same dice. */
+  draftLog: DraftStep[];
   squadName: string;
   setSquadName: (name: string) => void;
 
@@ -63,22 +66,34 @@ interface TeamState {
 
 const allPlayers = mockSquads.flatMap((squad) => squad.players);
 
-const calculateTeamRating = (players: (Player | null)[], captainId: string | null = null): number => {
-  const validPlayers = players.filter((p): p is Player => p !== null);
-  if (validPlayers.length === 0) return 0;
-
-  const totalRating = validPlayers.reduce((acc, player) => acc + player.overall_rating, 0);
-  const baseRating = Math.round(totalRating / validPlayers.length);
-  const captain = validPlayers.find((player) => player.id === captainId);
-  return Math.min(99, baseRating + getCaptainBonus(captain));
-};
-
 const resolvePlayerIds = (playerIds: (string | null)[]): (Player | null)[] => {
   return playerIds
     .slice(0, 11)
     .concat(Array(11).fill(null))
     .slice(0, 11)
     .map((id) => (id ? allPlayers.find((player) => player.id === id) ?? null : null));
+};
+
+const draftOf = (state: TeamState): DraftState => ({
+  selectedPlayers: state.selectedPlayers,
+  rolledSquad: state.rolledSquad,
+  lastRolledSquadId: state.lastRolledSquadId,
+  rerollsLeft: state.rerollsLeft,
+});
+
+/** Applies a draft step to the store and logs it; a step that is not allowed changes nothing. */
+const draftUpdate = (state: TeamState, step: DraftStep) => {
+  const next = applyDraftStep(draftOf(state), step, state.draftRng);
+  if (!next) return null;
+  const captainId = state.captainId && next.selectedPlayers.some((player) => player?.id === state.captainId) ? state.captainId : null;
+  return {
+    ...next,
+    captainId,
+    teamRating: teamRatingWithCaptain(next.selectedPlayers, captainId),
+    draftLog: [...state.draftLog, step],
+    activePlayerToPlace: null,
+    sourceSlotIndex: null,
+  };
 };
 
 export const useTeamStore = create<TeamState>((set) => ({
@@ -93,23 +108,22 @@ export const useTeamStore = create<TeamState>((set) => ({
   mode: 'classic',
   dailyKey: null,
   draftRng: Math.random,
+  draftLog: [],
   setMode: (mode) => set({ mode }),
   setSetup: (f, m, b) => set((state) => {
     const key = state.mode === 'daily' ? dailyKey() : null;
     return {
-    dailyKey: key,
-    draftRng: key ? dailyDraftRng(key) : Math.random,
-    formation: f,
-    mentality: m,
-    blindMode: b,
-    selectedPlayers: Array(11).fill(null),
-    rolledSquad: null,
-    lastRolledSquadId: null,
-    activePlayerToPlace: null,
-    sourceSlotIndex: null,
-    captainId: null,
-    teamRating: 0,
-    rerollsLeft: 3
+      ...emptyDraft(),
+      dailyKey: key,
+      draftRng: key ? dailyDraftRng(key) : Math.random,
+      draftLog: [],
+      formation: f,
+      mentality: m,
+      blindMode: b,
+      activePlayerToPlace: null,
+      sourceSlotIndex: null,
+      captainId: null,
+      teamRating: 0,
     };
   }),
 
@@ -121,7 +135,7 @@ export const useTeamStore = create<TeamState>((set) => ({
     const captainId = validCaptain ? playerId : null;
     return {
       captainId,
-      teamRating: calculateTeamRating(state.selectedPlayers, captainId),
+      teamRating: teamRatingWithCaptain(state.selectedPlayers, captainId),
     };
   }),
   activePlayerToPlace: null,
@@ -134,10 +148,10 @@ export const useTeamStore = create<TeamState>((set) => ({
   autoRoll: false,
   toggleAutoRoll: () => set((state) => ({ autoRoll: !state.autoRoll })),
 
-  rerollsLeft: 3,
+  rerollsLeft: REROLLS_PER_DRAFT,
 
   loadSharedTeam: (payload) => set(() => {
-    const classic = { mode: 'classic' as GameMode, dailyKey: null, draftRng: Math.random };
+    const classic = { mode: 'classic' as GameMode, dailyKey: null, draftRng: Math.random, draftLog: [] };
     const selectedPlayers = resolvePlayerIds(payload.playerIds);
     const validCaptain = payload.captainId && selectedPlayers.some((player) => player?.id === payload.captainId);
     const captainId = validCaptain ? payload.captainId : null;
@@ -149,100 +163,37 @@ export const useTeamStore = create<TeamState>((set) => ({
       blindMode: payload.blindMode,
       squadName: payload.squadName?.slice(0, 32) || 'Efsane 11',
       selectedPlayers,
-      teamRating: calculateTeamRating(selectedPlayers, captainId),
+      teamRating: teamRatingWithCaptain(selectedPlayers, captainId),
       captainId,
       rolledSquad: null,
       lastRolledSquadId: null,
       activePlayerToPlace: null,
       sourceSlotIndex: null,
-      rerollsLeft: 3,
+      rerollsLeft: REROLLS_PER_DRAFT,
       needsNextRoll: false,
     };
   }),
 
-  rollSquad: () => set((state) => {
-    if (state.selectedPlayers.filter((player) => player !== null).length === 11) return {};
-
-    let availableSquads = mockSquads.filter(s => s.id !== state.rolledSquad?.id && s.id !== state.lastRolledSquadId);
-    if (availableSquads.length === 0) availableSquads = mockSquads;
-    const randomSquad = availableSquads[Math.floor(state.draftRng() * availableSquads.length)];
-    return { rolledSquad: randomSquad, lastRolledSquadId: randomSquad.id, activePlayerToPlace: null, sourceSlotIndex: null };
-  }),
-
-  rollTeam: () => set((state) => {
-    if (state.selectedPlayers.filter((player) => player !== null).length === 11) return {};
-    if (state.rerollsLeft <= 0) return {};
-
-    const otherTeams = mockSquads.filter(s => s.teamName !== state.rolledSquad?.teamName);
-    const randomSquad = otherTeams[Math.floor(state.draftRng() * otherTeams.length)];
-    return { rolledSquad: randomSquad, lastRolledSquadId: randomSquad.id, activePlayerToPlace: null, sourceSlotIndex: null, rerollsLeft: state.rerollsLeft - 1 };
-  }),
-
-  rollYear: () => set((state) => {
-    if (state.selectedPlayers.filter((player) => player !== null).length === 11) return {};
-    if (state.rerollsLeft <= 0 || !state.rolledSquad) return {};
-
-    const otherYears = mockSquads.filter(s => s.teamName === state.rolledSquad!.teamName && s.id !== state.rolledSquad!.id);
-    if (otherYears.length > 0) {
-      const randomSquad = otherYears[Math.floor(state.draftRng() * otherYears.length)];
-      return { rolledSquad: randomSquad, lastRolledSquadId: randomSquad.id, activePlayerToPlace: null, sourceSlotIndex: null, rerollsLeft: state.rerollsLeft - 1 };
-    }
-    return {};
-  }),
-
-  clearRolledSquad: () => set({ rolledSquad: null, activePlayerToPlace: null, sourceSlotIndex: null }),
+  rollSquad: () => set((state) => draftUpdate(state, 'r') ?? {}),
+  rollTeam: () => set((state) => draftUpdate(state, 't') ?? {}),
+  rollYear: () => set((state) => draftUpdate(state, 'y') ?? {}),
+  clearRolledSquad: () => set((state) => draftUpdate(state, 'c') ?? { activePlayerToPlace: null, sourceSlotIndex: null }),
 
   setActivePlayerToPlace: (player, sourceIndex = null) => set({ activePlayerToPlace: player, sourceSlotIndex: sourceIndex }),
 
   placePlayer: (player, targetIndex) => set((state) => {
-    const newPlayers = [...state.selectedPlayers];
     const sourceIdx = state.sourceSlotIndex;
 
-    // 1. DURUM: Draft Listesinden geliyor
+    // From the rolled squad onto the pitch.
     if (sourceIdx === null) {
-      if (newPlayers[targetIndex] !== null || isPersonOnPitch(newPlayers, player)) return state;
-      newPlayers[targetIndex] = player;
-      const isTeamFull = newPlayers.filter(p => p !== null).length === 11;
-      return {
-        selectedPlayers: newPlayers,
-        teamRating: calculateTeamRating(newPlayers, state.captainId),
-        activePlayerToPlace: null,
-        sourceSlotIndex: null,
-        rolledSquad: null,
-        needsNextRoll: state.autoRoll && !isTeamFull
-      };
+      const update = draftUpdate(state, pickStep(targetIndex, player.id));
+      if (!update) return {};
+      return { ...update, needsNextRoll: state.autoRoll && update.selectedPlayers.some((entry) => entry === null) };
     }
 
-    // 2. DURUM: Sahadan geliyor (Move/Swap)
-    if (sourceIdx === targetIndex) return { activePlayerToPlace: null, sourceSlotIndex: null };
-
-    const playerAtTarget = newPlayers[targetIndex];
-    if (!playerAtTarget) {
-      // MOVE
-      newPlayers[targetIndex] = player;
-      newPlayers[sourceIdx] = null;
-    } else {
-      // SWAP
-      newPlayers[targetIndex] = player;
-      newPlayers[sourceIdx] = playerAtTarget;
-    }
-
-    return {
-      selectedPlayers: newPlayers,
-      teamRating: calculateTeamRating(newPlayers, state.captainId),
-      activePlayerToPlace: null,
-      sourceSlotIndex: null
-    };
+    // On the pitch: move to an empty slot or swap.
+    return draftUpdate(state, moveStep(sourceIdx, targetIndex)) ?? { activePlayerToPlace: null, sourceSlotIndex: null };
   }),
 
-  removePlayer: (slotIndex) => set((state) => {
-    const newPlayers = [...state.selectedPlayers];
-    newPlayers[slotIndex] = null;
-    const captainId = state.captainId && newPlayers.some((player) => player?.id === state.captainId) ? state.captainId : null;
-    return {
-      selectedPlayers: newPlayers,
-      captainId,
-      teamRating: calculateTeamRating(newPlayers, captainId),
-    };
-  }),
+  removePlayer: (slotIndex) => set((state) => draftUpdate(state, removeStep(slotIndex)) ?? {}),
 }));

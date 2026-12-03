@@ -8,15 +8,16 @@ import Pitch from './Pitch';
 import MatchPitch from './MatchPitch';
 import { ClubBand } from './ShirtBadge';
 import { chancesFromEvents, PitchSim } from '@/lib/match/pitchSim';
-import { getCaptainRole } from '@/lib/captain';
+import { CAPTAIN_LINE_LABEL, getCaptainRole } from '@/lib/captain';
 import { saveTeamSnapshot } from '@/lib/localStats';
 import type { CaptainRole } from '@/lib/captain';
 import type { Player } from '@/types';
 import { emptyLiveStats } from '@/lib/match/engine';
-import { LiveMatch } from '@/lib/match/live';
-import { dailyLadderRng, dailyMatchSeed, saveDailyResult } from '@/lib/daily';
+import { callCaptainMove as callCaptainMoveOn, LiveMatch } from '@/lib/match/live';
+import { dailyLadderRng, dailyMatchSeed, readDailyResult, saveDailyResult } from '@/lib/daily';
 import DailyShare from './DailyShare';
-import { buildOpponentLadder, buildSeriesMatches, buildUserTeam, getSeriesRecord, ladderRating, seriesFormBonus, SERIES_LENGTH, TROPHY_TARGET_POINTS } from '@/lib/match/series';
+import DailyBoard from './DailyBoard';
+import { buildSeries, buildUserTeam, getSeriesRecord, seriesFormBonus, SERIES_LENGTH, TROPHY_TARGET_POINTS } from '@/lib/match/series';
 import { clamp, rounded } from '@/lib/match/team';
 import type { FullMatchResult, LiveStats, Match, MatchEvent, Team } from '@/lib/match/types';
 
@@ -32,13 +33,6 @@ interface MatchReport {
 }
 
 type SimSpeed = 'normal' | 'fast' | 'hyper';
-
-const CAPTAIN_LINE_LABEL: Record<CaptainRole['line'], string> = {
-  goalkeeper: 'kaleci',
-  defense: 'savunma',
-  control: 'orta saha',
-  attack: 'hücum',
-};
 
 const SIM_SPEED_CONFIG: Record<SimSpeed, { minuteDelay: number; goalPause: number; postMatchPause: number }> = {
   normal: { minuteDelay: 450, goalPause: 900, postMatchPause: 900 },
@@ -207,7 +201,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
 
   const [matches, setMatches] = useState<Match[]>(() => {
     const userTeam = buildUserTeam({ rating: userRating, mentality: userMentality, players: userPlayers, formationId, captainId, name: squadName || 'Efsane 11' });
-    return buildSeriesMatches(userTeam, buildOpponentLadder(ladderRating(userTeam), dailyKey ? dailyLadderRng(dailyKey) : Math.random));
+    return buildSeries(userTeam, dailyKey ? dailyLadderRng(dailyKey) : Math.random);
   });
   const [isSimulating, setIsSimulating] = useState(false);
   const [simSpeed, setSimSpeed] = useState<SimSpeed>('normal');
@@ -226,6 +220,8 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const [moveUsedAt, setMoveUsedAt] = useState<number | null>(null);
   const liveRef = useRef<{ live: LiveMatch; pitch: PitchSim | null; userSide: 1 | 2; minute: number } | null>(null);
   const moveUsedRef = useRef<number | null>(null);
+  /** Captain's move minute per match, for replaying the daily run on the leaderboard. */
+  const movesRef = useRef<(number | null)[]>(Array(SERIES_LENGTH).fill(null));
 
   const headlineRef = useRef<HTMLDivElement>(null);
   const pitchRef = useRef<HTMLDivElement>(null);
@@ -263,7 +259,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
       : nextMatches[nextMatches.length - 1]?.team1.name;
     const pointLine = `${finalRecord.points}/15 puan, ${finalRecord.goalsFor}-${finalRecord.goalsAgainst} skor, ${finalRecord.goalDifference >= 0 ? '+' : ''}${finalRecord.goalDifference} averaj`;
     const userTeam = nextMatches.find((match) => match.team1.isUser)?.team1 ?? nextMatches.find((match) => match.team2.isUser)?.team2 ?? null;
-    if (dailyKey && formationId) {
+    if (dailyKey && formationId && userMentality) {
       // Only the first finished run of the day counts; replays are practice.
       setDailySaved(saveDailyResult({
         key: dailyKey,
@@ -274,6 +270,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
         captain: captain?.name ?? null,
         captainRole: captainRole?.title ?? null,
         rating: userRating,
+        run: { key: dailyKey, formation: formationId, mentality: userMentality, captainId, steps: useTeamStore.getState().draftLog, moves: movesRef.current },
       }));
     }
 
@@ -354,6 +351,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
       finalStats: result.finalStats,
     };
     const nextMatches = matches.map((match) => (match.id === nextMatch.id ? playedMatch : match));
+    movesRef.current[nextMatch.matchday - 1] = moveUsedRef.current;
     const report = buildUserMatchReport({
       match: nextMatch,
       result,
@@ -375,15 +373,7 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const callCaptainMove = () => {
     const context = liveRef.current;
     if (!context || moveUsedRef.current !== null || !captain || !captainRole) return;
-    const { move } = captainRole;
-    const from = context.minute + 1;
-    const event: MatchEvent = {
-      minute: context.minute,
-      team: context.userSide,
-      type: 'momentum',
-      text: `KAPTAN HAMLESİ: ${move.call.replace('{captain}', captain.name)} ${move.minutes} dakika ${CAPTAIN_LINE_LABEL[captainRole.line]} +${move.amount}.`,
-    };
-    context.live.addBoost({ side: context.userSide, line: captainRole.line, amount: move.amount, from, to: Math.min(90, from + move.minutes - 1) }, event);
+    const event = callCaptainMoveOn(context.live, captain, captainRole, context.userSide, context.minute);
     context.live.advanceTo(context.minute + LOOKAHEAD_MINUTES);
     context.pitch?.updateChances(chancesFromEvents(context.live.events));
     moveUsedRef.current = context.minute;
@@ -443,6 +433,11 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
             <p className="text-xl sm:text-2xl font-bold leading-tight">{headline.sub}</p>
           </div>
           {dailyKey && <DailyShare dayKey={dailyKey} counted={dailySaved} />}
+          {dailyKey && (
+            <div className="mb-8 w-full max-w-md">
+              <DailyBoard day={dailyKey} result={readDailyResult(dailyKey)} />
+            </div>
+          )}
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
             <button onClick={downloadHeadline} className="game-button px-8 sm:px-10 py-4 bg-red-600 text-white font-black text-lg sm:text-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all">
               <Share2 size={24} className="inline mr-2" /> MANŞETİ İNDİR

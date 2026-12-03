@@ -114,6 +114,10 @@ export const buildUserTeam = (input: {
   return { ...team, strength };
 };
 
+/** The five fixtures for this team: the ladder follows its strength, the dice pick the opponents. */
+export const buildSeries = (userTeam: Team, rng: Rng): Match[] =>
+  buildSeriesMatches(userTeam, buildOpponentLadder(ladderRating(userTeam), rng));
+
 export const buildSeriesMatches = (userTeam: Team, opponents: Team[]): Match[] =>
   opponents.map((opponent, index) => {
     const userIsHome = index % 2 === 0;

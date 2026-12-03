@@ -94,6 +94,14 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
     </td>
   </tr>
   <tr>
+    <td><b>Günün Tablosu</b></td>
+    <td>
+      Günün resmi sonucu bir takma adla ortak tabloya gönderilir. Sıra: puan, averaj, atılan gol, sonra önce gönderen. Bugün ve dün görülebilir.<br>
+      Sunucu gelen puana güvenmez: tarayıcı draft adımlarını ve kaptan hamlelerinin dakikasını gönderir, sunucu aynı günün zarlarıyla draft'ı ve beş maçı yeniden oynar. Zarların vermediği bir oyuncu ya da tutmayan bir puan reddedilir.<br>
+      Cihaz başına günde bir sonuç (rastgele cihaz kimliği, sunucuda yalnız özeti tutulur). Tabloda yalnız takma ad, puan, form, diziliş, kaptan ve reyting görünür.
+    </td>
+  </tr>
+  <tr>
     <td><b>Draft</b></td>
     <td>
       1988-2024 arası 18 efsane kadro, 198 oyuncu. Gelen kadro rastgele seçilir.<br>
@@ -202,13 +210,15 @@ npm run dev
 
 Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 
+**Günün Tablosu** için Upstash Redis gerekir. Vercel'de proje sayfasında Storage > Upstash Redis ile bir veritabanı oluşturup projeye bağlamak yeterli; `KV_REST_API_URL` ve `KV_REST_API_TOKEN` otomatik eklenir (Upstash'in kendi `UPSTASH_REDIS_REST_*` adları da çalışır). Bu değişkenler yoksa tablo gizlenir, oyunun geri kalanı aynen çalışır. Yerelde denemek için `LEADERBOARD_MEMORY=1 npm run dev` tabloyu bellekte tutar (sunucu kapanınca silinir).
+
 | Komut | Ne yapar |
 | --- | --- |
 | `npm run dev` | Geliştirme sunucusunu başlatır |
 | `npm run build` | Üretim derlemesi alır |
 | `npm run start` | Derlenmiş uygulamayı çalıştırır |
 | `npm run lint` | ESLint kontrolünü çalıştırır |
-| `npm test` | Maç motoru, denge, 2D saha ve oyuncu verisi testlerini (Vitest) çalıştırır |
+| `npm test` | Maç motoru, denge, 2D saha, oyuncu verisi, draft tekrarı ve skor tablosu testlerini (Vitest) çalıştırır |
 
 ## Teknolojiler
 
@@ -218,6 +228,7 @@ Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 | Stil | Tailwind CSS 4 |
 | Durum yönetimi | Zustand 5 |
 | Görsel çıktı | html-to-image |
+| Skor tablosu | Upstash Redis (REST API, istemci kütüphanesi yok) |
 | İkonlar | lucide-react |
 | Kod kontrolü | ESLint 9, eslint-config-next |
 | Test | Vitest |
@@ -226,10 +237,11 @@ Uygulama varsayılan olarak `http://localhost:3000` adresinde açılır.
 
 ```text
 src/
-├── app/          # page.tsx (kurulum ve oyun ekranı), layout, global stiller
-├── components/   # Pitch, PlayerList, SquadPanel, Tournament, MatchPitch, ShirtBadge, ShareExportPanel, LeaderboardPanel
-├── lib/          # formations, mockData, captain, clubColors, daily, shareCode, localStats
-│   └── match/    # maç motoru (team, engine, live, series), 2D saha (pitchSim), testler
+├── app/          # page.tsx (kurulum ve oyun ekranı), layout, global stiller, api/leaderboard
+├── components/   # Pitch, PlayerList, SquadPanel, Tournament, MatchPitch, ShirtBadge, ShareExportPanel, LeaderboardPanel, DailyBoard
+├── lib/          # formations, mockData, captain, clubColors, daily, draft, dailyRun, shareCode, localStats
+│   ├── match/    # maç motoru (team, engine, live, series), 2D saha (pitchSim), testler
+│   └── leaderboard/ # ortak tablo: doğrulama servisi, depolama, takma ad filtresi
 ├── store/        # useTeamStore.ts (Zustand)
 └── types/        # ortak tipler
 ```
@@ -241,6 +253,7 @@ src/
 - [x] Kulüp renklerinde forma rozetleri ve renk bantları (fotoğraf ve arma kullanılmıyor)
 - [x] Kaptan hamlesi: maç içinde bir kez kullanılan karar
 - [x] Günün Draft'ı: herkese aynı zarlar, paylaşılabilir sonuç
+- [x] Günün Tablosu: sunucuda yeniden oynanarak doğrulanan ortak skor tablosu
 - [ ] Kimya sistemi: aynı takım, aynı dönem ve pozisyon uyumu bonusları
 - [ ] Daha zengin maç olayları: penaltı ve son dakika golü
 - [ ] Özel domain ve paylaşım sayfası

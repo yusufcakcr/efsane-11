@@ -1,9 +1,10 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { CalendarDays, Dices } from 'lucide-react';
 import { useTeamStore } from '@/store/useTeamStore';
-import { dailyKey, dailyNumber, readDailyResult } from '@/lib/daily';
+import { dailyKey, dailyNumber, previousDayKey, readDailyResult } from '@/lib/daily';
+import DailyBoard from './DailyBoard';
 
 const noSubscribe = () => () => {};
 
@@ -18,6 +19,8 @@ export default function DailyModePicker() {
   const official = useSyncExternalStore(noSubscribe, () => (today ? JSON.stringify(readDailyResult(today)) : 'null'), () => 'null');
   const result = JSON.parse(official) as ReturnType<typeof readDailyResult>;
   const isDark = theme === 'dark';
+  // Which day's shared table is open; null follows today.
+  const [boardDay, setBoardDay] = useState<string | null>(null);
 
   const option = (value: 'classic' | 'daily', label: string, hint: string, Icon: typeof Dices) => (
     <button
@@ -50,6 +53,16 @@ export default function DailyModePicker() {
         <p className="mt-3 border-2 border-black bg-black px-3 py-2 text-[11px] font-black leading-snug text-white">
           Bugünkü resmi sonucun: {result.champion ? '🏆' : '❌'} {result.points}/15. Yeniden oynarsan sayılmaz, seri sonunda sonucunu paylaşabilirsin.
         </p>
+      )}
+      {mode === 'daily' && today && (
+        <div className="mt-3">
+          <DailyBoard
+            day={boardDay ?? today}
+            result={readDailyResult(boardDay ?? today)}
+            dayOptions={[{ key: today, label: 'Bugün' }, { key: previousDayKey(today), label: 'Dün' }]}
+            onDayChange={setBoardDay}
+          />
+        </div>
       )}
     </div>
   );

@@ -1,5 +1,8 @@
 import { seededRng } from './match/rng';
 import type { Rng } from './match/types';
+import type { DraftStep } from './draft';
+import type { FormationType } from './formations';
+import type { MentalityType } from '@/store/useTeamStore';
 
 /**
  * "Günün Draft'ı": everyone gets the same dice on the same day (Istanbul time). The day's seed drives
@@ -13,6 +16,9 @@ export const SITE_HOST = 'efsane-11.vercel.app';
 /** Calendar day in Istanbul as YYYY-MM-DD; the daily rolls over at Turkish midnight. */
 export const dailyKey = (date: Date = new Date()) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+
+/** The day before `key`, for runs started before midnight and for yesterday's table. */
+export const previousDayKey = (key: string) => new Date(Date.parse(`${key}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 
 /** Challenge number counted from launch day, which is #1. */
 export const dailyNumber = (key: string) =>
@@ -32,6 +38,17 @@ export const dailyDraftRng = (key: string): Rng => seededRng(dailySeed(key) ^ 0x
 export const dailyLadderRng = (key: string): Rng => seededRng(dailySeed(key) ^ 0x85ebca6b);
 export const dailyMatchSeed = (key: string, matchday: number) => (dailySeed(key) + matchday * 1009) >>> 0;
 
+/** Everything needed to replay a daily run on the server: the draft steps, the setup and the captain's moves. */
+export interface DailyRun {
+  key: string;
+  formation: FormationType;
+  mentality: MentalityType;
+  captainId: string | null;
+  steps: DraftStep[];
+  /** Minute the captain's move was called in each of the five matches, null when it was not. */
+  moves: (number | null)[];
+}
+
 export interface DailyResult {
   key: string;
   points: number;
@@ -41,6 +58,8 @@ export interface DailyResult {
   captain: string | null;
   captainRole: string | null;
   rating: number;
+  /** Missing on results saved before the shared leaderboard; those cannot be sent to it. */
+  run?: DailyRun;
 }
 
 const isDailyResult = (value: unknown): value is DailyResult => {

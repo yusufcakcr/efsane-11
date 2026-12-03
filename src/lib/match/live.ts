@@ -1,3 +1,5 @@
+import type { Player } from '@/types';
+import { CAPTAIN_LINE_LABEL, type CaptainRole } from '@/lib/captain';
 import { copyState, finishMatch, playMinute, startMatch } from './engine';
 import type { LineBoost, MatchState } from './engine';
 import { seededRng } from './rng';
@@ -62,3 +64,22 @@ export class LiveMatch {
     return finishMatch(copyState(this.state), seededRng((this.seed + 104729) >>> 0));
   }
 }
+
+/**
+ * The captain's move called at `minute`: from the next minute the captain's line plays above itself.
+ * The game and the leaderboard's replay both go through here, so a replayed match ends the same.
+ */
+export const callCaptainMove = (live: LiveMatch, captain: Player, role: CaptainRole, side: 1 | 2, minute: number): MatchEvent => {
+  const { move } = role;
+  const from = minute + 1;
+  const event: MatchEvent = {
+    minute,
+    team: side,
+    type: 'momentum',
+    text: `KAPTAN HAMLESİ: ${move.call.replace('{captain}', captain.name)} ${move.minutes} dakika ${CAPTAIN_LINE_LABEL[role.line]} +${move.amount}.`,
+  };
+  // The rewind point is the call minute, so that minute must already be simulated (the game runs a few minutes ahead).
+  live.advanceTo(minute);
+  live.addBoost({ side, line: role.line, amount: move.amount, from, to: Math.min(90, from + move.minutes - 1) }, event);
+  return event;
+};
