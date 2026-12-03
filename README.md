@@ -96,7 +96,7 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
   <tr>
     <td><b>Draft</b></td>
     <td>
-      14 efsane kadro, 154 oyuncu. Gelen kadro rastgele seçilir.<br>
+      1988-2024 arası 18 efsane kadro, 198 oyuncu. Gelen kadro rastgele seçilir.<br>
       3 yeniden çekme hakkı: takımı ya da sezonu değiştir. Zar akışı Manuel ya da Oto.<br>
       Tıkla seç, tıkla yerleştir. İkincil pozisyonu olan oyuncu iki farklı slota da oturabilir.
     </td>
@@ -162,10 +162,10 @@ Reyting bonusu ekrandaki takım reytingine eklenir (en çok 99); rakip merdiveni
 
 | Kulüp | Sezonlar |
 | --- | --- |
-| Galatasaray | 1999-2000, 2012-2013, 2023-2024 |
-| Fenerbahçe | 2000-2001, 2007-2008, 2013-2014 |
-| Beşiktaş | 2002-2003, 2015-2016, 2020-2021 |
-| Trabzonspor | 2010-2011, 2021-2022 |
+| Galatasaray | 1988-1989, 1999-2000, 2012-2013, 2023-2024 |
+| Fenerbahçe | 1988-1989, 2000-2001, 2007-2008, 2013-2014 |
+| Beşiktaş | 1991-1992, 2002-2003, 2015-2016, 2020-2021 |
+| Trabzonspor | 1995-1996, 2010-2011, 2021-2022 |
 | Bursaspor | 2009-2010, 2014-2015 |
 | Başakşehir | 2019-2020 |
 
@@ -187,7 +187,7 @@ Reytingler elle verilmiyor. Her kart iki parçadan oluşuyor; bütün sayılar T
 </details>
 
 > [!NOTE]
-> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor; reytingleri `src/lib/rating.ts` hesaplıyor. Forma numaraları o sezonun kadrosundan (Transfermarkt ve Wikipedia sezon sayfaları) alındı; birden fazla kadroda yer alan oyuncular ortak bir `personId` taşır, böylece aynı kişi sahaya iki kez konamaz. Veri testleri kadro içinde numara tekrarını ve geçersiz mevkiyi yakalar. Oyuncular gerçek fotoğrafla değil, kulüp renklerinde çizilmiş bir forma rozetiyle görünüyor; kulüpler arma yerine iki renkli bir bantla. Bu bilinçli bir tercih: fotoğraf telifi, arma ve kişilik hakkı risklerinden uzak durmak için.
+> Kadro verisi `src/lib/mockData.ts` içinde elle tutuluyor; reytingleri `src/lib/rating.ts` hesaplıyor. Forma numaraları o sezonun kadrosundan (Transfermarkt ve Wikipedia sezon sayfaları) alındı; 1999 öncesi klasik kadrolarda sabit numara olmadığından o dönemin mevkiye göre 1-11 düzeni kullanıldı; birden fazla kadroda yer alan oyuncular ortak bir `personId` taşır, böylece aynı kişi sahaya iki kez konamaz. Veri testleri kadro içinde numara tekrarını ve geçersiz mevkiyi yakalar. Oyuncular gerçek fotoğrafla değil, kulüp renklerinde çizilmiş bir forma rozetiyle görünüyor; kulüpler arma yerine iki renkli bir bantla. Bu bilinçli bir tercih: fotoğraf telifi, arma ve kişilik hakkı risklerinden uzak durmak için.
 
 ## Kurulum
 

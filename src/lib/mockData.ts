@@ -246,8 +246,8 @@ const rawSquads: RawSquad[] = [
       { id: 'fb2_01', name: 'Mustafa D.', era: '96-03', position: 'STP', image_url: '', jersey_number: 4 },
       { id: 'fb3_01', name: 'Uche', era: '93-02', position: 'STP', image_url: '', jersey_number: 5 },
       { id: 'fb4_01', name: 'Mirković', era: '00-03', position: 'SĞB', image_url: '', jersey_number: 6, secondary_position: 'STP' },
-      { id: 'fb5_01', name: 'Abdullah E.', era: '99-03', position: 'SLB', image_url: '', jersey_number: 18 },
-      { id: 'fb6_01', name: 'Ogün T.', era: '99-03', position: 'MO', image_url: '', jersey_number: 3 },
+      { id: 'fb5_01', personId: 'abdullah-ercan', name: 'Abdullah E.', era: '99-03', position: 'SLB', image_url: '', jersey_number: 18 },
+      { id: 'fb6_01', personId: 'ogun-temizkanoglu', name: 'Ogün T.', era: '99-03', position: 'MO', image_url: '', jersey_number: 3 },
       { id: 'fb7_01', name: 'Yusuf Şimşek', era: '00-04', position: 'MO', image_url: '', jersey_number: 20 },
       { id: 'fb8_01', name: 'Revivo', era: '00-02', position: 'MO', image_url: '', jersey_number: 10, secondary_position: 'SF' },
       { id: 'fb9_01', name: 'Rapaić', era: '00-02', position: 'SLK', image_url: '', jersey_number: 8, secondary_position: 'MO' },
@@ -273,6 +273,79 @@ const rawSquads: RawSquad[] = [
       { id: 'bjk9_21', name: 'Larin', era: '18-22', position: 'SLK', image_url: '', jersey_number: 17, secondary_position: 'SF' },
       { id: 'bjk10_21', name: 'Aboubakar', era: '20-21', position: 'SF', image_url: '', jersey_number: 14 },
       { id: 'bjk11_21', name: 'Ghezzal', era: '20-24', position: 'SĞK', image_url: '', jersey_number: 18, secondary_position: 'MO' },
+    ]
+  },
+  // 1999 ÖNCESİ KLASİKLER
+  {
+    id: 'squad_gs_1989',
+    teamName: 'Galatasaray',
+    year: '1988-1989',
+    players: [
+      { id: 'gs1_89', name: 'Simović', era: '84-90', position: 'KL', image_url: '', jersey_number: 1 },
+      { id: 'gs2_89', name: 'İ. Demiriz', era: '84-93', position: 'SĞB', image_url: '', jersey_number: 2, secondary_position: 'STP' },
+      { id: 'gs3_89', name: 'S. Yuvakuran', era: '84-90', position: 'SLB', image_url: '', jersey_number: 3, secondary_position: 'STP' },
+      { id: 'gs4_89', name: 'Cüneyt Tanman', era: '76-91', position: 'STP', image_url: '', jersey_number: 4, secondary_position: 'MO' },
+      { id: 'gs5_89', name: 'Erhan Önal', era: '85-92', position: 'STP', image_url: '', jersey_number: 5, secondary_position: 'MO' },
+      { id: 'gs6_89', name: 'Savaş Koç', era: '86-90', position: 'MO', image_url: '', jersey_number: 6, secondary_position: 'SĞK' },
+      { id: 'gs7_89', name: 'A. Kocabıyık', era: '85-89', position: 'SĞK', image_url: '', jersey_number: 7, secondary_position: 'MO' },
+      { id: 'gs8_89', name: 'U. Tütüneker', era: '86-96', position: 'MO', image_url: '', jersey_number: 8 },
+      { id: 'gs9_89', name: 'Tanju Çolak', era: '87-91', position: 'SF', image_url: '', jersey_number: 9 },
+      { id: 'gs10_89', name: 'Prekazi', era: '85-92', position: 'SLK', image_url: '', jersey_number: 10, secondary_position: 'MO' },
+      { id: 'gs11_89', name: 'Kovačević', era: '86-89', position: 'SF', image_url: '', jersey_number: 11 },
+    ]
+  },
+  {
+    id: 'squad_fb_1989',
+    teamName: 'Fenerbahçe',
+    year: '1988-1989',
+    players: [
+      { id: 'fb1_89', name: 'Schumacher', era: '88-91', position: 'KL', image_url: '', jersey_number: 1 },
+      { id: 'fb2_89', name: 'İsmail Kartal', era: '83-93', position: 'SĞB', image_url: '', jersey_number: 2, secondary_position: 'SLB' },
+      { id: 'fb3_89', name: 'Ş. Ustaömer', era: '88-93', position: 'SLB', image_url: '', jersey_number: 3 },
+      { id: 'fb4_89', name: 'M. Yetkiner', era: '79-95', position: 'STP', image_url: '', jersey_number: 4, secondary_position: 'SĞB' },
+      { id: 'fb5_89', name: 'N. Tosuncuk', era: '87-90', position: 'STP', image_url: '', jersey_number: 5 },
+      { id: 'fb6_89', name: 'T. Sofuoğlu', era: '88-93', position: 'MO', image_url: '', jersey_number: 6, secondary_position: 'STP' },
+      { id: 'fb7_89', name: 'Hakan Tecimer', era: '88-95', position: 'SĞK', image_url: '', jersey_number: 7, secondary_position: 'SF' },
+      { id: 'fb8_89', name: 'Oğuz Çetin', era: '88-96', position: 'MO', image_url: '', jersey_number: 8 },
+      { id: 'fb9_89', name: 'Aykut Kocaman', era: '88-96', position: 'SF', image_url: '', jersey_number: 9, secondary_position: 'SLK' },
+      { id: 'fb10_89', name: 'Rıdvan Dilmen', era: '87-95', position: 'MO', image_url: '', jersey_number: 10, secondary_position: 'SĞK' },
+      { id: 'fb11_89', name: 'Hasan Vezir', era: '88-89', position: 'SF', image_url: '', jersey_number: 11, secondary_position: 'SLK' },
+    ]
+  },
+  {
+    id: 'squad_bjk_1992',
+    teamName: 'Beşiktaş',
+    year: '1991-1992',
+    players: [
+      { id: 'bjk1_92', name: 'Bako', era: '91-93', position: 'KL', image_url: '', jersey_number: 1 },
+      { id: 'bjk2_92', name: 'Recep Çetin', era: '88-98', position: 'SĞB', image_url: '', jersey_number: 2, secondary_position: 'STP' },
+      { id: 'bjk3_92', name: 'Kadir Akbulut', era: '80-94', position: 'SLB', image_url: '', jersey_number: 3, secondary_position: 'STP' },
+      { id: 'bjk4_92', name: 'Ulvi G.', era: '79-94', position: 'STP', image_url: '', jersey_number: 4, secondary_position: 'SĞB' },
+      { id: 'bjk5_92', name: 'Gökhan Keskin', era: '84-96', position: 'STP', image_url: '', jersey_number: 5, secondary_position: 'MO' },
+      { id: 'bjk6_92', name: 'Rıza Çalımbay', era: '80-96', position: 'MO', image_url: '', jersey_number: 6, secondary_position: 'SĞK' },
+      { id: 'bjk7_92', name: 'Metin Tekin', era: '82-97', position: 'SĞK', image_url: '', jersey_number: 7, secondary_position: 'SF' },
+      { id: 'bjk8_92', name: 'Zejer', era: '91-92', position: 'SLK', image_url: '', jersey_number: 8, secondary_position: 'MO' },
+      { id: 'bjk9_92', name: 'Feyyaz Uçar', era: '82-94', position: 'SF', image_url: '', jersey_number: 9 },
+      { id: 'bjk10_92', name: 'M. Özdilek', era: '88-01', position: 'MO', image_url: '', jersey_number: 10 },
+      { id: 'bjk11_92', name: 'Ali Gültiken', era: '84-95', position: 'SF', image_url: '', jersey_number: 11, secondary_position: 'MO' },
+    ]
+  },
+  {
+    id: 'squad_ts_1996',
+    teamName: 'Trabzonspor',
+    year: '1995-1996',
+    players: [
+      { id: 'ts1_96', name: 'Metin Mert', era: '95-98', position: 'KL', image_url: '', jersey_number: 1 },
+      { id: 'ts2_96', name: 'Lemi Çelik', era: '83-97', position: 'MO', image_url: '', jersey_number: 2, secondary_position: 'SĞB' },
+      { id: 'ts3_96', personId: 'abdullah-ercan', name: 'Abdullah E.', era: '90-99', position: 'SLK', image_url: '', jersey_number: 3, secondary_position: 'SLB' },
+      { id: 'ts4_96', name: 'Cengiz Atila', era: '93-97', position: 'STP', image_url: '', jersey_number: 4 },
+      { id: 'ts5_96', personId: 'ogun-temizkanoglu', name: 'Ogün T.', era: '89-99', position: 'STP', image_url: '', jersey_number: 5, secondary_position: 'MO' },
+      { id: 'ts6_96', name: 'Osman Özköylü', era: '93-02', position: 'STP', image_url: '', jersey_number: 6 },
+      { id: 'ts7_96', name: 'H. Mandıralı', era: '85-02', position: 'SF', image_url: '', jersey_number: 7, secondary_position: 'SĞK' },
+      { id: 'ts8_96', name: 'T. Kafkas', era: '93-98', position: 'MO', image_url: '', jersey_number: 8, secondary_position: 'STP' },
+      { id: 'ts9_96', name: 'Arveladze', era: '93-97', position: 'SF', image_url: '', jersey_number: 9 },
+      { id: 'ts10_96', name: 'Ünal Karaman', era: '90-99', position: 'MO', image_url: '', jersey_number: 10 },
+      { id: 'ts11_96', name: 'O. Çıkırıkçı', era: '89-01', position: 'SLK', image_url: '', jersey_number: 11, secondary_position: 'SF' },
     ]
   }
 ];

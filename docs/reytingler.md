@@ -253,3 +253,67 @@ O kadronun sezonundaki bütün resmi maçlar sayılır.
 | [Larin](https://www.transfermarkt.com.tr/cyle-larin/profil/spieler/343463) | SLK | B | 50+ milli maç | %83 | 0,78 | 2,07 | 3+4+1 | **84** |
 | [Aboubakar](https://www.transfermarkt.com.tr/vincent-aboubakar/profil/spieler/147487) | SF | B | 50+ milli maç | %87 | 0,83 | 2,21 | 4+3+1 | **84** |
 | [Ghezzal](https://www.transfermarkt.com.tr/rachid-ghezzal/profil/spieler/118287) | SĞK | B | Büyük beş ligde 100+ maç | %79 | 0,86 | 2,29 | 3+4+1 | **84** |
+
+## Galatasaray 1988-1989
+
+| Oyuncu | Mevki | Sınıf | Neden | Forma payı | G+A/90 | Puan/maç | Sezon | Reyting |
+|---|---|---|---|---|---|---|---|---|
+| [Simović](https://www.transfermarkt.com.tr/zoran-simovic/profil/spieler/215085) | KL | C | 10+ milli maç | %90 | 0,05 | 1,84 | 4+3+0 | **79** |
+| [İ. Demiriz](https://www.transfermarkt.com.tr/ismail-demiriz/profil/spieler/115886) | SĞB | B | 4+ Süper Lig şampiyonluğu | %89 | 0,18 | 1,90 | 4+3+0 | **83** |
+| [S. Yuvakuran](https://www.transfermarkt.com.tr/semih-yuvakuran/profil/spieler/92242) | SLB | C | 10+ milli maç | %95 | 0,05 | 1,82 | 4+3+0 | **79** |
+| [Cüneyt Tanman](https://www.transfermarkt.com.tr/cuneyt-tanman/profil/spieler/91666) | STP | C | 10+ milli maç | %99 | 0,15 | 1,81 | 4+3+0 | **79** |
+| [Erhan Önal](https://www.transfermarkt.com.tr/erhan-onal/profil/spieler/92217) | STP | C | 10+ milli maç | %96 | 0,03 | 1,92 | 4+3+0 | **79** |
+| [Savaş Koç](https://www.transfermarkt.com.tr/savas-koc/profil/spieler/101678) | MO | D | Üst ligde forma | %66 | 0,71 | 1,74 | 2+4+0 | **74** |
+| [A. Kocabıyık](https://www.transfermarkt.com.tr/arif-kocabiyik/profil/spieler/215088) | SĞK | B | 4+ Süper Lig şampiyonluğu | %51 | 0,29 | 2,08 | 1+1+1 | **79** |
+| [U. Tütüneker](https://www.transfermarkt.com.tr/ugur-tutuneker/profil/spieler/91668) | MO | B | 4+ Süper Lig şampiyonluğu | %87 | 0,57 | 1,75 | 4+4+0 | **84** |
+| [Tanju Çolak](https://www.transfermarkt.com.tr/tanju-colak/profil/spieler/90976) | SF | A | Süper Lig'de 2+ gol krallığı | %90 | 1,09 | 1,84 | 4+4+0 | **88** |
+| [Prekazi](https://www.transfermarkt.com.tr/xhevat-prekazi/profil/spieler/91663) | SLK | C | Süper Lig'de 150+ maç | %85 | 0,72 | 1,90 | 3+4+0 | **79** |
+| [Kovačević](https://www.transfermarkt.com.tr/mirsad-kovacevic/profil/spieler/215097) | SF | C | Süper Lig'de 150+ maç | %68 | 0,69 | 1,78 | 2+3+0 | **77** |
+
+## Fenerbahçe 1988-1989
+
+| Oyuncu | Mevki | Sınıf | Neden | Forma payı | G+A/90 | Puan/maç | Sezon | Reyting |
+|---|---|---|---|---|---|---|---|---|
+| [Schumacher](https://www.transfermarkt.com.tr/toni-schumacher/profil/spieler/39670) | KL | A | Büyük beş ligde 300+ maç | %99 | 0,00 | 2,29 | 4+3+1 | **88** |
+| [İsmail Kartal](https://www.transfermarkt.com.tr/ismail-kartal/profil/spieler/214914) | SĞB | C | Süper Lig'de 150+ maç | %82 | 0,20 | 2,15 | 3+2+1 | **78** |
+| [Ş. Ustaömer](https://www.transfermarkt.com.tr/senol-ustaomer/profil/spieler/214911) | SLB | C | Süper Lig'de 150+ maç | %98 | 0,35 | 2,30 | 4+3+2 | **81** |
+| [M. Yetkiner](https://www.transfermarkt.com.tr/mujdat-yetkiner/profil/spieler/92241) | STP | C | 10+ milli maç | %101 | 0,00 | 2,34 | 4+3+2 | **81** |
+| [N. Tosuncuk](https://www.transfermarkt.com.tr/nezihi-tosuncuk/profil/spieler/214912) | STP | C | Süper Lig'de 150+ maç | %94 | 0,03 | 2,26 | 4+3+1 | **80** |
+| [T. Sofuoğlu](https://www.transfermarkt.com.tr/turhan-sofuoglu/profil/spieler/114638) | MO | C | Süper Lig'de 150+ maç | %92 | 0,45 | 2,23 | 4+4+1 | **81** |
+| [Hakan Tecimer](https://www.transfermarkt.com.tr/hakan-tecimer/profil/spieler/214917) | SĞK | C | Süper Lig'de 150+ maç | %72 | 0,30 | 2,47 | 3+2+2 | **79** |
+| [Oğuz Çetin](https://www.transfermarkt.com.tr/oguz-cetin/profil/spieler/92221) | MO | B | 50+ milli maç | %93 | 0,61 | 2,24 | 4+4+1 | **85** |
+| [Aykut Kocaman](https://www.transfermarkt.com.tr/aykut-kocaman/profil/spieler/92225) | SF | A | Süper Lig'de 2+ gol krallığı | %90 | 0,96 | 2,26 | 4+4+1 | **89** |
+| [Rıdvan Dilmen](https://www.transfermarkt.com.tr/ridvan-dilmen/profil/spieler/92222) | MO | C | 10+ milli maç | %98 | 1,13 | 2,34 | 4+4+2 | **82** |
+| [Hasan Vezir](https://www.transfermarkt.com.tr/hasan-vezir/profil/spieler/197172) | SF | C | 10+ milli maç | %96 | 0,97 | 2,52 | 4+4+2 | **82** |
+
+## Beşiktaş 1991-1992
+
+| Oyuncu | Mevki | Sınıf | Neden | Forma payı | G+A/90 | Puan/maç | Sezon | Reyting |
+|---|---|---|---|---|---|---|---|---|
+| [Bako](https://www.transfermarkt.com.tr/jaroslaw-bako/profil/spieler/92273) | KL | C | 10+ milli maç | %99 | 0,00 | 2,41 | 4+3+2 | **81** |
+| [Recep Çetin](https://www.transfermarkt.com.tr/recep-cetin/profil/spieler/92275) | SĞB | B | 50+ milli maç | %98 | 0,07 | 2,33 | 4+3+2 | **85** |
+| [Kadir Akbulut](https://www.transfermarkt.com.tr/kadir-akbulut/profil/spieler/92271) | SLB | B | 4+ Süper Lig şampiyonluğu | %97 | 0,06 | 2,44 | 4+3+2 | **85** |
+| [Ulvi G.](https://www.transfermarkt.com.tr/ulvi-guveneroglu/profil/spieler/92278) | STP | B | 4+ Süper Lig şampiyonluğu | %94 | 0,04 | 2,35 | 4+3+2 | **85** |
+| [Gökhan Keskin](https://www.transfermarkt.com.tr/gokhan-keskin/profil/spieler/92263) | STP | B | 4+ Süper Lig şampiyonluğu | %99 | 0,10 | 2,44 | 4+3+2 | **85** |
+| [Rıza Çalımbay](https://www.transfermarkt.com.tr/riza-calimbay/profil/spieler/92274) | MO | A | 6+ Süper Lig şampiyonluğu | %100 | 0,39 | 2,39 | 4+3+2 | **89** |
+| [Metin Tekin](https://www.transfermarkt.com.tr/metin-tekin/profil/spieler/92281) | SĞK | B | 4+ Süper Lig şampiyonluğu | %90 | 0,85 | 2,38 | 4+4+2 | **86** |
+| [Zejer](https://www.transfermarkt.com.tr/adam-zejer/profil/spieler/92283) | SLK | D | Üst ligde forma | %45 | 0,41 | 2,31 | 1+2+2 | **73** |
+| [Feyyaz Uçar](https://www.transfermarkt.com.tr/feyyaz-ucar/profil/spieler/92239) | SF | B | Süper Lig gol krallığı | %96 | 0,84 | 2,41 | 4+3+2 | **85** |
+| [M. Özdilek](https://www.transfermarkt.com.tr/mehmet-ozdilek/profil/spieler/17126) | MO | B | 4+ Süper Lig şampiyonluğu | %99 | 0,63 | 2,37 | 4+4+2 | **86** |
+| [Ali Gültiken](https://www.transfermarkt.com.tr/ali-gultiken/profil/spieler/92276) | SF | B | 4+ Süper Lig şampiyonluğu | %87 | 0,36 | 2,36 | 4+1+2 | **83** |
+
+## Trabzonspor 1995-1996
+
+| Oyuncu | Mevki | Sınıf | Neden | Forma payı | G+A/90 | Puan/maç | Sezon | Reyting |
+|---|---|---|---|---|---|---|---|---|
+| [Metin Mert](https://www.transfermarkt.com.tr/metin-mert/profil/spieler/114650) | KL | C | Süper Lig'de 150+ maç | %51 | 0,00 | 1,95 | 1+0+0 | **73** |
+| [Lemi Çelik](https://www.transfermarkt.com.tr/lemi-celik/profil/spieler/114998) | MO | C | Süper Lig'de 150+ maç | %98 | 0,28 | 2,23 | 4+2+1 | **79** |
+| [Abdullah E.](https://www.transfermarkt.com.tr/abdullah-ercan/profil/spieler/7236) | SLK | B | 50+ milli maç | %98 | 0,23 | 2,28 | 4+1+1 | **82** |
+| [Cengiz Atila](https://www.transfermarkt.com.tr/cengiz-atila/profil/spieler/115892) | STP | C | Süper Lig'de 150+ maç | %99 | 0,08 | 2,23 | 4+3+1 | **80** |
+| [Ogün T.](https://www.transfermarkt.com.tr/ogun-temizkanoglu/profil/spieler/6932) | STP | B | 50+ milli maç | %100 | 0,13 | 2,28 | 4+3+1 | **84** |
+| [Osman Özköylü](https://www.transfermarkt.com.tr/osman-ozkoylu/profil/spieler/7170) | STP | C | 10+ milli maç | %77 | 0,07 | 2,21 | 3+2+1 | **78** |
+| [H. Mandıralı](https://www.transfermarkt.com.tr/hami-mandirali/profil/spieler/84880) | SF | C | 10+ milli maç | %84 | 0,84 | 2,22 | 3+3+1 | **79** |
+| [T. Kafkas](https://www.transfermarkt.com.tr/tolunay-kafkas/profil/spieler/3011) | MO | C | 10+ milli maç | %98 | 0,29 | 2,28 | 4+2+1 | **79** |
+| [Arveladze](https://www.transfermarkt.com.tr/shota-arveladze/profil/spieler/9487) | SF | B | 50+ milli maç | %91 | 0,88 | 2,24 | 4+4+1 | **85** |
+| [Ünal Karaman](https://www.transfermarkt.com.tr/unal-karaman/profil/spieler/115016) | MO | C | 10+ milli maç | %88 | 0,52 | 2,23 | 4+4+1 | **81** |
+| [O. Çıkırıkçı](https://www.transfermarkt.com.tr/orhan-cikirikci/profil/spieler/103796) | SLK | C | 10+ milli maç | %63 | 0,29 | 2,27 | 2+1+1 | **76** |
