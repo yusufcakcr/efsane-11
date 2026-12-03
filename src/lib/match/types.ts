@@ -21,6 +21,8 @@ export interface Team {
   id: string;
   name: string;
   rating: number;
+  /** The user's squad strength before the captain's display bonus; the opponent ladder follows this, not `rating`. */
+  strength?: number;
   isUser?: boolean;
   mentality?: MentalityType | null;
   scorers: string[];

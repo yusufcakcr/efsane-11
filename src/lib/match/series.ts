@@ -12,8 +12,11 @@ export const TROPHY_TARGET_POINTS = 10;
 
 /** A solid draft: picking the best fitting player from each roll averages about 86, random picks about 82 (2026-12 ratings). */
 export const LADDER_REFERENCE = 85;
-/** Opponent strengths around the reference, weakest first; the final opponent is above the user. */
-const LADDER_OFFSETS = [-6, -4, -2, -1, 1];
+/**
+ * Opponent strengths around the reference, weakest first; the final opponent is above the user. One point
+ * higher than when the ladder followed the captain-boosted rating, so a typical run is as hard as before.
+ */
+const LADDER_OFFSETS = [-5, -3, -1, 0, 2];
 /** Share of the user's distance from the reference the ladder follows, so a better draft still pays off. */
 const LADDER_FOLLOW = 0.5;
 const OPPONENT_MENTALITIES: MentalityType[] = ['Balanced', 'Balanced', 'Gegenpress', 'ParkTheBus'];
@@ -34,6 +37,13 @@ const squadScorers = (players: Player[]) =>
     .sort((a, b) => b.overall_rating - a.overall_rating)
     .slice(0, 5)
     .map((player) => player.name);
+
+/**
+ * What the opponent ladder follows: squad strength without the captain's display bonus. The captain
+ * already pays off on the pitch (line bonus and the captain's move); if the bonus also raised the ladder,
+ * naming a captain would make the opponents stronger and could cost the cup.
+ */
+export const ladderRating = (team: Team) => team.strength ?? team.rating;
 
 export const ladderTargets = (userRating: number) =>
   LADDER_OFFSETS.map((offset) => Math.round(LADDER_REFERENCE + offset + (userRating - LADDER_REFERENCE) * LADDER_FOLLOW));
@@ -81,8 +91,10 @@ export const buildUserTeam = (input: {
     .slice(0, 7)
     .map((player) => player.name);
   const captain = input.players.find((player) => player?.id === input.captainId) ?? null;
+  const placed = input.players.filter((player): player is Player => player !== null);
+  const strength = placed.length ? Math.round(placed.reduce((total, player) => total + player.overall_rating, 0) / placed.length) : input.rating;
 
-  return buildTeam({
+  const team = buildTeam({
     id: 'user',
     name: input.name || 'Efsane 11',
     rating: input.rating,
@@ -99,6 +111,7 @@ export const buildUserTeam = (input: {
       }),
     ),
   });
+  return { ...team, strength };
 };
 
 export const buildSeriesMatches = (userTeam: Team, opponents: Team[]): Match[] =>

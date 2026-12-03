@@ -16,7 +16,7 @@ import { emptyLiveStats } from '@/lib/match/engine';
 import { LiveMatch } from '@/lib/match/live';
 import { dailyLadderRng, dailyMatchSeed, saveDailyResult } from '@/lib/daily';
 import DailyShare from './DailyShare';
-import { buildOpponentLadder, buildSeriesMatches, buildUserTeam, getSeriesRecord, seriesFormBonus, SERIES_LENGTH, TROPHY_TARGET_POINTS } from '@/lib/match/series';
+import { buildOpponentLadder, buildSeriesMatches, buildUserTeam, getSeriesRecord, ladderRating, seriesFormBonus, SERIES_LENGTH, TROPHY_TARGET_POINTS } from '@/lib/match/series';
 import { clamp, rounded } from '@/lib/match/team';
 import type { FullMatchResult, LiveStats, Match, MatchEvent, Team } from '@/lib/match/types';
 
@@ -205,12 +205,10 @@ export default function Tournament({ userRating, onPlayAgain, onNewDraft }: Tour
   const captain = userPlayers.find((player) => player?.id === captainId) ?? null;
   const captainRole = getCaptainRole(captain);
 
-  const [matches, setMatches] = useState<Match[]>(() =>
-    buildSeriesMatches(
-      buildUserTeam({ rating: userRating, mentality: userMentality, players: userPlayers, formationId, captainId, name: squadName || 'Efsane 11' }),
-      buildOpponentLadder(userRating, dailyKey ? dailyLadderRng(dailyKey) : Math.random),
-    ),
-  );
+  const [matches, setMatches] = useState<Match[]>(() => {
+    const userTeam = buildUserTeam({ rating: userRating, mentality: userMentality, players: userPlayers, formationId, captainId, name: squadName || 'Efsane 11' });
+    return buildSeriesMatches(userTeam, buildOpponentLadder(ladderRating(userTeam), dailyKey ? dailyLadderRng(dailyKey) : Math.random));
+  });
   const [isSimulating, setIsSimulating] = useState(false);
   const [simSpeed, setSimSpeed] = useState<SimSpeed>('normal');
   const [activeMatchId, setActiveMatchId] = useState<string | null>(null);

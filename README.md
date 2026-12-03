@@ -152,7 +152,7 @@ Hesap açmak gerekmiyor. Kadro, istatistik ve paylaşım linki tamamen tarayıc�
 | Orta saha (MO) | Maestro | +2 | Orta saha +5 | Oyunu kontrol et: 15 dk orta saha +12 |
 | Diğer pozisyonlar (kanat, forvet) | Bitirici Kaptan | +2 | Hücum +5 | Son vuruş: 15 dk hücum +12 |
 
-Reyting bonusu ekrandaki takım reytingine eklenir (en çok 99). Maçtaki etki, kaptanın hattını motorda gerçekten güçlendirir.
+Reyting bonusu ekrandaki takım reytingine eklenir (en çok 99); rakip merdiveni bu bonusu saymaz, kadronun bonussuz gücünü izler. Böylece kaptan seçmek rakipleri güçlendirmez. Maçtaki etki, kaptanın hattını motorda gerçekten güçlendirir.
 
 </details>
 

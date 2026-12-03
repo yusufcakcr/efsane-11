@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { Player, Position } from '@/types';
 import type { MentalityType } from '@/store/useTeamStore';
 import { FORMATIONS, FormationType } from '@/lib/formations';
-import { LADDER_REFERENCE, buildOpponentLadder, buildUserTeam, ladderTargets } from './series';
+import { getCaptainBonus } from '@/lib/captain';
+import { mockSquads } from '@/lib/mockData';
+import { LADDER_REFERENCE, buildOpponentLadder, buildUserTeam, ladderRating, ladderTargets } from './series';
 import { cupRate } from './simulate';
 import { seededRng } from './rng';
 
@@ -25,9 +27,12 @@ const squad = (formationId: FormationType, rate: (position: string, index: numbe
 const team = (opts: { formation?: FormationType; rate?: (position: string, index: number) => number; captainIndex?: number | null; mentality?: MentalityType; rating?: number }) => {
   const formationId = opts.formation ?? '4-3-3';
   const players = squad(formationId, opts.rate ?? (() => LADDER_REFERENCE));
-  const rating = opts.rating ?? Math.round(players.reduce((total, player) => total + player.overall_rating, 0) / players.length);
   const captain = opts.captainIndex == null ? null : players[opts.captainIndex];
-  return () => buildUserTeam({ rating, mentality: opts.mentality ?? 'Balanced', players, formationId, captainId: captain?.id ?? null, name: 'Test' });
+  // Same as the game: the shown team rating carries the captain's bonus.
+  const rating = opts.rating ?? Math.round(players.reduce((total, player) => total + player.overall_rating, 0) / players.length) + getCaptainBonus(captain);
+  const build = () => buildUserTeam({ rating, mentality: opts.mentality ?? 'Balanced', players, formationId, captainId: captain?.id ?? null, name: 'Test' });
+  // A fixed `rating` also pins the ladder, so line effects are measured against the same opponents.
+  return opts.rating == null ? build : () => ({ ...build(), strength: opts.rating });
 };
 
 const rate = (make: () => ReturnType<ReturnType<typeof team>>, seed: number) => cupRate(make, RUNS, seededRng(seed));
@@ -42,6 +47,29 @@ describe('maç dengesi', () => {
     console.log(`kaptan yok ${pct(none)} · Maestro ${pct(maestro)} · Son Kale ${pct(keeper)}`);
     expect(maestro - none).toBeGreaterThan(0.03);
     expect(keeper - none).toBeGreaterThan(0.02);
+  });
+
+  it('kaptan bonusu rakipleri güçlendirmez', () => {
+    const plain = team({ captainIndex: null })();
+    const captained = team({ captainIndex: firstSlot('4-3-3', 'MO') })();
+    expect(captained.rating).toBeGreaterThan(plain.rating);
+    expect(ladderTargets(ladderRating(captained))).toEqual(ladderTargets(ladderRating(plain)));
+  });
+
+  it('güçlü orta sahalı gerçek kadroda da Maestro kupa şansını düşürmez', () => {
+    // Hagi, Alex and Sneijder in midfield: before the fix, naming Hagi captain lowered the cup rate.
+    const ids = ['gs1_00', 'fb5_08', 'bjk3_03', 'gs4_00', 'gs2_13', 'fb7_08', 'gs7_00', 'gs8_13', 'fb8_14', 'gs10_13', 'fb9_14'];
+    const all = mockSquads.flatMap((entry) => entry.players);
+    const players = ids.map((id) => all.find((player) => player.id === id)!);
+    const average = Math.round(players.reduce((total, player) => total + player.overall_rating, 0) / players.length);
+    const make = (captainId: string | null) => () => {
+      const captain = players.find((player) => player.id === captainId) ?? null;
+      return buildUserTeam({ rating: average + getCaptainBonus(captain), mentality: 'Balanced', players, formationId: '4-3-3', captainId, name: 'Rüya' });
+    };
+    const none = rate(make(null), 9);
+    const hagi = rate(make('gs7_00'), 9);
+    console.log(`rüya 11: kaptan yok ${pct(none)} · Hagi (Maestro) ${pct(hagi)}`);
+    expect(hagi).toBeGreaterThan(none);
   });
 
   it('iyi kaleci gol yemeyi azaltır', () => {
